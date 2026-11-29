@@ -118,6 +118,8 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
         "workout": ("홈트·운동", "🏋️"),
         "pet": ("반려동물·집사", "🐾"),
         "camping": ("캠핑·차박", "⛺"),
+        "travel": ("여행·출장", "🧳"),
+        "storage": ("수납·정리", "📦"),
     }
 
     # 동영상 테마별 그룹 빌드 (카테고리가 늘어나면 이 목록만 확장하면 된다)
@@ -136,6 +138,8 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
         ("workout", "🏋️ 홈트·운동", "🏋️ 홈트·실내운동 꿀템 TOP 3"),
         ("pet", "🐾 반려동물", "🐾 냥집사·멍집사 필수템 TOP 3"),
         ("camping", "⛺ 캠핑·차박", "⛺ 캠핑·차박 꿀템 TOP 3"),
+        ("travel", "🧳 여행·출장", "🧳 여행·출장 짐 반으로 TOP 3"),
+        ("storage", "📦 수납·정리", "📦 수납·정리 끝판왕 TOP 3"),
     ]
 
     section_blocks = []
@@ -746,7 +750,7 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
 
     // URL Hash support (#kitchen, #living, #food, #desk)
     const hash = window.location.hash.replace("#", "");
-    if (hash && ["kitchen", "living", "food", "desk", "bath", "car", "cleaning", "winter", "laundry", "sleep", "homecafe", "workout", "pet", "camping"].includes(hash)) {{
+    if (hash && ["kitchen", "living", "food", "desk", "bath", "car", "cleaning", "winter", "laundry", "sleep", "homecafe", "workout", "pet", "camping", "travel", "storage"].includes(hash)) {{
       const targetBtn = document.querySelector(`.pill-btn[data-filter="${{hash}}"]`);
       if (targetBtn) {{
         targetBtn.click();

@@ -819,6 +819,120 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/5301822200?itemId=13841605055&vendorItemId=81091705765&lptag=AF7086198"
             )
         ]
+    },
+
+    "travel": {
+        "theme_name": "여행·출장 짐 반으로",
+        "hook_title": "캐리어 짐 절반으로\n여행·출장 꿀템 TOP 3!",
+        "hook_voice": "여행 갈 때마다 짐 싸다 지치시죠? 옷 부피는 반으로 줄이고 세면도구부터 늘어난 짐까지 한 번에 정리되는, 쿠팡 여행 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "여행 짐 싸다 지치셨죠?",
+        "hook_caption2": "캐리어 절반으로 줄여주는 여행 꿀템 3가지!",
+        "hook_image": str(assets / "travel_compress.png"),
+        "hashtags": ["#여행꿀템", "#여행준비물", "#압축파우치", "#캐리어정리", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="travel_compress",
+                title="브랜든 2세대 여행용 부피순삭 압축 파우치, 소프트카키, S",
+                header_badge="부피순삭 압축 파우치",
+                discount="26% 할인",
+                price="17,000원",
+                tag="로켓배송",
+                card_badge_left="★ 4.8 (후기 2,397)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="지퍼만 닫으면 옷 부피 반으로!",
+                caption2="캐리어에 옷 두 배로 들어가요",
+                voice_script="첫 번째는 브랜든 이세대 여행용 압축 파우치입니다. 옷을 넣고 지퍼만 닫으면 부피가 절반으로 줄어서, 캐리어에 옷을 두 배로 담을 수 있어요.",
+                image_path=str(assets / "travel_compress.png"),
+                coupang_url="https://www.coupang.com/vp/products/8530274261?itemId=22066591018&vendorItemId=89113734446&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="travel_pouch",
+                title="코멧 여행용 세면도구 정리 파우치, 베이지, S",
+                header_badge="걸이형 세면도구 파우치",
+                discount="42% 할인",
+                price="4,140원",
+                tag="로켓배송",
+                card_badge_left="★ 4.8 (후기 4,341)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="숙소 화장실에 걸어두고 바로 사용!",
+                caption2="칫솔·화장품 한 번에 4천 원대",
+                voice_script="두 번째는 코멧 여행용 세면도구 정리 파우치입니다. 걸이형이라 숙소 화장실에 걸어두면 칫솔부터 화장품까지 한눈에 꺼내 쓸 수 있고, 사천 원대라 부담이 없어요.",
+                image_path=str(assets / "travel_pouch.png"),
+                coupang_url="https://www.coupang.com/vp/products/7660872774?itemId=20409590616&vendorItemId=87491654234&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="travel_folding",
+                title="마켓피오 여행용 캐리어 보조 폴딩 백, 타입4",
+                header_badge="캐리어 결합 폴딩 백",
+                discount="75% 할인",
+                price="4,400원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 2,496)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="접으면 손바닥만 한 보조 가방!",
+                caption2="돌아올 때 늘어난 짐까지 한 번에",
+                voice_script="세 번째는 마켓피오 여행용 캐리어 보조 폴딩 백입니다. 평소엔 접어서 캐리어에 넣어두고, 돌아올 때 기념품이 늘어나면 펴서 캐리어 손잡이에 걸기만 하면 돼요.",
+                image_path=str(assets / "travel_folding.png"),
+                coupang_url="https://www.coupang.com/vp/products/237183661?itemId=751743193&vendorItemId=4898834162&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "storage": {
+        "theme_name": "수납·정리 끝판왕",
+        "hook_title": "옷장도 서랍도 반으로\n수납·정리 꿀템 TOP 3!",
+        "hook_voice": "옷장은 늘 꽉 차 있고 서랍은 뒤죽박죽이죠? 옷걸이부터 리빙박스, 서랍 칸칸이 정리까지 한 번에 끝내는 쿠팡 수납 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "옷장은 꽉 찼는데 뭘 입을지 모르시죠?",
+        "hook_caption2": "옷장·서랍·펜트리 한 번에 정리하는 3가지!",
+        "hook_image": str(assets / "storage_hanger.png"),
+        "hashtags": ["#수납정리", "#옷장정리", "#리빙박스", "#서랍정리", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="storage_hanger",
+                title="코멧 코팅 논슬립 옷걸이, 그레이, 30개",
+                header_badge="코팅 논슬립 옷걸이",
+                discount="62% 할인",
+                price="7,890원",
+                tag="로켓배송",
+                card_badge_left="★ 4.8 (후기 7만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="옷이 흘러내리지 않는 코팅 논슬립",
+                caption2="30개에 7,890원, 1개당 263원",
+                voice_script="첫 번째는 코멧 코팅 논슬립 옷걸이입니다. 표면이 코팅돼 있어서 얇은 티셔츠나 넓은 목옷도 흘러내리지 않고, 서른 개에 칠천 원대라 옷장 전체를 한 번에 바꿀 수 있어요.",
+                image_path=str(assets / "storage_hanger.png"),
+                coupang_url="https://www.coupang.com/vp/products/256738242?itemId=1073330934&vendorItemId=5565470969&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="storage_box",
+                title="코멧 홈 심플한 리빙박스 팬트리 정리함 L, 화이트, 4개",
+                header_badge="뚜껑형 팬트리 리빙박스",
+                discount="42% 할인",
+                price="13,890원",
+                tag="로켓배송",
+                card_badge_left="★ 4.7 (후기 1만 2,151)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="뚜껑 덮으면 그대로 수납 끝!",
+                caption2="4개입 13,890원, 1개당 3,473원",
+                voice_script="두 번째는 코멧 홈 팬트리 리빙박스입니다. 뚜껑이 있어서 이불이나 계절 옷을 넣어두면 먼지 걱정이 없고, 똑같은 크기 네 개라 팬트리에 딱 맞춰 쌓을 수 있어요.",
+                image_path=str(assets / "storage_box.png"),
+                coupang_url="https://www.coupang.com/vp/products/7252359878?itemId=18451001721&vendorItemId=85591775347&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="storage_drawer",
+                title="Vtopmart 조립식 다용도 서랍 정리 트레이 수납함 15p, 투명, 1세트",
+                header_badge="15개입 서랍 정리 트레이",
+                discount="33% 할인",
+                price="9,680원",
+                tag="로켓배송",
+                card_badge_left="★ 4.8 (후기 1,059)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="서랍 안을 칸칸이 나눠 정리!",
+                caption2="15개 조립식이라 서랍 크기에 맞춰",
+                voice_script="세 번째는 브이톱마트 조립식 서랍 정리 트레이입니다. 열다섯 개를 서랍 크기에 맞춰 붙이고 나누면 양말부터 화장품까지 칸칸이 정리돼서, 필요한 걸 바로바로 꺼낼 수 있어요.",
+                image_path=str(assets / "storage_drawer.png"),
+                coupang_url="https://www.coupang.com/vp/products/9076461605?itemId=26629258192&vendorItemId=92671190644&lptag=AF7086198"
+            )
+        ]
     }
 }
 
