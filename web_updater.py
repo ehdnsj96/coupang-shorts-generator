@@ -120,6 +120,8 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
         "camping": ("캠핑·차박", "⛺"),
         "travel": ("여행·출장", "🧳"),
         "storage": ("수납·정리", "📦"),
+        "entryway": ("현관·신발장", "🚪"),
+        "humid": ("가습·습도", "💧"),
     }
 
     # 동영상 테마별 그룹 빌드 (카테고리가 늘어나면 이 목록만 확장하면 된다)
@@ -140,6 +142,8 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
         ("camping", "⛺ 캠핑·차박", "⛺ 캠핑·차박 꿀템 TOP 3"),
         ("travel", "🧳 여행·출장", "🧳 여행·출장 짐 반으로 TOP 3"),
         ("storage", "📦 수납·정리", "📦 수납·정리 끝판왕 TOP 3"),
+        ("entryway", "🚪 현관·신발장", "🚪 현관·신발장 꿀템 TOP 3"),
+        ("humid", "💧 가습·습도", "💧 건조한 겨울 실내 가습 꿀템 TOP 3"),
     ]
 
     section_blocks = []
@@ -750,7 +754,7 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
 
     // URL Hash support (#kitchen, #living, #food, #desk)
     const hash = window.location.hash.replace("#", "");
-    if (hash && ["kitchen", "living", "food", "desk", "bath", "car", "cleaning", "winter", "laundry", "sleep", "homecafe", "workout", "pet", "camping", "travel", "storage"].includes(hash)) {{
+    if (hash && ["kitchen", "living", "food", "desk", "bath", "car", "cleaning", "winter", "laundry", "sleep", "homecafe", "workout", "pet", "camping", "travel", "storage", "entryway", "humid"].includes(hash)) {{
       const targetBtn = document.querySelector(`.pill-btn[data-filter="${{hash}}"]`);
       if (targetBtn) {{
         targetBtn.click();

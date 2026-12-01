@@ -933,6 +933,120 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/9076461605?itemId=26629258192&vendorItemId=92671190644&lptag=AF7086198"
             )
         ]
+    },
+
+    "entryway": {
+        "theme_name": "현관·신발장 꿀템",
+        "hook_title": "현관만 바꿔도\n집이 깔끔해지는 꿀템 TOP 3!",
+        "hook_voice": "현관에 신발만 쌓여 있으면 집 전체가 지저분해 보이죠? 신발장 두 배로 쓰는 정리대부터 냄새 잡는 스프레이, 비 오는 날 우산꽂이까지, 쿠팡 현관 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "현관에 신발만 쌓여 있나요?",
+        "hook_caption2": "현관 하나로 집이 달라지는 꿀템 3가지!",
+        "hook_image": str(assets / "entryway_shoerack.png"),
+        "hashtags": ["#현관정리", "#신발장정리", "#현관꿀템", "#자취꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="entryway_shoerack",
+                title="코멧 와이드 신발정리대 블랙, 20개",
+                header_badge="신발장 두 배 늘리는 정리대",
+                discount="1개당 700원",
+                price="13,990원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 9,760)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="신발장 한 칸에 두 켤레씩!",
+                caption2="20개입이라 1개당 700원",
+                voice_script="첫 번째는 코멧 와이드 신발정리대입니다. 신발 한 켤레를 위아래로 겹쳐 놓을 수 있어서 같은 신발장에 두 배로 들어가고, 스무 개에 만 사천 원이라 신발장 전체를 한 번에 바꿀 수 있어요.",
+                image_path=str(assets / "entryway_shoerack.png"),
+                coupang_url="https://www.coupang.com/vp/products/2208178316?itemId=3757956007&vendorItemId=71743062250&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="entryway_deodorizer",
+                title="코멧 리프레쉬 신발 탈취 스프레이, 100ml, 1개",
+                header_badge="시원한 향 신발 탈취 스프레이",
+                discount="17% 할인",
+                price="5,390원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 1만 3,951)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="신발 냄새·세균 한 번에!",
+                caption2="신발 안에 뿌리고 말리면 끝",
+                voice_script="두 번째는 코멧 리프레쉬 신발 탈취 스프레이입니다. 신발 안에 뿌려두고 하룻밤만 말리면 퀴퀴한 냄새가 사라져서, 현관 문 열 때마다 나던 냄새 걱정이 없어져요.",
+                image_path=str(assets / "entryway_deodorizer.png"),
+                coupang_url="https://www.coupang.com/vp/products/8243334238?itemId=23722618721&vendorItemId=90747442401&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="entryway_umbrella",
+                title="코멧 홈 철제 메쉬 우산꽂이, 블랙, 1개",
+                header_badge="철제 메쉬 우산꽂이",
+                discount="34% 할인",
+                price="7,820원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 2,798)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="비 오는 날 우산 자리 고민 끝!",
+                caption2="메쉬라 물기 빼기도 깔끔",
+                voice_script="세 번째는 코멧 홈 철제 메쉬 우산꽂이입니다. 현관 한쪽에 세워두면 접은 우산들이 바닥을 적시지 않고 메쉬 사이로 물기가 빠져서, 비 오는 날 현관이 훨씬 깔끔해져요.",
+                image_path=str(assets / "entryway_umbrella.png"),
+                coupang_url="https://www.coupang.com/vp/products/7597404333?itemId=20089546292&vendorItemId=87184937434&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "humid": {
+        "theme_name": "건조한 겨울 실내 가습 꿀템",
+        "hook_title": "겨울철 건조함 끝\n실내 가습 꿀템 TOP 3!",
+        "hook_voice": "겨울만 되면 목이 칼칼하고 피부가 당기시죠? 초음파 가습기부터 습도를 눈으로 보는 온습도계, 물때 지우는 구연산까지, 쿠팡 가습 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "겨울철 건조함, 그냥 참고 있나요?",
+        "hook_caption2": "실내 습도 지켜주는 꿀템 3가지!",
+        "hook_image": str(assets / "humid_humidifier.png"),
+        "hashtags": ["#가습기", "#겨울가습", "#온습도계", "#실내습도", "#쿠팡꿀템"],
+        "products": [
+            ProductItem(
+                item_id="humid_humidifier",
+                title="홈플래닛 초음파 가습기 2L, H1008A1",
+                header_badge="침실 딱 맞는 2L 가습기",
+                discount="23% 할인",
+                price="24,990원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 8,043)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="2L 물통 하나로 밤새 촉촉!",
+                caption2="침실·원룸에 딱 맞는 크기",
+                voice_script="첫 번째는 홈플래닛 초음파 가습기입니다. 이 리터 물통 하나면 하룻밤 내내 촉촉한 공기가 유지되고, 침실 협탁에 올려두기 딱 좋은 크기예요.",
+                image_path=str(assets / "humid_humidifier.png"),
+                coupang_url="https://www.coupang.com/vp/products/5381260933?itemId=7994009245&vendorItemId=75282911795&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="humid_hygrometer",
+                title="카스 디지털 온습도계 T023, 화이트, 1개",
+                header_badge="2만 7천 명이 쓰는 온습도계",
+                discount="특가할인",
+                price="9,890원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 2만 7,392)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="습도 40~60%인지 눈으로 확인!",
+                caption2="쾌적도 표정까지 한눈에",
+                voice_script="두 번째는 카스 디지털 온습도계입니다. 가습기를 틀어도 습도가 몇 퍼센트인지 모르면 소용없는데, 이거 한 대면 온도와 습도, 쾌적도까지 한눈에 보여서 가습기 켜고 끄는 기준이 생겨요.",
+                image_path=str(assets / "humid_hygrometer.png"),
+                coupang_url="https://www.coupang.com/vp/products/72986941?itemId=243287302&vendorItemId=71474316987&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="humid_cleaner",
+                title="크리오 생활물가 구연산 다목적 세정제, 1kg, 1개",
+                header_badge="가습기 물때 끝내는 구연산",
+                discount="30% 할인",
+                price="6,930원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 5,582)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="가습기·전기포트 석회질 제거",
+                caption2="1kg 대용량, 100g당 693원",
+                voice_script="세 번째는 크리오 생활물가 구연산입니다. 가습기 물통에 하얗게 끼는 석회질과 물때를 구연산 한두 스푼으로 지울 수 있고, 일 킬로그램 대용량이라 주방과 욕실까지 두고두고 써요.",
+                image_path=str(assets / "humid_cleaner.png"),
+                coupang_url="https://www.coupang.com/vp/products/7737154476?itemId=21437153547&vendorItemId=88491841358&lptag=AF7086198"
+            )
+        ]
     }
 }
 
