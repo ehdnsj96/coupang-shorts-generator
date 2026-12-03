@@ -1137,6 +1137,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/7737154476?itemId=21437153547&vendorItemId=88491841358&lptag=AF7086198"
             )
         ]
+    },
+
+    "bodycare": {
+        "theme_name": "직장인 피로 리셋 바디케어",
+        "title_hooks": [
+            "11,890원 마사지건부터, 직장인 피로 리셋 꿀템 TOP 3",
+            "하루 10시간 앉아 일하는 사람이 쓰는 바디케어 꿀템 TOP 3",
+            "목·어깨·눈 뻐근할 때 바로 꺼내 쓰는 꿀템 TOP 3",
+        ],
+        "hook_title": "하루 종일 앉아 일해도\n피로 리셋 꿀템 TOP 3!",
+        "hook_voice": "아침에 일어나도 어깨가 뻐근하고 눈이 뻑뻑하시죠? 책상 앞에 오래 앉아 있는 직장인들이 매일 꺼내 쓰는, 쿠팡 바디케어 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "어깨·목·눈, 하루 종일 뻐근하죠?",
+        "hook_caption2": "직장인 피로 리셋 꿀템 3가지!",
+        "hook_image": str(assets / "bodycare_massager.png"),
+        "hashtags": ["#직장인꿀템", "#마사지건", "#목어깨마사지기", "#눈마사지기", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="bodycare_massager",
+                title="홈플래닛 미니 무선 전동 마사지건, LC-001, 블랙",
+                header_badge="무선 미니 마사지건",
+                discount="70% 할인",
+                price="11,890원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 1만 1,109)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="어깨·종아리 뭉침 10초 만에!",
+                caption2="헤드 4종으로 부위별 안마",
+                voice_script="첫 번째는 홈플래닛 미니 무선 전동 마사지건입니다. 어깨나 종아리에 대고 버튼만 누르면 십 초 만에 뭉친 근육이 풀리고, 헤드 네 개를 바꿔 끼워 부위마다 맞춰 쓸 수 있어요.",
+                image_path=str(assets / "bodycare_massager.png"),
+                coupang_url="https://www.coupang.com/vp/products/1831898177?itemId=3115822229&vendorItemId=71103549420&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="bodycare_neck",
+                title="홈플래닛 더 가벼운 무선 목 어깨 마사지기, V-NM01",
+                header_badge="무선 목 어깨 마사지기",
+                discount="43% 할인",
+                price="27,890원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 2,459)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="목에 걸치면 손 주무름 그대로!",
+                caption2="무선이라 소파·침대 어디서나",
+                voice_script="두 번째는 홈플래닛 무선 목 어깨 마사지기입니다. 목에 걸치고 가만히 앉아 있으면 승모근을 손으로 주무르듯 눌러줘서, 퇴근하고 소파에 앉아 쓰기 딱 좋아요.",
+                image_path=str(assets / "bodycare_neck.png"),
+                coupang_url="https://www.coupang.com/vp/products/8082808018?itemId=22798752866&vendorItemId=89833689966&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="bodycare_eye",
+                title="듀플렉스 쎄라아이 무선 온열 눈마사지기, DP-EM50, WHITE",
+                header_badge="온열 눈마사지기",
+                discount="71% 할인",
+                price="32,500원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 7,951)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="온열 켜면 눈 피로가 사르르",
+                caption2="모니터 본 날 저녁 필수템",
+                voice_script="세 번째는 듀플렉스 쎄라아이 눈마사지기입니다. 눈 위에 올려놓고 온열을 켜면 하루 종일 모니터 본 눈이 확 풀리고, 잠들기 전에 쓰면 숙면까지 도와줘요.",
+                image_path=str(assets / "bodycare_eye.png"),
+                coupang_url="https://www.coupang.com/vp/products/7607671823?itemId=20140660108&vendorItemId=72816188717&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "lighting": {
+        "theme_name": "집이 달라지는 조명 꿀템",
+        "title_hooks": [
+            "6,630원 센서등부터, 밤이 편해지는 조명 꿀템 TOP 3",
+            "전등 공사 없이 원룸이 호텔 되는 조명 꿀템 TOP 3",
+            "콘센트만 꽂으면 집 분위기 바뀌는 조명 TOP 3",
+        ],
+        "hook_title": "공사 없이 집이 달라지는\n조명 꿀템 TOP 3!",
+        "hook_voice": "원룸 전등 하나로 밤마다 어둡고 삭막하죠? 콘센트만 꽂으면 호텔처럼 바뀌는, 쿠팡 조명 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "원룸 전등 하나로 밤이 삭막하죠?",
+        "hook_caption2": "공사 없이 집이 달라지는 조명 3가지!",
+        "hook_image": str(assets / "lighting_sensor.png"),
+        "hashtags": ["#조명꿀템", "#무드등", "#센서등", "#원룸인테리어", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="lighting_sensor",
+                title="홈플래닛 간편하게 부착하는 모션감지 센서등, 화이트",
+                header_badge="충전식 모션감지 센서등",
+                discount="49% 할인",
+                price="6,630원",
+                tag="로켓배송",
+                card_badge_left="★ 4.4 (후기 5,553)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="붙이기만 하면 움직일 때 자동 점등!",
+                caption2="현관·화장실 밤길 안전하게",
+                voice_script="첫 번째는 홈플래닛 충전식 센서등입니다. 스티커로 붙이기만 하면 사람이 지나갈 때만 알아서 켜지고, 충전식이라 전선도 필요 없어서 원룸 현관이나 화장실에 딱이에요.",
+                image_path=str(assets / "lighting_sensor.png"),
+                coupang_url="https://www.coupang.com/vp/products/8106661328?itemId=22948715887&vendorItemId=89982984868&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="lighting_stand",
+                title="홈플래닛 충전식 LED 스탠드 무드등 + 리모컨 세트, 화이트",
+                header_badge="충전식 무드등 + 리모컨",
+                discount="59% 할인",
+                price="8,470원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 3,340)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="리모컨으로 밝기·타이머 조절!",
+                caption2="침실 협탁에 두면 호텔 무드",
+                voice_script="두 번째는 홈플래닛 충전식 스탠드 무드등입니다. 리모컨으로 밝기와 타이머를 맞출 수 있어서, 잠들기 전 은은한 불빛으로 침실 분위기가 확 바뀌어요.",
+                image_path=str(assets / "lighting_stand.png"),
+                coupang_url="https://www.coupang.com/vp/products/7600154384?itemId=20102972021&vendorItemId=87198049002&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="lighting_floor",
+                title="코멧 업라이트 거실스탠드 LED전구포함, 화이트",
+                header_badge="업라이트 LED 스탠드",
+                discount="47% 할인",
+                price="17,300원",
+                tag="로켓배송",
+                card_badge_left="★ 4.8 (후기 6,806)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="거실 한쪽만 켜도 호텔 조명!",
+                caption2="전구 포함이라 사자마자 사용",
+                voice_script="세 번째는 코멧 업라이트 거실스탠드입니다. 소파 옆에 세워두고 위쪽만 켜면 천장 간접조명처럼 퍼져서, 거실이 훨씬 넓고 고급스러워 보여요.",
+                image_path=str(assets / "lighting_floor.png"),
+                coupang_url="https://www.coupang.com/vp/products/6590379595?itemId=14869152830&vendorItemId=82108197408&lptag=AF7086198"
+            )
+        ]
     }
 }
 
