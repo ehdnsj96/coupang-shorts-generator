@@ -69,10 +69,10 @@ class SlideRenderer:
         return "\n".join(fitted), font
 
     def _draw_top_header(self, draw: ImageDraw.ImageDraw, tag_text: str, title_text: str):
-        """돈값연구소 상단 브랜딩 & 메인 타이틀"""
+        """꿀템픽 상단 브랜딩 & 메인 타이틀"""
         f_badge = self._get_font(26, bold=True)
         draw.rounded_rectangle([60, 60, 260, 110], radius=14, fill=(255, 255, 255, 235), outline=(220, 226, 238), width=1)
-        draw.text((160, 72), "돈값연구소 🧪", font=f_badge, fill=(20, 25, 38), anchor="mt")
+        draw.text((160, 72), "꿀템픽", font=f_badge, fill=(20, 25, 38), anchor="mt")
 
         f_rank = self._get_font(28, bold=True)
         draw.text((self.width - 60, 72), tag_text, font=f_rank, fill=(0, 102, 255), anchor="ra")

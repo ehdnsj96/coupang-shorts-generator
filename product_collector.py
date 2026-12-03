@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-돈값연구소 (dongap_lab) - 쿠팡 상품 자동 수집 & 등록 모듈 (product_collector.py)
+꿀템픽 (kkultempick_official) - 쿠팡 상품 자동 수집 & 등록 모듈 (product_collector.py)
 
 기능:
 1. 쿠팡 상품 URL(단축링크/상세페이지) 또는 이미지 URL에서 상품 자동 등록
@@ -148,7 +148,7 @@ def add_product(
 def interactive_mode():
     """터미널 대화형 상품 등록 마법사"""
     print("\n" + "=" * 50)
-    print("🧪 돈값연구소 - 쿠팡 상품 간편 등록 마법사")
+    print("🍯 꿀템픽 - 쿠팡 상품 간편 등록 마법사")
     print("=" * 50)
 
     print("카테고리를 선택하세요:")

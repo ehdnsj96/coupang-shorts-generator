@@ -464,6 +464,8 @@ def run_daily_job(
     output_video_path = DAILY_OUTPUT_DIR / output_filename
 
     print(f"\n🎥 영상 인코딩 및 최종 병합 중 (예상 길이: 약 {int(total_duration)}초)...")
+    if total_duration > 59.0:
+        print(f"⚠️ 예상 길이 {total_duration:.1f}초 — 쇼츠 60초 제한에 가깝습니다.")
     success = video_builder.build_shorts_video(slide_items, output_video_path)
 
     # 1번 훅 인트로 슬라이드를 비디오와 동일한 이름의 썸네일 파일로 자동 보존

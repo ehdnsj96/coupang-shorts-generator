@@ -26,7 +26,7 @@ REMOTE_ARCHIVE_URL = (
     "https://raw.githubusercontent.com/ehdnsj96/gooditem-archive/main/history.json"
 )
 LOCAL_ARCHIVE_FILE = config.BASE_DIR / "web" / "history.json"
-USER_AGENT = "Mozilla/5.0 (compatible; dongap-lab-guard/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; kkultempick-guard/1.0)"
 
 
 def _http_get(url: str, timeout: float = 8.0) -> str:
@@ -220,6 +220,11 @@ def prune_unpublished_locks(
         theme_titles = {normalize_title(build_episode_title(theme_key, n)) for n in range(1, max_ep + 1)}
         if theme_titles & set(rss_titles):
             continue  # 유튜브에 게시된 제목이 있으면 유지
+        # 제목 후킹 문구가 바뀐 뒤에도(예: 2026-12-03 꿀템픽 리브랜딩) 예전 제목으로 올린 회차를
+        # 놓치지 않도록, 테마명이 들어간 RSS 제목도 게시된 회차로 본다(잠금 유지 = 중복 방지).
+        theme_name_key = normalize_title(THEMES[theme_key]["theme_name"])
+        if theme_name_key and any(theme_name_key in t for t in rss_titles):
+            continue
 
         if not used_map.get(theme_key) and not episode_map.get(theme_key):
             continue  # 애초에 잠금이 없으면 건드리지 않는다

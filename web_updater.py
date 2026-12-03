@@ -220,7 +220,7 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>돈값연구소 🧪 | 돈값 하는 쿠팡 꿀템 최저가 &amp; 실시간 검색</title>
+  <title>꿀템픽 🍯 | 매일 골라주는 쿠팡 꿀템 최저가 &amp; 실시간 검색</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     * {{
@@ -623,10 +623,10 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
     <!-- 프로필 카드 -->
     <div class="profile-card">
       <div class="avatar-wrap">
-        <img class="avatar" src="assets/profile.png" alt="돈값연구소">
+        <img class="avatar" src="assets/profile.png" alt="꿀템픽">
       </div>
-      <h1 class="profile-title">돈값연구소 🧪</h1>
-      <p class="profile-bio">"이건 진짜 돈값 한다!" 싶은 알짜배기 쿠팡 꿀템 &amp; 실시간 최저가</p>
+      <h1 class="profile-title">꿀템픽 🍯</h1>
+      <p class="profile-bio">매일 삶의 질을 확 올려주는 알짜배기 쿠팡 꿀템 &amp; 실시간 최저가</p>
       <div class="disclaimer-badge">
         <span>🔒</span> 쿠팡 파트너스 활동으로 수수료를 제공받습니다
       </div>
@@ -666,18 +666,18 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
       공식 채널
     </div>
     <div class="extra-links">
-      <a class="channel-btn" href="https://youtube.com/@dongap_lab" target="_blank" rel="noopener noreferrer">
+      <a class="channel-btn" href="https://youtube.com/@kkultempick_official" target="_blank" rel="noopener noreferrer">
         <div class="channel-left">
           <span class="channel-icon">📺</span>
-          <span>유튜브 돈값연구소 채널 바로가기</span>
+          <span>유튜브 꿀템픽 채널 바로가기</span>
         </div>
         <span class="channel-arrow">➔</span>
       </a>
     </div>
 
     <div class="footer">
-      돈값연구소 🧪 | 진짜 돈값 하는 가성비 필수템<br>
-      © 2026 dongap_lab. All rights reserved.
+      꿀템픽 🍯 | 매일 골라주는 가성비 꿀템<br>
+      © 2026 kkultempick_official. All rights reserved.
     </div>
   </div>
 
