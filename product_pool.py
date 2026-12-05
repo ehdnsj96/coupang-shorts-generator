@@ -1261,6 +1261,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/6590379595?itemId=14869152830&vendorItemId=82108197408&lptag=AF7086198"
             )
         ]
+    },
+
+    "fridge": {
+        "theme_name": "냉장고 식재료 보관 끝판왕",
+        "title_hooks": [
+            "6,310원 트레이부터, 냉장고 정리 꿀템 TOP 3",
+            "냉장고 문 열 때마다 스트레스라면 이 3가지",
+            "식재료 안 버리는 냉장고 보관 꿀템 TOP 3",
+        ],
+        "hook_title": "냉장고만 정리해도\n장보기 값이 줄어요!",
+        "hook_voice": "냉장고 문만 열면 뭐가 어디 있는지 몰라 다 꺼내놓고, 유통기한 넘긴 반찬 또 버리셨죠? 트레이 하나, 계란함 하나로 냉장고가 두 배 넓어지는, 쿠팡 보관 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "냉장고 문 열 때마다 스트레스?",
+        "hook_caption2": "식재료 안 버리는 보관 꿀템 3가지!",
+        "hook_image": str(assets / "fridge_tray.png"),
+        "hashtags": ["#냉장고정리", "#냉장고수납", "#계란보관함", "#자취꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="fridge_tray",
+                title="코멧 냉장고 정리 트레이, 투명, 10개",
+                header_badge="냉장고 정리 트레이",
+                discount="20% 할인",
+                price="6,310원",
+                tag="로켓배송",
+                card_badge_left="★ 4.8 (후기 2,185)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="냉장고 칸마다 딱 맞게 쪼개기",
+                caption2="10개 세트로 한 칸 정리 끝",
+                voice_script="첫 번째는 코멧 냉장고 정리 트레이입니다. 냉장고 선반마다 올려두면 칸이 열 개로 나뉘어서, 반찬통과 소스병이 섞이지 않고 딱 맞게 들어가요.",
+                image_path=str(assets / "fridge_tray.png"),
+                coupang_url="https://www.coupang.com/vp/products/8529481261?itemId=24695113005&vendorItemId=91704847032&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="fridge_egg",
+                title="달팽이리빙 퀴진드마망 자동 오픈 계란 한판 보관함 3단 30구",
+                header_badge="자동 오픈 계란 보관함",
+                discount="60% 할인",
+                price="7,120원",
+                tag="로켓배송",
+                card_badge_left="★ 4.7 (후기 1만 1,514)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="한 판 30구, 당기면 스르륵",
+                caption2="계란 깨질 일 없이 세로 보관",
+                voice_script="두 번째는 자동 오픈 계란 보관함입니다. 손잡이를 당기면 칸이 스르륵 올라와서 맨 아래 계란부터 쉽게 꺼낼 수 있고, 한 판 서른 구가 세로로 서서 냉장고 문칸을 반이나 줄여줘요.",
+                image_path=str(assets / "fridge_egg.png"),
+                coupang_url="https://www.coupang.com/vp/products/7136860724?itemId=17909609821&vendorItemId=85072304621&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="fridge_turntable",
+                title="코멧 다용도 투명 회전트레이, 클리어, 1개",
+                header_badge="360도 회전 트레이",
+                discount="2% 할인",
+                price="6,450원",
+                tag="로켓배송",
+                card_badge_left="★ 4.9 (후기 2,466)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="돌리기만 하면 뒤에 것도 나와요",
+                caption2="양념·음료·영양제 한 곳에",
+                voice_script="세 번째는 코멧 회전 트레이입니다. 냉장고 안쪽에 넣어둔 소스병이나 음료수도 트레이를 빙글 돌리면 바로 앞으로 나와서, 손을 깊숙이 넣을 필요가 없어요.",
+                image_path=str(assets / "fridge_turntable.png"),
+                coupang_url="https://www.coupang.com/vp/products/8401185194?itemId=24284985500&vendorItemId=91301276094&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "insulation": {
+        "theme_name": "겨울 난방비 다이어트 단열 꿀템",
+        "title_hooks": [
+            "6,810원 문풍지부터, 난방비 아끼는 단열 꿀템 TOP 3",
+            "관리비 고지서 보고 놀랐다면 이 3가지",
+            "창문 한 장 붙였더니 집이 따뜻해진 꿀템 TOP 3",
+        ],
+        "hook_title": "창문 하나 붙였더니\n난방비가 줄었어요!",
+        "hook_voice": "난방을 올려도 발밑이 계속 시리고 관리비만 오르셨죠? 창문 틈새와 유리 한 장만 막아도 집이 확 따뜻해지는, 쿠팡 단열 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "난방 올려도 발밑이 시리죠?",
+        "hook_caption2": "창문만 막아도 따뜻해지는 3가지!",
+        "hook_image": str(assets / "insulation_tape.png"),
+        "hashtags": ["#겨울단열", "#문풍지", "#난방비절약", "#단열뽁뽁이", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="insulation_tape",
+                title="탐사 홈 5중날 투명 문풍지 6M, 2개",
+                header_badge="5중날 투명 문풍지",
+                discount="36% 할인",
+                price="6,810원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 1만 616)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="창틀 틈새 찬바람 5중날로 차단",
+                caption2="투명이라 밖에서 안 보여요",
+                voice_script="첫 번째는 탐사 5중날 투명 문풍지입니다. 창틀 틈새에 붙이기만 하면 다섯 겹 날이 찬바람을 막아주고, 투명이라 창문을 가리지 않아서 여섯 미터 두 개로 집 전체를 붙일 수 있어요.",
+                image_path=str(assets / "insulation_tape.png"),
+                coupang_url="https://www.coupang.com/vp/products/4699157334?itemId=5915842842&vendorItemId=73213893762&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="insulation_pad",
+                title="코멧 창틈막이 패드 1m, 9개",
+                header_badge="창틈막이 스펀지 패드",
+                discount="67% 할인",
+                price="5,430원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 4,428)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="샷시 틈새 스펀지로 꽉 채우기",
+                caption2="가위로 잘라 창틀 길이 맞춤",
+                voice_script="두 번째는 코멧 창틈막이 패드입니다. 샤시 창틀 틈새에 스펀지를 끼워 넣기만 하면 바람이 지나갈 구멍이 사라지고, 가위로 잘라 창문 길이에 맞춰 쓸 수 있어요.",
+                image_path=str(assets / "insulation_pad.png"),
+                coupang_url="https://www.coupang.com/vp/products/7692234732?itemId=20573230724&vendorItemId=87648538654&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="insulation_bubble",
+                title="탐사 3중 단열뽁뽁이 에어캡 무지, 10m, 1개",
+                header_badge="3중 단열 에어캡",
+                discount="18% 할인",
+                price="8,890원",
+                tag="로켓배송",
+                card_badge_left="★ 4.7 (후기 2만 5,719)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="유리창 전체에 붙이면 끝",
+                caption2="뽁뽁이 한 겹에 온기가 갇혀요",
+                voice_script="세 번째는 탐사 3중 단열 에어캡입니다. 유리창 크기대로 잘라 물을 뿌려 붙이기만 하면 공기층이 생겨서, 창문에서 빠져나가던 열이 확 줄어요.",
+                image_path=str(assets / "insulation_bubble.png"),
+                coupang_url="https://www.coupang.com/vp/products/320451654?itemId=1025435884&vendorItemId=5468543804&lptag=AF7086198"
+            )
+        ]
     }
 }
 
