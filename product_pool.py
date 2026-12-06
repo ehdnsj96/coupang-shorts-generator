@@ -1385,6 +1385,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/320451654?itemId=1025435884&vendorItemId=5468543804&lptag=AF7086198"
             )
         ]
+    },
+
+    "mobile": {
+        "theme_name": "스마트폰 거치·충전 꿀템",
+        "title_hooks": [
+            "6,380원 거치대부터, 폰 때문에 책상 어수선한 분 필수템 TOP 3",
+            "침대에서 폰 떨어뜨릴 일 없어지는 꿀템 TOP 3",
+            "충전기 찾다 지친 분들을 위한 폰 거치·충전 꿀템 TOP 3",
+        ],
+        "hook_title": "폰 거치대 하나로\n책상이 넓어져요!",
+        "hook_voice": "폰을 어디에 두고 왔는지 찾느라 매번 뒤적이셨죠? 탁상 거치대에 침대 스탠드, 무선충전까지 한 자리에 정리하면 책상도 넓어지고 충전케이블 찾을 일도 없는, 쿠팡 폰 거치 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "폰 두고 매번 뒤적이셨죠?",
+        "hook_caption2": "책상 넓어지고 충전까지 되는 3가지!",
+        "hook_image": str(assets / "mobile_stand.png"),
+        "hashtags": ["#폰거치대", "#무선충전기", "#침대거치대", "#책상정리", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="mobile_stand",
+                title="홈플래닛 탁상용 접이식 스마트폰 거치대 6.5x11x12.5~16.5 cm, 화이트, 2개",
+                header_badge="접이식 탁상 거치대",
+                discount="2개 세트",
+                price="6,380원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1만 8,320)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="접으면 손바닥만 한 사이즈",
+                caption2="높이·각도 원하는 대로",
+                voice_script="첫 번째는 홈플래닛 탁상용 접이식 거치대입니다. 각도와 높이를 원하는 대로 맞출 수 있고, 접으면 손바닥만 해져서 서랍에 넣거나 여행 가방에 쏙 들어갑니다. 두 개 세트라 책상과 주방에 하나씩 두기 좋아요.",
+                image_path=str(assets / "mobile_stand.png"),
+                coupang_url="https://www.coupang.com/vp/products/7265236509?itemId=28280723082&vendorItemId=95233732497&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="mobile_bed",
+                title="홈플래닛 140cm 자바라 스탠드 탭 패드 태블릿 스마트폰 거치대 대형, 화이트, 1개",
+                header_badge="140cm 자바라 스탠드",
+                discount="39% 할인",
+                price="18,990원",
+                tag="로켓배송",
+                card_badge_left="★ 5 (후기 4만 4,552)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="누워서 보는 침대·소파 필수템",
+                caption2="폰부터 태블릿까지 거치",
+                voice_script="두 번째는 홈플래닛 140cm 자바라 스탠드입니다. 침대나 소파에 누워서도 팔 아프게 들고 있지 않아도 되고, 관절을 접어 원하는 높이와 각도로 맞출 수 있어서 태블릿으로 영상 볼 때 특히 편해요.",
+                image_path=str(assets / "mobile_bed.png"),
+                coupang_url="https://www.coupang.com/vp/products/4315812391?itemId=5014849487&vendorItemId=72324731271&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="mobile_charger",
+                title="SKY 필 W2P 아이언+ 15W 고속 무선충전기 패드 SKY-W2P, 나이트블랙, 1개",
+                header_badge="15W 무선충전 패드",
+                discount="76% 할인",
+                price="7,990원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1만 1,163)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="케이블 없이 올려만 두면 충전",
+                caption2="침대 옆·책상 위 충전 존",
+                voice_script="세 번째는 SKY 필 15W 무선충전 패드입니다. 케이블을 찾아 꽂을 필요 없이 폰만 올려두면 충전이 시작돼서, 잘 때도 책상에서도 충전 자리가 한 곳으로 정리됩니다.",
+                image_path=str(assets / "mobile_charger.png"),
+                coupang_url="https://www.coupang.com/vp/products/8556418112?itemId=2993865813&vendorItemId=70982156417&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "airfryer": {
+        "theme_name": "에어프라이어·전자레인지 살림 꿀템",
+        "title_hooks": [
+            "4,220원부터, 에어프라이어 쓸 때 필수 꿀템 TOP 3",
+            "에어프라이어 설거지 3배 줄이는 꿀템 TOP 3",
+            "종이호일만 쓰고 있었다면 이것도 보세요 TOP 3",
+        ],
+        "hook_title": "에어프라이어 설거지\n3배 줄이는 꿀템!",
+        "hook_voice": "에어프라이어 꺼낼 때마다 기름때 닦는 것도 지겹고, 반찬 데울 때 그릇 찾는 것도 번거로우셨죠? 종이호일과 실리콘 용기, 돔 커버 하나면 설거지가 확 줄어드는, 쿠팡 주방 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "에어프라이어 설거지 지겹죠?",
+        "hook_caption2": "한 겹 깔면 설거지가 사라지는 3가지!",
+        "hook_image": str(assets / "airfryer_liner.png"),
+        "hashtags": ["#에어프라이어", "#전자레인지", "#종이호일", "#주방꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="airfryer_liner",
+                title="탐사 에어프라이어 종이호일 중형, 60개",
+                header_badge="에어프라이어 종이호일",
+                discount="56% 할인",
+                price="4,300원",
+                tag="로켓배송",
+                card_badge_left="★ 5 (후기 1만 8,108)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="한 장 깔고 그냥 버리면 끝",
+                caption2="기름 묻은 바스켓 안 닦아도 돼요",
+                voice_script="첫 번째는 탐사 에어프라이어 종이호일입니다. 바스켓에 한 장 깔고 조리한 다음 그대로 버리면 기름때를 닦을 일이 거의 없어지고, 예순 장이라 매일 써도 두 달은 갑니다.",
+                image_path=str(assets / "airfryer_liner.png"),
+                coupang_url="https://www.coupang.com/vp/products/1262046268?itemId=2263240484&vendorItemId=70260502966&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="airfryer_pot",
+                title="인콕 실리콘 에어프라이어 용기, 크림베이지, 1개",
+                header_badge="실리콘 조리 용기",
+                discount="3% 할인",
+                price="13,960원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,752)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="채반까지 들어있는 실리콘 냄비",
+                caption2="에어프라이어·전자레인지 다 OK",
+                voice_script="두 번째는 인콕 실리콘 에어프라이어 용기입니다. 종이호일과 달리 모양이 잡혀 있어서 국물 있는 요리도 새지 않고, 채반이 들어 있어 기름이 빠지고 식기세척기에도 넣을 수 있어요.",
+                image_path=str(assets / "airfryer_pot.png"),
+                coupang_url="https://www.coupang.com/vp/products/5619841346?itemId=9106451324&vendorItemId=76392727205&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="airfryer_cover",
+                title="히키스 전자레인지 냉장고 돔형 푸드커버, 베이지, 1개",
+                header_badge="돔형 푸드커버",
+                discount="특가할인",
+                price="4,220원",
+                tag="로켓배송",
+                card_badge_left="★ 5 (후기 8,068)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="전자레인지 돌릴 때 그릇째 덮기",
+                caption2="냉장고 보관까지 한 개로",
+                voice_script="세 번째는 히키스 돔형 푸드커버입니다. 전자레인지에 데울 때 뚜껑 대신 덮어두면 음식물이 튀지 않아 안쪽을 닦을 일이 없고, 손잡이가 달려 있어 뜨거울 때도 쉽게 들 수 있어요.",
+                image_path=str(assets / "airfryer_cover.png"),
+                coupang_url="https://www.coupang.com/vp/products/5498040057?itemId=8532023654&vendorItemId=75819456702&lptag=AF7086198"
+            )
+        ]
     }
 }
 
