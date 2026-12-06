@@ -440,15 +440,18 @@ def run_daily_job(
 
     print(f"\n=======================================================")
     print(f"🚀 쇼츠 자동 생성 슬롯 [{current_hour_slot}]: [{selected_script.topic}]")
-    print(f"🎨 디자인 모드: 화사한 룸 미니멀 클린 (아이 목소리 적용)")
+    print(f"🎨 디자인 모드: 4D 시네마틱 모션 배경 + 모바일 세이프존 자막")
     print(f"=======================================================\n")
 
     for i, slide in enumerate(selected_script.slides):
         print(f"[{i+1}/{len(selected_script.slides)}] {slide.step_name} 슬라이드 처리 중...")
 
-        # 1. 슬라이드 이미지 렌더링
+        # 1. 슬라이드 렌더링 — 불투명 PNG(썸네일·폴백) + 투명 RGBA 오버레이(영상 합성용)
         img_path = work_dir / f"slide_{i:02d}.png"
         renderer.render_slide(slide, img_path)
+        overlay_path = work_dir / f"overlay_{i:02d}.png"
+        render_overlay = getattr(renderer, "render_overlay", None)
+        has_overlay = bool(render_overlay and render_overlay(slide, overlay_path))
 
         # 2. AI 성우 음성 생성
         audio_path = work_dir / f"voice_{i:02d}.mp3"
@@ -456,7 +459,10 @@ def run_daily_job(
         total_duration += duration
 
         print(f"   -> 음성 길이: {duration:.2f}초 | 멘트: \"{slide.voice_script[:25]}...\"")
-        slide_items.append((img_path, audio_path, duration))
+        if has_overlay:
+            print(f"   -> 4D 오버레이 {overlay_path.name} "
+                  f"(세이프존 밖 픽셀 {getattr(renderer, 'last_safe_violation', 0)})")
+        slide_items.append((overlay_path if has_overlay else img_path, audio_path, duration))
 
     # 3. 비디오 인코딩 및 최종 병합
     safe_topic = "".join([c for c in selected_script.topic if c.isalnum() or c in (" ", "_")]).rstrip().replace(" ", "_")
@@ -467,6 +473,9 @@ def run_daily_job(
     if total_duration > 59.0:
         print(f"⚠️ 예상 길이 {total_duration:.1f}초 — 쇼츠 60초 제한에 가깝습니다.")
     success = video_builder.build_shorts_video(slide_items, output_video_path)
+    report = getattr(video_builder, "last_report", None)
+    if report:
+        print(f"🎞️ 인코딩 결과: {report}")
 
     # 1번 훅 인트로 슬라이드를 비디오와 동일한 이름의 썸네일 파일로 자동 보존
     thumb_path = output_video_path.with_suffix(".thumb.png")

@@ -1,21 +1,118 @@
+"""꿀템픽 쇼츠 슬라이드 렌더러 — 4D 모션 배경 + 투명 오버레이 에디션.
+
+두 가지 출력을 만든다.
+
+* ``render_overlay(slide, path)``  → **투명 RGBA PNG** 오버레이.
+  배경은 넣지 않고(영상에서 4D 배경 플레이트가 깔린다) 가독성용 소프트 스크림 +
+  입체 그림자가 있는 플로팅 상품 카드 + 가격/핵심 포인트 배지 + 자막만 올린다.
+  핵심 텍스트는 유튜브 쇼츠 모바일 세이프존(x 60~880, y 200~1180) 안쪽에만 배치하고,
+  알파 채널까지 물리적으로 세이프존 밖에서 0 으로 잘라낸다(``mask_to_safe``).
+
+* ``render_slide(slide, path)``    → **불투명 RGB PNG**(기존 API·썸네일용).
+  같은 오버레이를 4D 인트로 배경의 정지 프레임 위에 합성해, 유튜브 썸네일이
+  영상 첫 프레임과 똑같은 톤으로 보이게 한다. 배경 에셋/ffmpeg 이 없으면
+  PIL 그라데이션으로 대체하므로 어느 환경에서도 썸네일은 항상 나온다.
+"""
+
 import re
+import subprocess
 from pathlib import Path
-from typing import Optional, List, Dict, Any
-from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
-from models import Slide
+from typing import List, Optional, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
 import config
+from models import Slide
+
+# ── 유튜브 쇼츠 모바일 세이프존 ───────────────────────────────────────────────
+#   x 60~880   : 우측 좋아요/댓글/공유 레일(x 880~1080) 회피
+#   y 200~1180 : 상단 뒤로/검색(y 0~200), 하단 채널명·제목·내비게이션(y 1180~1920) 회피
+SAFE = (60, 200, 880, 1180)
+CONTENT = (76, 212, 864, 1156)          # 실제 배치 영역(세이프존 안쪽 여백)
+
+# ── 팔레트 ───────────────────────────────────────────────────────────────────
+GOLD = (255, 199, 71)
+AMBER = (255, 168, 62)
+YELLOW = (255, 235, 0)
+WHITE = (255, 255, 255)
+CREAM = (247, 244, 238)
+MUTED = (206, 214, 228)
+DIM = (150, 160, 178)
+INK = (14, 17, 26)
+RED = (232, 62, 46)
+BLUE = (0, 122, 255)
+
+
+def _wrap(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int) -> List[str]:
+    """공백 기준 줄바꿈 + 한 단어가 폭을 넘으면 글자 단위로 쪼갠다(한글 상품명 대응)."""
+    lines: List[str] = []
+    for para in str(text or "").split("\n"):
+        para = para.strip()
+        if not para:
+            continue
+        cur = ""
+        for token in para.split(" "):
+            trial = f"{cur} {token}".strip()
+            if draw.textlength(trial, font=font) <= max_w:
+                cur = trial
+                continue
+            if cur:
+                lines.append(cur)
+            # 토큰 자체가 폭보다 길면 글자 단위로 자른다
+            while draw.textlength(token, font=font) > max_w and len(token) > 1:
+                cut = len(token)
+                while cut > 1 and draw.textlength(token[:cut], font=font) > max_w:
+                    cut -= 1
+                lines.append(token[:cut])
+                token = token[cut:]
+            cur = token
+        if cur:
+            lines.append(cur)
+    return lines
+
+
+def _fit_text(draw, text, font_path, sizes, max_w, max_lines):
+    """폭/줄 수에 맞는 가장 큰 폰트 크기와 줄 목록을 돌려준다."""
+    font = ImageFont.truetype(str(font_path), sizes[-1])
+    lines = _wrap(draw, text, font, max_w)
+    for size in sizes:
+        font = ImageFont.truetype(str(font_path), size)
+        lines = _wrap(draw, text, font, max_w)
+        if len(lines) <= max_lines:
+            break
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        last = lines[-1]
+        while last and draw.textlength(last + "…", font=font) > max_w:
+            last = last[:-1]
+        lines[-1] = last.rstrip() + "…"
+    return font, lines
+
+
+def _ellipsis(draw, text, font, max_w):
+    text = str(text or "").strip()
+    if draw.textlength(text, font=font) <= max_w:
+        return text
+    while text and draw.textlength(text + "…", font=font) > max_w:
+        text = text[:-1]
+    return text.rstrip() + "…"
 
 
 class SlideRenderer:
-    def __init__(self, width: int = config.VIDEO_WIDTH, height: int = config.VIDEO_HEIGHT, theme: str = "bright_room_minimal"):
+    def __init__(self, width: int = config.VIDEO_WIDTH, height: int = config.VIDEO_HEIGHT,
+                 theme: str = "bright_room_minimal"):
         self.width = width
         self.height = height
         self.theme = theme
         self.font_bold_path = config.FONT_BOLD_PATH
         self.font_extrabold_path = config.FONT_EXTRABOLD_PATH
-        self.bg_path = config.ASSETS_DIR / "bright_room_bg.png"
+        self.bg_path = config.ASSETS_DIR / "bright_room_bg.png"      # (레거시) 사용 안 함
+        self.bg_intro = config.ASSETS_DIR / "bg_4d_intro.mp4"
+        self.last_safe_violation = 0
 
-    def _get_font(self, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
+    # ── 기본 유틸 ────────────────────────────────────────────────────────────
+    def _font(self, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
         target_path = self.font_extrabold_path if bold else self.font_bold_path
         if target_path and Path(target_path).exists():
             try:
@@ -24,129 +121,155 @@ class SlideRenderer:
                 pass
         return ImageFont.load_default()
 
-    def _draw_background(self) -> Image.Image:
-        """화사한 화이트 인테리어 룸 배경 + 텍스트 가독성 소프트 오버레이"""
-        if self.bg_path.exists():
+    # 기존 외부 호출 호환
+    _get_font = _font
+
+    def _text(self, draw, xy, text, font, fill, stroke: int = 0, stroke_fill=(0, 0, 0, 170),
+              anchor=None):
+        draw.text(xy, text, font=font, fill=fill, stroke_width=stroke,
+                  stroke_fill=stroke_fill, anchor=anchor)
+
+    def _fit_title(self, draw, title_text, max_width, base: int = 54, minimum: int = 30):
+        """기존 API 호환: 줄별 폰트 축소."""
+        font, lines = _fit_text(draw, title_text, self.font_bold_path,
+                                list(range(base, minimum - 1, -2)), max_width, 4)
+        return "\n".join(lines), font
+
+    # ── 플로팅 카드 / 배지 ───────────────────────────────────────────────────
+    def _soft_shadow(self, size, radius, blur=30, alpha=130, offset=(0, 18)):
+        sh = Image.new("RGBA", (size[0] + blur * 2, size[1] + blur * 2), (0, 0, 0, 0))
+        d = ImageDraw.Draw(sh)
+        d.rounded_rectangle([blur + offset[0], blur + offset[1],
+                             blur + offset[0] + size[0], blur + offset[1] + size[1]],
+                            radius=radius, fill=(0, 0, 0, alpha))
+        return sh.filter(ImageFilter.GaussianBlur(blur)), blur
+
+    def _glass(self, size, radius, fill=(255, 255, 255, 246), outline=(255, 255, 255, 255),
+               width: int = 2):
+        panel = Image.new("RGBA", size, (0, 0, 0, 0))
+        ImageDraw.Draw(panel).rounded_rectangle([0, 0, size[0] - 1, size[1] - 1],
+                                                radius=radius, fill=fill, outline=outline,
+                                                width=width)
+        return panel
+
+    def _place_card(self, canvas, panel, box, radius, shadow_alpha=120, shadow_blur=26):
+        """카드 + 소프트 그림자를 캔버스에 얹는다(입체감). 그림자는 세이프존 밖으로 새지 않게 자른다."""
+        w, h = box[2] - box[0], box[3] - box[1]
+        shadow, pad = self._soft_shadow((w, h), radius, blur=shadow_blur, alpha=shadow_alpha)
+        canvas.alpha_composite(self._clip_safe(shadow, (box[0] - pad, box[1] - pad)),
+                               (box[0] - pad, box[1] - pad))
+        canvas.alpha_composite(panel, (box[0], box[1]))
+
+    def _safe_mask(self) -> Image.Image:
+        """세이프존 안쪽 255 · 경계 12px 페더 · 바깥 0 인 L 마스크(그림자 클리핑용)."""
+        if getattr(self, "_smask", None) is None:
+            probe = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 255))
+            self._smask = self.mask_to_safe(probe).getchannel("A")
+        return self._smask
+
+    def _clip_safe(self, layer: Image.Image, pos) -> Image.Image:
+        mask = self._safe_mask().crop((pos[0], pos[1], pos[0] + layer.width, pos[1] + layer.height))
+        out = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+        out.paste(layer, (0, 0), mask)
+        return out
+
+    def _pill(self, draw, xy, text, font, fg, bg, border=None, pad_x=26, pad_y=14,
+              radius=None, anchor_right=False):
+        tw = draw.textlength(text, font=font)
+        w = int(tw + pad_x * 2)
+        h = int(font.size * 1.16 + pad_y * 2)
+        x = xy[0] - w if anchor_right else xy[0]
+        y = xy[1]
+        r = h // 2 if radius is None else radius
+        draw.rounded_rectangle([x, y, x + w, y + h], radius=r, fill=bg,
+                               outline=border, width=2 if border else 0)
+        draw.text((x + w / 2, y + h / 2), text, font=font, fill=fg, anchor="mm")
+        return (x, y, x + w, y + h)
+
+    # ── 세이프존 마스크 ──────────────────────────────────────────────────────
+    def mask_to_safe(self, layer: Image.Image, feather: int = 12) -> Image.Image:
+        x0, y0, x1, y1 = SAFE
+        a = np.array(layer.getchannel("A")).astype(np.float32)
+        yy = np.arange(self.height, dtype=np.float32)[:, None]
+        xx = np.arange(self.width, dtype=np.float32)[None, :]
+        gx = np.clip(np.minimum(xx - x0, x1 - xx) / feather, 0, 1)
+        gy = np.clip(np.minimum(yy - y0, y1 - yy) / feather, 0, 1)
+        layer.putalpha(Image.fromarray((a * gx * gy).astype(np.uint8), "L"))
+        return layer
+
+    def safe_violation(self, layer: Image.Image):
+        a = np.array(layer.getchannel("A"))
+        x0, y0, x1, y1 = SAFE
+        mask = a > 8
+        mask[y0:y1 + 1, x0:x1 + 1] = False
+        return int(mask.sum()), layer.getbbox()
+
+    # ── 스크림(가독성) ───────────────────────────────────────────────────────
+    def _scrim(self) -> Image.Image:
+        """상/하단 소프트 비네팅 + 자막 뒤 은은한 다크 글로우(배경은 살린다)."""
+        yy = np.linspace(0, 1, self.height, dtype=np.float32)[:, None]
+        xx = np.linspace(0, 1, self.width, dtype=np.float32)[None, :]
+
+        top = 0.34 * np.clip((0.17 - yy) / 0.17, 0, 1) ** 1.15
+        bottom = 0.42 * np.clip((yy - 0.58) / 0.42, 0, 1) ** 1.10
+        right = 0.16 * np.clip((xx - 0.78) / 0.22, 0, 1) ** 1.30
+
+        cx, cy = 0.42, 0.36
+        r = np.sqrt(((xx - cx) / 0.58) ** 2 + ((yy - cy) / 0.44) ** 2)
+        glow = 0.26 * np.clip(1 - r, 0, 1) ** 1.35
+
+        alpha = np.clip(0.10 + top + bottom + right + glow, 0, 0.86)
+        rgba = np.zeros((self.height, self.width, 4), dtype=np.uint8)
+        rgba[..., 0], rgba[..., 1], rgba[..., 2] = 6, 8, 13
+        rgba[..., 3] = (alpha * 255).astype(np.uint8)
+        return Image.fromarray(rgba, "RGBA")
+
+    # ── 공통 헤더 ────────────────────────────────────────────────────────────
+    def _header(self, draw, right_text: str, right_fg=GOLD):
+        x0, y0, x1, _ = CONTENT
+        f_brand = self._font(30)
+        self._pill(draw, (x0, y0), "꿀템픽", f_brand, INK, (255, 255, 255, 238),
+                   radius=12, pad_x=24, pad_y=12)
+        f_tag = self._font(28)
+        self._pill(draw, (x1, y0 + 2), right_text, f_tag, right_fg, (0, 0, 0, 150),
+                   border=(255, 255, 255, 70), radius=12, pad_x=22, pad_y=12,
+                   anchor_right=True)
+
+    # ── 상품 사진 ────────────────────────────────────────────────────────────
+    def _photo_card(self, canvas, box, image_path: Optional[str], radius: int = 26,
+                    inset: int = 12):
+        x0, y0, x1, y1 = box
+        w, h = x1 - x0, y1 - y0
+        panel = self._glass((w, h), radius, fill=(255, 255, 255, 247),
+                            outline=(255, 255, 255, 255), width=2)
+        self._place_card(canvas, panel, box, radius, shadow_alpha=125, shadow_blur=28)
+
+        inner_w, inner_h = w - inset * 2, h - inset * 2
+        if image_path and Path(image_path).exists():
             try:
-                bg = Image.open(self.bg_path).convert("RGBA")
-                bg = ImageOps.fit(bg, (self.width, self.height), method=Image.Resampling.LANCZOS)
-            except Exception:
-                bg = Image.new("RGBA", (self.width, self.height), (248, 249, 252, 255))
-        else:
-            bg = Image.new("RGBA", (self.width, self.height), (248, 249, 252, 255))
+                photo = Image.open(image_path).convert("RGB")
+                # 원본 비율 그대로 축소(잘림 0%) — 상품이 잘리지 않게 흰 여백으로 채운다
+                photo.thumbnail((inner_w, inner_h), Image.Resampling.LANCZOS)
+                plate = Image.new("RGB", (inner_w, inner_h), (255, 255, 255))
+                plate.paste(photo, ((inner_w - photo.width) // 2, (inner_h - photo.height) // 2))
+                mask = Image.new("L", (inner_w, inner_h), 0)
+                ImageDraw.Draw(mask).rounded_rectangle([0, 0, inner_w, inner_h],
+                                                      radius=max(8, radius - 10), fill=255)
+                canvas.paste(plate, (x0 + inset, y0 + inset), mask=mask)
+                return
+            except Exception as e:      # 사진 실패해도 카드는 남긴다
+                print(f"[SlideRenderer] 이미지 로드 에러: {e}")
 
-        overlay = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
-        odraw = ImageDraw.Draw(overlay)
-        # 상단 헤더 영역 소프트 화이트
-        for y in range(300):
-            alpha = int(140 * (1 - y / 300))
-            odraw.line([(0, y), (self.width, y)], fill=(255, 255, 255, alpha))
-        # 하단 자막 영역 클린 다크 소프트 비네팅
-        for y in range(self.height - 430, self.height):
-            alpha = int(185 * ((y - (self.height - 430)) / 430))
-            odraw.line([(0, y), (self.width, y)], fill=(15, 20, 32, alpha))
+        ph = Image.new("RGBA", (inner_w, inner_h), (232, 236, 244, 255))
+        canvas.paste(ph, (x0 + inset, y0 + inset))
 
-        return Image.alpha_composite(bg, overlay).convert("RGB")
-
-    def _fit_title(self, draw: ImageDraw.ImageDraw, title_text: str, max_width: int, base: int = 54, minimum: int = 30):
-        """제목이 화면 폭을 넘지 않도록 줄별로 폰트 크기를 줄이고, 최소 크기에서도 넘치면 말줄임한다."""
-        lines = title_text.split("\n")
-        size = base
-        while size > minimum:
-            font = self._get_font(size, bold=True)
-            if all(draw.textlength(line, font=font) <= max_width for line in lines):
-                return "\n".join(lines), font
-            size -= 2
-
-        font = self._get_font(minimum, bold=True)
-        fitted = []
-        for line in lines:
-            while line and draw.textlength(line, font=font) > max_width:
-                line = line[:-1]
-            if line != lines[len(fitted)]:
-                line = line.rstrip() + "…"
-            fitted.append(line)
-        return "\n".join(fitted), font
-
-    def _draw_top_header(self, draw: ImageDraw.ImageDraw, tag_text: str, title_text: str):
-        """꿀템픽 상단 브랜딩 & 메인 타이틀"""
-        f_badge = self._get_font(26, bold=True)
-        draw.rounded_rectangle([60, 60, 260, 110], radius=14, fill=(255, 255, 255, 235), outline=(220, 226, 238), width=1)
-        draw.text((160, 72), "꿀템픽", font=f_badge, fill=(20, 25, 38), anchor="mt")
-
-        f_rank = self._get_font(28, bold=True)
-        draw.text((self.width - 60, 72), tag_text, font=f_rank, fill=(0, 102, 255), anchor="ra")
-
-        # 긴 상품명도 잘리지 않게 폭에 맞춰 자동 축소
-        fitted_title, f_title = self._fit_title(draw, title_text, self.width - 120)
-        draw.multiline_text((60, 135), fitted_title, font=f_title, fill=(18, 24, 38), spacing=8)
-
-    def _draw_viral_subtitle(self, draw: ImageDraw.ImageDraw, line1: str, line2: Optional[str] = None, y: int = 1500):
-        """중앙 정렬 방송용 볼드 외곽선 자막"""
-        f_sub1 = self._get_font(58, bold=True)
-        f_sub2 = self._get_font(48, bold=True)
-        if line1:
-            draw.text((self.width // 2, y), line1, font=f_sub1, fill=(255, 235, 0), stroke_width=8, stroke_fill=(15, 18, 25), anchor="mt")
-        if line2:
-            draw.text((self.width // 2, y + 82), line2, font=f_sub2, fill=(255, 255, 255), stroke_width=8, stroke_fill=(15, 18, 25), anchor="mt")
-
-    def render_slide(self, slide: Slide, output_path: Path, with_character: bool = False):
-        output_path.parent.mkdir(exist_ok=True, parents=True)
-        if slide.step_name == "HOOK":
-            img = self._render_hook_slide(slide)
-        elif slide.step_name == "OUTRO":
-            img = self._render_outro_slide(slide)
-        else:
-            img = self._render_item_slide(slide)
-
-        img.save(str(output_path), format="PNG")
-
-    # 테마별 훅 스타일 (문구·컬러). 순서 중요: 위에서부터 먼저 매칭된다.
-    HOOK_STYLES = [
-        (("냉장고", "계란", "식재료"), {"palette": (44, 118, 168), "tag": "냉장고 고수들이 쓰는", "line1": "냉장고 보관 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("난방", "단열", "문풍지", "창틈"), {"palette": (198, 96, 40), "tag": "관리비 아끼는 겨울 준비", "line1": "창문만 막아도", "line2": "난방비 다이어트 TOP 3!"}),
-        (("자취", "living"), {"palette": (0, 102, 255), "tag": "자취 3년차가 직접 꼽은", "line1": "삶의 질 떡상", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("주방", "살림"), {"palette": (230, 65, 30), "tag": "살림 고수들이 숨겨둔", "line1": "주방 살림 혁명", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("식비", "간편식", "food"), {"palette": (15, 140, 75), "tag": "외식비 30만원 아끼는", "line1": "식비 절약 간편식", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("데스크",), {"palette": (95, 60, 225), "tag": "일잘러들이 몰래 쓰는", "line1": "직장인 데스크테리어", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("욕실", "샤워"), {"palette": (0, 150, 136), "tag": "샤워만 해도 리셋되는", "line1": "욕실·샤워 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("차 안", "차량", "운전"), {"palette": (33, 64, 95), "tag": "세차장 안 가도 되는", "line1": "차 안 리셋 꿀템", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("청소",), {"palette": (0, 168, 205), "tag": "청소 고수들이 쓰는", "line1": "청소 끝판왕 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("가습", "습도", "건조"), {"palette": (0, 130, 160), "tag": "건조한 겨울엔 이거", "line1": "실내 가습 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("방한", "겨울", "한파"), {"palette": (200, 62, 70), "tag": "출근길 한파엔 이거", "line1": "겨울 방한 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("세탁", "의류", "보풀", "빨래"), {"palette": (186, 62, 130), "tag": "세탁 고수들이 쓰는", "line1": "세탁·의류관리 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("숙면", "수면", "침실"), {"palette": (66, 58, 140), "tag": "숙면 부르는 침실템", "line1": "숙면 침실 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("홈카페", "커피"), {"palette": (108, 71, 42), "tag": "카페 커피값 아끼는", "line1": "홈카페 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("홈트", "운동", "헬스"), {"palette": (18, 122, 92), "tag": "거실이 헬스장 되는", "line1": "홈트·실내운동 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("멍집사",), {"palette": (188, 96, 52), "tag": "집사들이 매일 쓰는", "line1": "냥·멍 집사 필수템", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("현관", "신발"), {"palette": (72, 96, 120), "tag": "현관이 깔끔해지는", "line1": "현관·신발장 꿀템", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("캠핑", "차박"), {"palette": (36, 72, 110), "tag": "주말 캠핑 짐 반으로", "line1": "캠핑·차박 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("여행", "출장"), {"palette": (0, 110, 170), "tag": "여행 고수들이 챙기는", "line1": "여행·출장 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
-        (("수납", "정리"), {"palette": (140, 95, 45), "tag": "정리 고수들이 쓰는", "line1": "수납·정리 끝판왕", "line2": "쿠팡 꿀템 TOP 3!"}),
-        (("마사지", "안마", "피로"), {"palette": (206, 73, 88), "tag": "직장인들이 매일 쓰는", "line1": "직장인 피로 리셋", "line2": "바디케어 꿀템 TOP 3!"}),
-        (("조명", "무드등", "센서등"), {"palette": (198, 134, 34), "tag": "전등 공사 없이", "line1": "집이 달라지는 조명", "line2": "쿠팡 꿀템 TOP 3!"}),
-    ]
-
-    def _split_rating(self, text: str):
-        """'★ 5.0 (후기 2만+)' → ('★ 5.0', '(후기 2만+)'). 없으면 그대로 돌려준다."""
-        text = (text or "").strip()
-        m = re.search(r"[★☆]\s*\d+(?:\.\d+)?", text)
-        if not m:
-            return "", text
-        star = m.group(0)
-        return star, text.replace(star, "", 1).strip()
-
+    # ═════════════════════════════════════════════════════════════════════════
+    #  HOOK
+    # ═════════════════════════════════════════════════════════════════════════
     def _hook_style(self, slide: Slide) -> dict:
-        """훅 슬라이드 문구·컬러를 테마에 맞춰 정한다.
-
-        등록되지 않은 새 테마는 데스크 문구로 대체되지 않고,
-        에피소드에 실제로 담긴 훅 문구(theme_info)를 그대로 사용한다.
-        """
         probe = " ".join(filter(None, [
-            slide.main_title or "",
-            slide.header_badge or "",
-            slide.caption_line1 or "",
-            slide.caption_line2 or "",
+            slide.main_title or "", slide.header_badge or "",
+            slide.caption_line1 or "", slide.caption_line2 or "",
         ]))
         for keywords, style in self.HOOK_STYLES:
             if any(k in probe for k in keywords):
@@ -162,305 +285,311 @@ class SlideRenderer:
             "line2": lines[1] if len(lines) > 1 else "",
         }
 
-    def _render_hook_slide(self, slide: Slide) -> Image.Image:
-        """센터 집중형 바이럴 훅: 모바일 상하단 잘림 0% · 카테고리 타깃 뱃지 + 초대형 볼드 타이틀 + 실물 3종 프리뷰"""
-        img = self._draw_background()
-        width, height = self.width, self.height
-
-        # 테마 판별 및 컬러 팔레트
+    def _draw_hook(self, img: Image.Image, slide: Slide):
+        d = ImageDraw.Draw(img)
+        x0, y0, x1, y1 = CONTENT
+        max_w = x1 - x0
         style = self._hook_style(slide)
-        palette = {"pill_bg": style["palette"], "accent": style["palette"]}
-        target_tag = style["tag"]
-        line1 = style["line1"]
-        line2 = style["line2"]
 
-        # 화면 정중앙 대형 히어로 카드 (y: 440 ~ 1400: 모바일 상단 메뉴 및 하단 UI에 절대 잘리지 않는 황금 안전 구역)
-        card_w, card_h = 980, 960
-        cx = (width - card_w) // 2
-        cy = 440
+        self._header(d, "TOP 3" if not re.search(r"\d+탄", slide.header_badge or "") else
+                     re.search(r"\d+탄", slide.header_badge or "").group(0))
 
-        base_rgba = img.convert("RGBA")
-        shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        sdraw = ImageDraw.Draw(shadow)
-        sdraw.rounded_rectangle([cx + 10, cy + 20, cx + card_w - 10, cy + card_h + 30], radius=44, fill=(0, 0, 0, 45))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(35))
-        base_rgba = Image.alpha_composite(base_rgba, shadow)
+        # 카테고리 킥커
+        self._text(d, (x0, y0 + 66), _ellipsis(d, style["tag"], self._font(30), max_w - 40),
+                   self._font(30), GOLD, stroke=3)
 
-        card = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
-        cdraw = ImageDraw.Draw(card)
-        cdraw.rounded_rectangle([0, 0, card_w, card_h], radius=42, fill=(255, 255, 255, 252), outline=(220, 228, 242), width=2)
+        # 초대형 훅 타이틀 (각 줄은 반드시 한 줄 안에 들어오게 자동 축소)
+        ty = y0 + 116
+        f1, lines1 = _fit_text(d, style["line1"], self.font_extrabold_path,
+                               (94, 86, 78, 70, 62, 54), max_w, 1)
+        self._text(d, (x0, ty), lines1[0], f1, WHITE, stroke=6)
+        ty += int(f1.size * 1.16)
+        if style["line2"]:
+            f2, lines2 = _fit_text(d, style["line2"], self.font_extrabold_path,
+                                   (84, 76, 68, 60, 54, 48), max_w, 1)
+            self._text(d, (x0, ty), lines2[0], f2, GOLD, stroke=6)
+            ty += int(f2.size * 1.16)
+        ty += 6
 
-        # 1. 센터 카테고리 / 타깃팅 뱃지
-        f_pill = self._get_font(34, bold=True)
-        bbox = f_pill.getbbox(target_tag)
-        pw = bbox[2] - bbox[0] + 70
-        px = (card_w - pw) // 2
-        py = 50
-        cdraw.rounded_rectangle([px, py, px + pw, py + 68], radius=22, fill=palette["pill_bg"])
-        cdraw.text((card_w // 2, py + 14), target_tag, font=f_pill, fill=(255, 255, 255), anchor="mt")
+        # 금빛 룰
+        d.rectangle([x0, ty, x0 + 150, ty + 6], fill=GOLD)
+        ty += 26
 
-        # 2. 초대형 볼드 센터 타이틀
-        f_title = self._get_font(74, bold=True)
-        cdraw.text((card_w // 2, 160), line1, font=f_title, fill=(25, 31, 40), anchor="mt")
-        cdraw.text((card_w // 2, 258), line2, font=f_title, fill=palette["accent"], anchor="mt")
+        # 고전환 트리거 배너
+        f_trig = self._font(32)
+        trig = '"1번은 진짜 무조건 사세요!"'
+        self._pill(d, (x0, ty), trig, f_trig, INK, YELLOW, border=(255, 214, 0, 255),
+                   radius=14, pad_x=24, pad_y=13)
+        ty += 86
 
-        # 3. 고전환 트리거 옐로우 배너
-        f_trig = self._get_font(38, bold=True)
-        trig_text = '"1번은 진짜 무조건 사세요!"'
-        tbox = f_trig.getbbox(trig_text)
-        tw = tbox[2] - tbox[0] + 60
-        tx = (card_w - tw) // 2
-        ty = 370
-        cdraw.rounded_rectangle([tx, ty, tx + tw, ty + 70], radius=18, fill=(255, 235, 0), outline=(230, 205, 0), width=2)
-        cdraw.text((card_w // 2, ty + 15), trig_text, font=f_trig, fill=(17, 24, 39), anchor="mt")
-
-        # 4. 실물 3종 미니 쇼케이스
-        f_num = self._get_font(24, bold=True)
-        f_ititle = self._get_font(22, bold=True)
-        f_iprice = self._get_font(24, bold=True)
-
-        slot_w = 280
-        slot_gap = 25
-        start_x = (card_w - (slot_w * 3 + slot_gap * 2)) // 2
-        slot_y = 480
-
-        items_info = slide.preview_items or []
+        # 3종 프리뷰 (세이프존 폭 788 = 244*3 + 28*2)
+        items = slide.preview_items or []
+        slot_w, gap = 244, 28
+        card_h = 330
         for i in range(3):
-            sx = start_x + i * (slot_w + slot_gap)
-            cdraw.rounded_rectangle([sx, slot_y, sx + slot_w, slot_y + 420], radius=24, fill=(245, 248, 253), outline=(225, 232, 242), width=1)
+            sx = x0 + i * (slot_w + gap)
+            box = (sx, ty, sx + slot_w, ty + card_h)
+            panel = self._glass((slot_w, card_h), 24, fill=(16, 20, 30, 210),
+                                outline=(255, 255, 255, 80), width=2)
+            self._place_card(img, panel, box, 24, shadow_alpha=110, shadow_blur=18)
 
-            if i < len(items_info):
-                it = items_info[i]
-                img_path = Path(it.get("image_path", ""))
-                if img_path.exists():
+            if i < len(items):
+                it = items[i] or {}
+                ip = it.get("image_path")
+                if ip and Path(str(ip)).exists():
                     try:
-                        thumb = Image.open(img_path).convert("RGBA")
-                        thumb = ImageOps.fit(thumb, (slot_w - 20, slot_w - 20), method=Image.Resampling.LANCZOS)
-                        tmask = Image.new("L", (slot_w - 20, slot_w - 20), 0)
-                        mdraw = ImageDraw.Draw(tmask)
-                        mdraw.rounded_rectangle([0, 0, slot_w - 20, slot_w - 20], radius=18, fill=255)
-                        card.paste(thumb, (sx + 10, slot_y + 10), mask=tmask)
+                        ph = Image.open(ip).convert("RGB")
+                        ph = ImageOps.fit(ph, (slot_w - 20, 200), method=Image.Resampling.LANCZOS)
+                        mask = Image.new("L", (slot_w - 20, 200), 0)
+                        ImageDraw.Draw(mask).rounded_rectangle([0, 0, slot_w - 20, 200],
+                                                              radius=16, fill=255)
+                        img.paste(ph, (sx + 10, ty + 10), mask=mask)
                     except Exception:
                         pass
+                d.rounded_rectangle([sx + 18, ty + 18, sx + 74, ty + 58], radius=10, fill=BLUE)
+                self._text(d, (sx + 46, ty + 38), f"0{i+1}", self._font(22), WHITE, anchor="mm")
 
-                # 01/02/03 번호 뱃지
-                cdraw.rounded_rectangle([sx + 16, slot_y + 16, sx + 80, slot_y + 54], radius=10, fill=(0, 115, 233))
-                cdraw.text((sx + 48, slot_y + 22), f"0{i+1}", font=f_num, fill=(255, 255, 255), anchor="mt")
+                f_t = self._font(24)
+                d.text((sx + slot_w // 2, ty + 226),
+                       _ellipsis(d, it.get("title", ""), f_t, slot_w - 28), font=f_t,
+                       fill=CREAM, anchor="mt")
+                f_p = self._font(28)
+                d.text((sx + slot_w // 2, ty + 268), it.get("price", ""), font=f_p,
+                       fill=GOLD, anchor="mt")
 
-                # 상품 축약명 & 가격
-                title_short = it.get("title", "")
-                if len(title_short) > 11:
-                    title_short = title_short[:10] + "…"
-                cdraw.text((sx + slot_w // 2, slot_y + slot_w + 15), title_short, font=f_ititle, fill=(30, 36, 48), anchor="mt")
-                cdraw.text((sx + slot_w // 2, slot_y + slot_w + 55), it.get("price", ""), font=f_iprice, fill=palette["accent"], anchor="mt")
+        # 하단 자막
+        self._captions(d, slide.caption_line1 or "놓치면 후회하는 쿠팡 추천템", "")
 
-        base_rgba.paste(card, (cx, cy), mask=card)
-        img = base_rgba.convert("RGB")
-        draw = ImageDraw.Draw(img)
+    # ═════════════════════════════════════════════════════════════════════════
+    #  ITEM
+    # ═════════════════════════════════════════════════════════════════════════
+    def _draw_item(self, img: Image.Image, slide: Slide):
+        d = ImageDraw.Draw(img)
+        x0, y0, x1, y1 = CONTENT
+        max_w = x1 - x0
 
-        # 상단과 하단 보조 텍스트 (옵션)
-        cap1 = slide.caption_line1 or "놓치면 후회하는 쿠팡 추천템"
-        self._draw_viral_subtitle(draw, cap1, y=1480)
+        badge = slide.header_badge or "BEST 01 / 03"
+        rank, _, theme_name = badge.partition("·")
+        self._header(d, rank.strip() or "BEST")
 
-        return img
+        # 테마 킥커
+        kick_y = y0 + 64
+        f_kick = self._font(30)
+        theme_name = theme_name.strip()
+        if theme_name:
+            self._text(d, (x0, kick_y), _ellipsis(d, theme_name, f_kick, max_w),
+                       f_kick, GOLD, stroke=3)
 
-    def _render_item_slide(self, slide: Slide) -> Image.Image:
-        """미니멀 클린 본문: 실물 제품 컷(비율 100% 보존 · 잘림 방지) + 화이트 글래스 인포 카드 + 볼드 자막"""
-        img = self._draw_background()
-        draw = ImageDraw.Draw(img)
+        # 상품 카드 (플로팅)
+        card_box = (x0, y0 + 108, x1, y0 + 636)     # 528 높이
+        self._photo_card(img, card_box, slide.image_path, radius=30, inset=12)
+        d.rounded_rectangle([card_box[0] + 18, card_box[1] + 18,
+                             card_box[0] + 84, card_box[1] + 60],
+                            radius=12, fill=(0, 122, 255, 240))
+        self._text(d, (card_box[0] + 51, card_box[1] + 39),
+                   (re.sub(r"[^0-9]", "", rank) or "1").zfill(2)[-2:],
+                   self._font(24), WHITE, anchor="mm")
+        if slide.discount_badge:
+            self._pill(d, (card_box[2] - 18, card_box[1] + 18), slide.discount_badge,
+                       self._font(26), WHITE, (226, 52, 44, 240), radius=12,
+                       pad_x=18, pad_y=10, anchor_right=True)
 
-        tag_text = slide.header_badge or "BEST 01 / 03"
-        self._draw_top_header(draw, tag_text, slide.main_title)
+        # 가격·평점 카드
+        pc_box = (x0, y0 + 648, x1, y0 + 800)        # 152 높이
+        panel = self._glass((pc_box[2] - pc_box[0], pc_box[3] - pc_box[1]), 26,
+                            fill=(11, 14, 22, 214), outline=(255, 199, 71, 110), width=2)
+        self._place_card(img, panel, pc_box, 26, shadow_alpha=120, shadow_blur=22)
 
-        # 중앙 대형 실물 제품 컷 (원본 비율 100% 보존하여 잘림 절대 방지)
-        target_sz = (960, 820)
-        cx = (self.width - target_sz[0]) // 2
-        cy = 230
-
-        base_rgba = img.convert("RGBA")
-        shadow = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
-        sdraw = ImageDraw.Draw(shadow)
-        sdraw.rounded_rectangle([cx + 10, cy + 20, cx + target_sz[0] - 10, cy + target_sz[1] + 30], radius=40, fill=(0, 0, 0, 45))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(35))
-        base_rgba = Image.alpha_composite(base_rgba, shadow)
-
-        # 흰색 배경 카드 생성
-        card_img = Image.new("RGBA", target_sz, (255, 255, 255, 255))
-        card_mask = Image.new("L", target_sz, 0)
-        ImageDraw.Draw(card_mask).rounded_rectangle([0, 0, target_sz[0], target_sz[1]], radius=38, fill=255)
-
-        if slide.image_path and Path(slide.image_path).exists():
-            try:
-                p_img = Image.open(slide.image_path).convert("RGBA")
-                # 가로 세로 최대 760px 안에서 원본 종횡비 유지 축소 (잘림 0%)
-                max_w, max_h = target_sz[0] - 80, target_sz[1] - 60
-                p_img.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-
-                # 카드 정중앙에 배치
-                offset_x = (target_sz[0] - p_img.width) // 2
-                offset_y = (target_sz[1] - p_img.height) // 2
-                card_img.paste(p_img, (offset_x, offset_y), mask=p_img)
-            except Exception as e:
-                print(f"[SlideRenderer] 이미지 로드 에러: {e}")
-
-        # 카드 테두리
-        card_frame = Image.new("RGBA", (target_sz[0] + 10, target_sz[1] + 10), (0, 0, 0, 0))
-        ImageDraw.Draw(card_frame).rounded_rectangle([0, 0, target_sz[0] + 10, target_sz[1] + 10], radius=40, fill=(255, 255, 255, 250), outline=(230, 235, 245), width=2)
-        base_rgba.paste(card_frame, (cx - 5, cy - 5), mask=card_frame)
-        base_rgba.paste(card_img, (cx, cy), mask=card_mask)
-        img = base_rgba.convert("RGB")
-        draw = ImageDraw.Draw(img)
-
-        # 제품 밑: 화이트 글래스 인포 카드 (평점·후기 수는 상품 데이터에서 그대로 가져온다)
         price_clean = (slide.price_badge or "").replace("원", "").strip()
-        points = self._get_item_points(slide.main_title)
-        rating_star, review_text = self._split_rating(slide.card_badge_left or "")
-        self._draw_info_card(
-            img, draw,
-            price_clean,
-            slide.tag_badge or "로켓배송",
-            rating_star,
-            review_text,
-            points
-        )
-
-        # 하단 자막
-        cap1 = slide.caption_line1
-        cap2 = slide.caption_line2
-        self._draw_viral_subtitle(draw, cap1, cap2)
-
-        return img
-
-    def _render_outro_slide(self, slide: Slide) -> Image.Image:
-        """미니멀 클린 아웃트로: 채널 프로필 링크 안내 및 3종 최저가 요약"""
-        img = self._draw_background()
-        draw = ImageDraw.Draw(img)
-
-        self._draw_top_header(draw, "구매 안내 📌", "영상 속 꿀템 3가지 최저가는?")
-
-        # 중앙 대형 모바일 링크 쇼케이스 카드
-        target_sz = (960, 820)
-        cx, cy = (self.width - target_sz[0]) // 2, 230
-
-        base_rgba = img.convert("RGBA")
-        shadow = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
-        sdraw = ImageDraw.Draw(shadow)
-        sdraw.rounded_rectangle([cx + 10, cy + 20, cx + target_sz[0] - 10, cy + target_sz[1] + 30], radius=40, fill=(0, 0, 0, 45))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(35))
-        base_rgba = Image.alpha_composite(base_rgba, shadow)
-
-        card = Image.new("RGBA", (target_sz[0], target_sz[1]), (0, 0, 0, 0))
-        cdraw = ImageDraw.Draw(card)
-        cdraw.rounded_rectangle([0, 0, target_sz[0], target_sz[1]], radius=38, fill=(255, 255, 255, 250), outline=(225, 232, 245), width=2)
-
-        items = slide.preview_items[:3] if slide.preview_items else [
-            {"badge": "01", "title": "홈플래닛 무선 핸디 청소기", "price": "27,990원"},
-            {"badge": "02", "title": "코멧 홈 규조토 발매트", "price": "8,090원"},
-            {"badge": "03", "title": "코멧 모션인식 센서 휴지통", "price": "12,990원"},
-        ]
-
-        f_num = self._get_font(34, bold=True)
-        f_name = self._get_font(36, bold=True)
-        f_p = self._get_font(34, bold=True)
-
-        row_y = 50
-        for idx, item in enumerate(items):
-            num = f"0{idx+1}"
-            title = item.get("title", "")
-            price = item.get("price", "")
-
-            cdraw.rounded_rectangle([40, row_y, target_sz[0] - 40, row_y + 130], radius=20, fill=(245, 248, 255), outline=(225, 232, 245), width=1)
-            cdraw.rounded_rectangle([65, row_y + 26, 135, row_y + 96], radius=14, fill=(0, 102, 255))
-            cdraw.text((100, row_y + 39), num, font=f_num, fill=(255, 255, 255), anchor="mt")
-
-            cdraw.text((165, row_y + 42), title[:18], font=f_name, fill=(20, 25, 38))
-            cdraw.text((target_sz[0] - 70, row_y + 44), f"{price} ➔", font=f_p, fill=(0, 102, 255), anchor="ra")
-            row_y += 155
-
-        # 하단 메가 CTA 버튼 (황금색)
-        btn_y = target_sz[1] - 250
-        cdraw.rounded_rectangle([40, btn_y, target_sz[0] - 40, btn_y + 190], radius=28, fill=(255, 215, 0))
-        f_btn = self._get_font(48, bold=True)
-        cdraw.text((target_sz[0] // 2, btn_y + 36), "👇 채널 프로필 링크 터치!", font=f_btn, fill=(15, 18, 26), anchor="mt")
-        f_btn_sub = self._get_font(32, bold=True)
-        cdraw.text((target_sz[0] // 2, btn_y + 112), "쿠팡 공식 최저가로 1초 만에 바로 이동", font=f_btn_sub, fill=(60, 70, 90), anchor="mt")
-
-        base_rgba.paste(card, (cx, cy), mask=card)
-        img = base_rgba.convert("RGB")
-        draw = ImageDraw.Draw(img)
-
-        # 제품 밑: 화이트 글래스 인포 카드 (인증 문구 대신 사실 범위 안내)
-        self._draw_info_card(
-            img, draw,
-            "최저가",
-            "로켓배송",
-            "",
-            "(가격은 실시간 변동)",
-            ["• 프로필 상단 링크", "• 01~03번 실시간 연동", "• 로켓배송 최저가 직행"]
-        )
-
-        # 하단 자막
-        cap1 = slide.caption_line1 or "채널 프로필 링크에서 바로 확인!"
-        cap2 = slide.caption_line2 or "구독 누르고 매일 알짜 꿀템 받기"
-        self._draw_viral_subtitle(draw, cap1, cap2)
-
-        return img
-
-    def _draw_info_card(self, img: Image.Image, draw: ImageDraw.ImageDraw, price_clean: str, tag: str, star: str, review_text: str, points: List[str]):
-        """제품 바로 밑 화이트 글래스 인포 카드 (가로 960 x 세로 270)"""
-        card_w, card_h = 960, 270
-        card_x = (self.width - card_w) // 2
-        card_y = 1090
-
-        base_rgba = img.convert("RGBA")
-        card = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
-        cdraw = ImageDraw.Draw(card)
-        cdraw.rounded_rectangle([card_x, card_y, card_x + card_w, card_y + card_h], radius=28, fill=(255, 255, 255, 245), outline=(225, 232, 245), width=2)
-        base_rgba = Image.alpha_composite(base_rgba, card)
-        img.paste(base_rgba.convert("RGB"))
-        draw = ImageDraw.Draw(img)
-
-        # 좌측: 가격 & 로켓배송
-        f_p_num = self._get_font(54, bold=True)
-        f_p_unit = self._get_font(34, bold=True)
-        bbox = draw.textbbox((0, 0), price_clean, font=f_p_num)
-        w_num = bbox[2] - bbox[0]
-
+        f_price = self._font(66)
+        f_unit = self._font(38)
+        px, py = pc_box[0] + 26, pc_box[1] + 12
         if price_clean:
-            draw.text((card_x + 45, card_y + 35), price_clean, font=f_p_num, fill=(20, 25, 38))
+            d.text((px, py), price_clean, font=f_price, fill=WHITE)
             if price_clean not in ("미공개", "최저가"):
-                draw.text((card_x + 45 + w_num + 12, card_y + 51), "원", font=f_p_unit, fill=(0, 102, 255))
+                w_num = d.textlength(price_clean, font=f_price)
+                d.text((px + w_num + 8, py + 26), "원", font=f_unit, fill=GOLD)
 
-        # 로켓배송 뱃지
-        f_rk = self._get_font(26, bold=True)
-        draw.rounded_rectangle([card_x + 45, card_y + 115, card_x + 205, card_y + 160], radius=10, fill=(0, 114, 255))
-        draw.text((card_x + 125, card_y + 124), f"{tag} 🚀", font=f_rk, fill=(255, 255, 255), anchor="mt")
+        # 로켓배송 배지
+        if slide.tag_badge:
+            self._pill(d, (pc_box[2] - 24, pc_box[1] + 18), slide.tag_badge, self._font(26),
+                       WHITE, (0, 114, 255, 245), radius=12, pad_x=18, pad_y=9,
+                       anchor_right=True)
 
-        # 평점 & 리뷰 (중복 별점 완벽 제거 및 정돈)
-        f_star = self._get_font(28, bold=True)
-        clean_rev = re.sub(r"[★☆]\s*\d+(?:\.\d+)?", "", review_text or "").strip()
-        formatted_rating = "  ".join(p for p in [star, clean_rev] if p).strip()
-        if formatted_rating:
-            draw.text((card_x + 45, card_y + 190), formatted_rating, font=f_star, fill=(90, 105, 130))
+        # 상품명 + 평점
+        f_name = self._font(28, bold=False)
+        name = _ellipsis(d, slide.main_title, f_name, max_w - 300)
+        d.text((px, pc_box[1] + 104), name, font=f_name, fill=MUTED)
 
-        # 버티컬 구분선
-        draw.line([(card_x + 360, card_y + 35), (card_x + 360, card_y + card_h - 35)], fill=(225, 230, 242), width=2)
+        star, review = self._split_rating(slide.card_badge_left or "")
+        rating = " ".join(p for p in [star, review] if p).strip()
+        if rating:
+            f_rate = self._font(26)
+            d.text((pc_box[2] - 24, pc_box[1] + 106),
+                   _ellipsis(d, rating, f_rate, 250), font=f_rate, fill=GOLD, anchor="ra")
 
-        # 우측: 💡 체크포인트
-        f_pt_label = self._get_font(26, bold=True)
-        draw.rounded_rectangle([card_x + 400, card_y + 35, card_x + 550, card_y + 75], radius=8, fill=(240, 244, 255))
-        draw.text((card_x + 475, card_y + 43), "💡 체크포인트", font=f_pt_label, fill=(0, 102, 255), anchor="mt")
+        # 자막
+        self._captions(d, slide.caption_line1, slide.caption_line2)
 
-        f_pt_item = self._get_font(30, bold=True)
-        f_pt_sub = self._get_font(28, bold=False)
+    # ═════════════════════════════════════════════════════════════════════════
+    #  OUTRO
+    # ═════════════════════════════════════════════════════════════════════════
+    def _draw_outro(self, img: Image.Image, slide: Slide):
+        d = ImageDraw.Draw(img)
+        x0, y0, x1, y1 = CONTENT
+        max_w = x1 - x0
 
-        p1 = points[0] if len(points) > 0 else "• 강력 추천 알짜템"
-        p2 = points[1] if len(points) > 1 else "• 가성비 1위 검증"
-        p3 = points[2] if len(points) > 2 else "• 내돈내산 평점 만점"
+        self._header(d, "구매 안내")
 
-        draw.text((card_x + 400, card_y + 98), p1, font=f_pt_item, fill=(25, 32, 48))
-        draw.text((card_x + 400, card_y + 148), p2, font=f_pt_item, fill=(0, 102, 255))
-        draw.text((card_x + 400, card_y + 196), p3, font=f_pt_sub, fill=(95, 110, 135))
+        f_t, lines = _fit_text(d, slide.main_title or "영상 속 꿀템 3가지 최저가는?",
+                               self.font_extrabold_path, (64, 58, 52, 46), max_w, 2)
+        ty = y0 + 70
+        for ln in lines:
+            self._text(d, (x0, ty), ln, f_t, WHITE, stroke=5)
+            ty += int(f_t.size * 1.14)
+        ty += 14
+
+        items = (slide.preview_items or [])[:3]
+        row_h, row_gap = 118, 12
+        for i in range(3):
+            ry = ty + i * (row_h + row_gap)
+            box = (x0, ry, x1, ry + row_h)
+            panel = self._glass((max_w, row_h), 22, fill=(14, 18, 28, 208),
+                                outline=(255, 255, 255, 70), width=2)
+            self._place_card(img, panel, box, 22, shadow_alpha=90, shadow_blur=16)
+            d.rounded_rectangle([box[0] + 20, ry + 29, box[0] + 80, ry + 89],
+                                radius=14, fill=(0, 102, 255))
+            self._text(d, (box[0] + 50, ry + 59), f"0{i+1}", self._font(28), WHITE, anchor="mm")
+
+            if i < len(items):
+                it = items[i] or {}
+                title = it.get("title", "")
+                price = it.get("price", "")
+            else:
+                title, price = "", ""
+            f_n = self._font(32)
+            d.text((box[0] + 100, ry + 30), _ellipsis(d, title, f_n, box[2] - box[0] - 340),
+                   font=f_n, fill=CREAM)
+            f_p = self._font(30)
+            d.text((box[2] - 24, ry + 32), price, font=f_p, fill=GOLD, anchor="ra")
+            f_sub = self._font(22, bold=False)
+            d.text((box[0] + 100, ry + 76), "프로필 링크에서 확인", font=f_sub, fill=DIM)
+
+        # CTA
+        cta_y = ty + 3 * row_h + 2 * row_gap + 22
+        cta_box = (x0, cta_y, x1, cta_y + 104)
+        panel = self._glass((max_w, 104), 26, fill=(255, 205, 40, 250),
+                            outline=(255, 236, 130, 255), width=2)
+        self._place_card(img, panel, cta_box, 26, shadow_alpha=120, shadow_blur=20)
+        f_cta = self._font(38)
+        d.text(((x0 + x1) / 2, cta_y + 30), "채널 프로필 링크에서 바로 확인", font=f_cta,
+               fill=(20, 16, 6), anchor="mt")
+
+        self._captions(d, slide.caption_line1 or "오늘 소개한 제품 구매 링크는",
+                       slide.caption_line2 or "꿀템픽 구독하고 매일 꿀템 받기!")
+
+    # ── 자막 ─────────────────────────────────────────────────────────────────
+    def _captions(self, d, line1: str, line2: str):
+        x0, _, x1, y1 = CONTENT
+        max_w = x1 - x0
+        if line1:
+            f1, lines = _fit_text(d, line1, self.font_extrabold_path, (50, 46, 42, 38), max_w, 1)
+            d.text((x0, y1 - 130), lines[0], font=f1, fill=YELLOW, stroke_width=6,
+                   stroke_fill=(10, 12, 18, 220))
+        if line2:
+            f2, lines2 = _fit_text(d, line2, self.font_extrabold_path, (40, 36, 32, 28), max_w, 1)
+            d.text((x0, y1 - 62), lines2[0], font=f2, fill=WHITE, stroke_width=6,
+                   stroke_fill=(10, 12, 18, 220))
+
+    # ── 외부 API ─────────────────────────────────────────────────────────────
+    def render_overlay(self, slide: Slide, output_path: Path) -> bool:
+        """투명 RGBA 오버레이 PNG. 실패해도 예외 없이 False 를 돌려준다(폴백 경로)."""
+        try:
+            output_path = Path(output_path)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+
+            text_layer = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
+            if slide.step_name == "HOOK":
+                self._draw_hook(text_layer, slide)
+            elif slide.step_name == "OUTRO":
+                self._draw_outro(text_layer, slide)
+            else:
+                self._draw_item(text_layer, slide)
+
+            violations, _bbox = self.safe_violation(text_layer)
+            self.last_safe_violation = violations
+
+            out = self._scrim()
+            out = Image.alpha_composite(out, self.mask_to_safe(text_layer))
+            out.save(str(output_path), format="PNG")
+            return True
+        except Exception as e:
+            print(f"[SlideRenderer] 오버레이 렌더 실패: {e}")
+            return False
+
+    def render_slide(self, slide: Slide, output_path: Path, with_character: bool = False):
+        """불투명 PNG(썸네일·폴백용): 오버레이를 4D 인트로 정지 프레임 위에 합성."""
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        text_layer = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
+        try:
+            if slide.step_name == "HOOK":
+                self._draw_hook(text_layer, slide)
+            elif slide.step_name == "OUTRO":
+                self._draw_outro(text_layer, slide)
+            else:
+                self._draw_item(text_layer, slide)
+            self.last_safe_violation = self.safe_violation(text_layer)[0]
+        except Exception as e:
+            print(f"[SlideRenderer] 슬라이드 내용 렌더 실패: {e}")
+
+        base = self._static_background()
+        frame = Image.alpha_composite(base, self._scrim())
+        frame = Image.alpha_composite(frame, self.mask_to_safe(text_layer))
+        frame.convert("RGB").save(str(output_path), format="PNG")
+
+    # ── 정지 배경(썸네일) ────────────────────────────────────────────────────
+    def _static_background(self) -> Image.Image:
+        cache_dir = config.OUTPUT_DIR / ".cache"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        still = cache_dir / "bg_4d_intro_still.jpg"
+        if still.exists() and still.stat().st_size > 1000:
+            try:
+                return ImageOps.fit(Image.open(still).convert("RGBA"),
+                                    (self.width, self.height), method=Image.Resampling.LANCZOS)
+            except Exception:
+                pass
+        if self.bg_intro.exists():
+            try:
+                import imageio_ffmpeg
+                ff = imageio_ffmpeg.get_ffmpeg_exe()
+                res = subprocess.run(
+                    [ff, "-y", "-ss", "1.5", "-i", str(self.bg_intro), "-frames:v", "1",
+                     "-vf", f"scale={self.width}:{self.height}:force_original_aspect_ratio=increase,"
+                            f"crop={self.width}:{self.height}", str(still)],
+                    capture_output=True, text=True, timeout=60)
+                if res.returncode == 0 and still.exists():
+                    return Image.open(still).convert("RGBA")
+            except Exception as e:
+                print(f"[SlideRenderer] 정지 배경 추출 실패: {e}")
+
+        # 폴백: 다크 네이비-브라운 그라데이션
+        grad = Image.new("RGB", (1, self.height))
+        for y in range(self.height):
+            t = y / max(1, self.height - 1)
+            grad.putpixel((0, y), (int(20 + 26 * t), int(18 + 20 * t), int(24 + 14 * t)))
+        return grad.resize((self.width, self.height)).convert("RGBA")
+
+    # ── 기존 테마 판별 유틸 ──────────────────────────────────────────────────
+    def _split_rating(self, text: str):
+        """'★ 5.0 (후기 2만+)' → ('★ 5.0', '(후기 2만+)'). 없으면 그대로 돌려준다."""
+        text = (text or "").strip()
+        m = re.search(r"[★☆]\s*\d+(?:\.\d+)?", text)
+        if not m:
+            return "", text
+        star = m.group(0)
+        return star, text.replace(star, "", 1).strip()
 
     def _get_item_points(self, title: str) -> List[str]:
         if "청소기" in title:
@@ -489,3 +618,29 @@ class SlideRenderer:
             return ["• 물 묻은 차에 바로 사용", "• 600ml 스프레이 타입", "• 광택·발수 케어"]
         else:
             return ["• 광고 0% 솔직 검증", "• 실사용 만족도 최상", "• 로켓배송 최저가"]
+
+    # 테마별 훅 스타일 (test_guard 9번 항목이 문구 일치를 검사한다)
+    HOOK_STYLES = [
+        (("냉장고", "계란", "식재료"), {"palette": (44, 118, 168), "tag": "냉장고 고수들이 쓰는", "line1": "냉장고 보관 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("난방", "단열", "문풍지", "창틈"), {"palette": (198, 96, 40), "tag": "관리비 아끼는 겨울 준비", "line1": "창문만 막아도", "line2": "난방비 다이어트 TOP 3!"}),
+        (("자취", "living"), {"palette": (0, 102, 255), "tag": "자취 3년차가 직접 꼽은", "line1": "삶의 질 떡상", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("주방", "살림"), {"palette": (230, 65, 30), "tag": "살림 고수들이 숨겨둔", "line1": "주방 살림 혁명", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("식비", "간편식", "food"), {"palette": (15, 140, 75), "tag": "외식비 30만원 아끼는", "line1": "식비 절약 간편식", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("데스크",), {"palette": (95, 60, 225), "tag": "일잘러들이 몰래 쓰는", "line1": "직장인 데스크테리어", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("욕실", "샤워"), {"palette": (0, 150, 136), "tag": "샤워만 해도 리셋되는", "line1": "욕실·샤워 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("차 안", "차량", "운전"), {"palette": (33, 64, 95), "tag": "세차장 안 가도 되는", "line1": "차 안 리셋 꿀템", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("청소",), {"palette": (0, 168, 205), "tag": "청소 고수들이 쓰는", "line1": "청소 끝판왕 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("가습", "습도", "건조"), {"palette": (0, 130, 160), "tag": "건조한 겨울엔 이거", "line1": "실내 가습 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("방한", "겨울", "한파"), {"palette": (200, 62, 70), "tag": "출근길 한파엔 이거", "line1": "겨울 방한 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("세탁", "의류", "보풀", "빨래"), {"palette": (186, 62, 130), "tag": "세탁 고수들이 쓰는", "line1": "세탁·의류관리 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("숙면", "수면", "침실"), {"palette": (66, 58, 140), "tag": "숙면 부르는 침실템", "line1": "숙면 침실 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("홈카페", "커피"), {"palette": (108, 71, 42), "tag": "카페 커피값 아끼는", "line1": "홈카페 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("홈트", "운동", "헬스"), {"palette": (18, 122, 92), "tag": "거실이 헬스장 되는", "line1": "홈트·실내운동 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("멍집사",), {"palette": (188, 96, 52), "tag": "집사들이 매일 쓰는", "line1": "냥·멍 집사 필수템", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("현관", "신발"), {"palette": (72, 96, 120), "tag": "현관이 깔끔해지는", "line1": "현관·신발장 꿀템", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("캠핑", "차박"), {"palette": (36, 72, 110), "tag": "주말 캠핑 짐 반으로", "line1": "캠핑·차박 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("여행", "출장"), {"palette": (0, 110, 170), "tag": "여행 고수들이 챙기는", "line1": "여행·출장 꿀템", "line2": "쿠팡 필수템 TOP 3!"}),
+        (("수납", "정리"), {"palette": (140, 95, 45), "tag": "정리 고수들이 쓰는", "line1": "수납·정리 끝판왕", "line2": "쿠팡 꿀템 TOP 3!"}),
+        (("마사지", "안마", "피로"), {"palette": (206, 73, 88), "tag": "직장인들이 매일 쓰는", "line1": "직장인 피로 리셋", "line2": "바디케어 꿀템 TOP 3!"}),
+        (("조명", "무드등", "센서등"), {"palette": (198, 134, 34), "tag": "전등 공사 없이", "line1": "집이 달라지는 조명", "line2": "쿠팡 꿀템 TOP 3!"}),
+    ]
