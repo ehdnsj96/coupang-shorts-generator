@@ -219,13 +219,16 @@ class VideoBuilder:
                 role = "intro" if (i == 0 or i == last) else "studio"
                 clip = temp_dir / f"clip_{i:03d}.mp4"
                 starts.append(t)
+                # 클립 끝에 xfade 길이만큼 무음을 붙인다 → 크로스페이드가 '말끝'이 아니라
+                # '무음'을 먹으므로 성우 음성이 잘리거나 겹치지 않는다(최종 길이 = 음성 길이 합).
+                clip_len = float(dur) + (0.0 if i == last else self.xfade)
                 ok = self._build_4d_clip(loops[role], Path(img_p), Path(aud_p), clip,
-                                         float(dur), z0=1.0 + self.zoom_rate * self.fps * t)
+                                         clip_len, z0=1.0 + self.zoom_rate * self.fps * t)
                 if not ok:
                     print(f"[VideoBuilder] 4D 클립 {i} 실패 → 레거시 모드로 폴백")
                     return self._build_legacy(slide_items, output_video_path, temp_dir)
                 clips.append(clip)
-                d = self._duration(clip) or float(dur)
+                d = self._duration(clip) or clip_len
                 durs.append(d)
                 t += d - self.xfade
 
