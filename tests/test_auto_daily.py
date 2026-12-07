@@ -57,6 +57,9 @@ calls = {"web": 0, "upload": 0}
 auto_daily.SlideRenderer = FakeRenderer
 auto_daily.VoiceGenerator = FakeVoice
 auto_daily.VideoBuilder = FakeVideo
+# 제품 동작 4D 클립은 테스트에서 실제로 생성하지 않는다 — `videos` 는 크레딧이 들기 때문에
+# dry_run=False 경로(F 섹션)까지도 절대 호출되면 안 된다.
+auto_daily.ensure_product_motion = lambda *a, **kw: None
 auto_daily.update_link_page = lambda **kw: calls.__setitem__("web", calls["web"] + 1) or True
 
 
