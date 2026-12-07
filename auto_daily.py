@@ -22,6 +22,7 @@ from models import ShortsScript
 from episode_builder import get_next_dynamic_episode, normalize_title
 from slide_renderer import SlideRenderer
 from video_builder import VideoBuilder
+from product_motions import ensure_product_motion
 from voice_generator import VoiceGenerator
 from youtube_uploader import YouTubeUploader
 from web_updater import update_link_page
@@ -311,6 +312,7 @@ def run_slot_in_new_process(
     theme: str = "bright_room_minimal",
     upload_youtube: bool = False,
     dry_run: bool = False,
+    product_motion: bool = False,
 ) -> int:
     """방금 동기화한 최신 코드로 1회 실행할 하위 프로세스를 띄운다.
 
@@ -327,6 +329,8 @@ def run_slot_in_new_process(
         cmd.append("--youtube")
     if dry_run:
         cmd.append("--dry-run")
+    if product_motion:
+        cmd.append("--product-motion")
 
     env = dict(os.environ)
     env[SYNC_CHILD_ENV] = "1"
@@ -358,7 +362,8 @@ def run_daily_job(
     force: bool = False,
     theme: str = "bright_room_minimal",
     upload_youtube: bool = False,
-    dry_run: bool = False
+    dry_run: bool = False,
+    product_motion: bool = False
 ) -> Optional[Path]:
     now = datetime.now()
     today_str = now.strftime("%Y-%m-%d")
@@ -437,6 +442,7 @@ def run_daily_job(
 
     slide_items = []
     total_duration = 0.0
+    item_by_image = {str(getattr(it, "image_path", "")): it for it in (selected_script.items or [])}
 
     print(f"\n=======================================================")
     print(f"🚀 쇼츠 자동 생성 슬롯 [{current_hour_slot}]: [{selected_script.topic}]")
@@ -445,6 +451,19 @@ def run_daily_job(
 
     for i, slide in enumerate(selected_script.slides):
         print(f"[{i+1}/{len(selected_script.slides)}] {slide.step_name} 슬라이드 처리 중...")
+
+        # 0. 상품 소개 슬라이드면 제품 동작 4D 클립 확보(캐시 우선, 없을 때만 3초 1회 생성)
+        if slide.step_name.startswith("ITEM"):
+            item = item_by_image.get(str(slide.image_path or ""))
+            if item is not None:
+                try:
+                    motion_path = ensure_product_motion(
+                        item, dry_run=dry_run and not product_motion)
+                except Exception as e:            # 어떤 이유로든 정지 사진 폴백
+                    print(f"   ⚠️ 제품 동작 영상 확보 실패({getattr(item, 'item_id', '')}): {e}")
+                    motion_path = None
+                if motion_path:
+                    slide.motion_video_path = motion_path
 
         # 1. 슬라이드 렌더링 — 불투명 PNG(썸네일·폴백) + 투명 RGBA 오버레이(영상 합성용)
         img_path = work_dir / f"slide_{i:02d}.png"
@@ -462,7 +481,8 @@ def run_daily_job(
         if has_overlay:
             print(f"   -> 4D 오버레이 {overlay_path.name} "
                   f"(세이프존 밖 픽셀 {getattr(renderer, 'last_safe_violation', 0)})")
-        slide_items.append((overlay_path if has_overlay else img_path, audio_path, duration))
+        slide_items.append((overlay_path if has_overlay else img_path, audio_path, duration,
+                            getattr(slide, "motion_video_path", None)))
 
     # 3. 비디오 인코딩 및 최종 병합
     safe_topic = "".join([c for c in selected_script.topic if c.isalnum() or c in (" ", "_")]).rstrip().replace(" ", "_")
@@ -578,7 +598,7 @@ def run_daily_job(
     return output_video_path
 
 
-def daemon_loop(slots: List[int] = DEFAULT_SLOTS, theme: str = "bright_room_minimal", upload_youtube: bool = False, dry_run: bool = False):
+def daemon_loop(slots: List[int] = DEFAULT_SLOTS, theme: str = "bright_room_minimal", upload_youtube: bool = False, dry_run: bool = False, product_motion: bool = False):
     slot_desc = ", ".join([f"{h:02d}:00" for h in sorted(slots)])
     print(f"🕒 데일리 쇼츠 하루 3회 무인 자동화 백그라운드 데몬 가동 중...")
     print(f"⏰ 지정된 슬롯 시각: 매일 [{slot_desc}] 총 {len(slots)}회 자동 생성 및 업로드")
@@ -611,7 +631,8 @@ def daemon_loop(slots: List[int] = DEFAULT_SLOTS, theme: str = "bright_room_mini
                 # 2) 방금 받은 최신 코드가 새로 import 되도록 새 프로세스에서 1회 실행
                 attempts[slot_id] = attempts.get(slot_id, 0) + 1
                 exit_code = run_slot_in_new_process(
-                    slot_id, theme=theme, upload_youtube=upload_youtube, dry_run=dry_run
+                    slot_id, theme=theme, upload_youtube=upload_youtube, dry_run=dry_run,
+                    product_motion=product_motion
                 )
 
                 if exit_code == 0 and slot_id in load_state().get("completed_slots", []):
@@ -647,9 +668,12 @@ def main():
     parser.add_argument("--slots", type=int, nargs="+", default=DEFAULT_SLOTS, help="실행 시각 슬롯 목록 (기본: 8 12 18)")
     parser.add_argument("--slot", default=None, help="완료 슬롯 ID 지정 (데몬이 하위 프로세스로 넘길 때 사용, 예: 2026-11-17_08)")
     parser.add_argument("--no-sync", action="store_true", help="실행 전 자동 Git 동기화를 건너뛰고 현재 코드로 바로 실행")
+    parser.add_argument("--product-motion", action="store_true",
+                        help="제품 동작 4D 클립 생성 허용(기본: --dry-run 에서는 videos 호출 생략)")
 
     args = parser.parse_args()
     dry_run = args.dry_run
+    product_motion = args.product_motion
 
     # 실행 전 자동 Git 동기화: 최신 코드를 받아오고, 코드가 갱신됐으면 새 프로세스로 재실행한다.
     # (데몬은 슬롯마다 따로 동기화하므로 기동 시점에는 건너뛴다. --no-sync·하위 프로세스도 건너뛴다.)
@@ -664,12 +688,12 @@ def main():
             now = datetime.now()
             batch_slot_id = f"batch_{now.strftime('%Y%m%d_%H%M%S')}_{i+1}"
             print(f"\n>>> [배치 {i+1}/{args.batch}] 생성 시작 <<<")
-            run_daily_job(slot_id=batch_slot_id, force=True, theme=args.theme, upload_youtube=args.youtube, dry_run=dry_run)
+            run_daily_job(slot_id=batch_slot_id, force=True, theme=args.theme, upload_youtube=args.youtube, dry_run=dry_run, product_motion=product_motion)
             if i < args.batch - 1:
                 time.sleep(2)
         print(f"\n🎉 총 {args.batch}개 영상 일괄 배치 제작 완료!")
     elif args.daemon:
-        daemon_loop(slots=args.slots, theme=args.theme, upload_youtube=args.youtube, dry_run=dry_run)
+        daemon_loop(slots=args.slots, theme=args.theme, upload_youtube=args.youtube, dry_run=dry_run, product_motion=product_motion)
     else:
         run_daily_job(
             slot_id=args.slot,
@@ -677,6 +701,7 @@ def main():
             theme=args.theme,
             upload_youtube=args.youtube,
             dry_run=dry_run,
+            product_motion=product_motion,
         )
 
 

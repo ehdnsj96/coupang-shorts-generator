@@ -1,0 +1,280 @@
+"""제품 동작 4D 모션 클립 캐시 — 상품 사진 한 장을 3초 AI 모션으로 살려 둔다.
+
+상품 소개(ITEM) 슬라이드의 정지 사진 자리에서 제품이 실제로 작동·점등·회전하는
+4D 영상이 움직이게 하기 위한 모듈. 유튜브 쇼츠(9:16)의 상품 카드 창
+(764 x 504, slide_renderer.ITEM_WINDOW)에 정확히 맞춰 합성된다.
+
+원칙
+    · 저장 경로: ``assets/product_motions/{item_id}.mp4``
+    · 유효한 캐시 파일이 있으면 **절대** ``videos`` 를 다시 호출하지 않는다(크레딧 절약).
+    · 없을 때만 ``videos '<영어 동작 프롬프트>' --image <상품사진> --duration 3`` 실행.
+    · 생성 실패·타임아웃이면 ``None`` → 호출 측이 기존 정지 사진 렌더로 안전하게 폴백.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Optional
+
+import config
+
+MOTION_DIR = config.ASSETS_DIR / "product_motions"
+MIN_VALID_BYTES = 20_000        # 이보다 작으면 잘린 파일로 보고 재생성
+VIDEO_TIMEOUT_S = 180
+VIDEO_DURATION_S = 3
+VIDEO_ASPECT = "9:16"
+
+# ── 상품별 영어 명사(상품명·테마 반영) ────────────────────────────────────────
+NOUN_EN = {
+    # 자취·생활
+    "living_vacuum": "a compact cordless handheld vacuum cleaner",
+    "living_mat": "a soft quick-dry diatomite bath mat",
+    "living_trashcan": "a slim motion-sensor trash can",
+    # 주방
+    "kitchen_opener": "an electric wine bottle opener",
+    "kitchen_drain": "a silicone sink drain strainer cover",
+    "kitchen_screen": "a stainless steel frying-pan splatter screen",
+    # 식비
+    "food_chicken": "a vacuum-packed pack of oven-roasted chicken breast",
+    "food_friedrice": "a bowl of frozen pork fried rice",
+    "food_yogurt": "a tub of thick Greek yogurt",
+    # 데스크
+    "desk_charger": "a foldable 3-in-1 magnetic wireless charging stand",
+    "desk_lightbar": "a slim LED monitor light bar",
+    "desk_mouse": "a silent vertical ergonomic wireless mouse",
+    # 욕실
+    "bath_shower_filter": "a high-pressure filtered shower head",
+    "bath_microfilter": "a shower head microfiber filter cartridge",
+    "bath_slippers": "a pair of non-slip bathroom sandals",
+    # 차
+    "car_diffuser": "a wooden-ball car air freshener diffuser bottle",
+    "car_waterless": "a waterless car wash spray bottle",
+    "car_wax": "a hybrid liquid car wax bottle",
+    # 청소
+    "cleaning_mop": "a spray spin mop with a microfiber pad",
+    "cleaning_magicblock": "a stack of melamine magic cleaning sponges",
+    "cleaning_duster": "a long telescopic microfiber duster",
+    # 겨울
+    "winter_handwarmer": "a flat rechargeable electric hand warmer",
+    "winter_neckwarmer": "a soft fleece neck warmer",
+    "winter_gloves": "a pair of touchscreen winter gloves",
+    # 세탁
+    "laundry_lint": "a handheld electric fabric lint remover",
+    "laundry_steamer": "a handheld garment steamer",
+    "laundry_rack": "a large folding drying rack",
+    # 침실
+    "sleep_pillow": "a memory-foam contour neck pillow",
+    "sleep_curtain": "a folded thermal blackout curtain",
+    "sleep_mask": "a contoured 3D sleep mask",
+    # 홈카페
+    "homecafe_grinder": "an electric coffee grinder",
+    "homecafe_dripper": "a glass pour-over coffee dripper set",
+    "homecafe_frother": "a handheld electric milk frother",
+    # 홈트
+    "workout_mat": "a thick navy yoga exercise mat",
+    "workout_roller": "a black EPP foam roller massager",
+    "workout_band": "a set of latex loop resistance bands",
+    # 펫
+    "pet_waterfountain": "a stainless steel pet water fountain",
+    "pet_scratcher": "a cardboard oval cat scratcher",
+    "pet_brush": "a rubber-head pet slicker brush",
+    # 캠핑
+    "camping_lantern": "a rechargeable LED camping lantern",
+    "camping_stool": "a height-adjustable folding camping stool",
+    "camping_table": "a folding camping table box",
+    # 여행
+    "travel_compress": "a travel compression packing pouch",
+    "travel_pouch": "a hanging travel toiletry pouch",
+    "travel_folding": "a foldable travel bag that attaches to a suitcase",
+    # 수납
+    "storage_hanger": "a bundle of coated non-slip hangers",
+    "storage_box": "a white lidded pantry storage box",
+    "storage_drawer": "a set of clear modular drawer organizer trays",
+    # 현관
+    "entryway_shoerack": "a wide black shoe rack",
+    "entryway_deodorizer": "a shoe deodorizer spray bottle",
+    "entryway_umbrella": "a black steel mesh umbrella stand",
+    # 가습
+    "humid_humidifier": "a compact 2-liter ultrasonic humidifier",
+    "humid_hygrometer": "a small white digital thermometer-hygrometer",
+    "humid_cleaner": "a tub of citric acid cleaning powder",
+    # 바디케어
+    "bodycare_massager": "a black mini wireless massage gun",
+    "bodycare_neck": "a lightweight wireless neck and shoulder massager",
+    "bodycare_eye": "a white wireless heated eye massager",
+    # 조명
+    "lighting_sensor": "a small rechargeable motion-sensor light",
+    "lighting_stand": "a white rechargeable LED mood lamp on a stand",
+    "lighting_floor": "a slim upright LED floor lamp",
+    # 냉장고
+    "fridge_tray": "a stack of clear refrigerator organizer trays",
+    "fridge_egg": "a three-tier automatic egg dispenser for 30 eggs",
+    "fridge_turntable": "a clear 360-degree rotating turntable tray",
+    # 단열
+    "insulation_tape": "a roll of transparent multi-fin window sealing tape",
+    "insulation_pad": "a set of foam window gap sealing pads",
+    "insulation_bubble": "a roll of triple-layer bubble wrap insulation film",
+    # 스마트폰
+    "mobile_stand": "a foldable white desktop smartphone stand",
+    "mobile_bed": "a tall flexible gooseneck tablet and phone holder stand",
+    "mobile_charger": "a slim 15W wireless charging pad",
+    # 에어프라이어·전자레인지
+    "airfryer_liner": "a pack of round air fryer parchment liners",
+    "airfryer_pot": "a cream silicone air fryer cooking pot",
+    "airfryer_cover": "a dome-shaped microwave food cover",
+}
+
+# ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
+#  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
+ACTION_RULES = (
+    (("fridge_egg",), "the front egg tray glides open and the stack of eggs steps up tier by tier"),
+    (("fridge_turntable", "turntable"),
+     "the round tray spins a full 360 degrees, its clear ribs catching the light"),
+    (("fridge_tray", "storage_drawer", "storage_box", "entryway_shoerack", "storage_hanger"),
+     "the compartments slide and settle into place, showing the stacked structure from a low angle"),
+    (("humidifier",), "a cool stream of fine mist rises from the spout and drifts in the light"),
+    (("diffuser",), "a thin wisp of fragrance mist drifts up from the wooden top"),
+    (("waterfountain",), "a clear stream of water bubbles up and flows down the steel fountain"),
+    (("frother", "grinder"), "the motor spins up, the whisk and blades whirling in a smooth blur"),
+    (("fountain",), "water bubbles and flows through the fountain"),
+    (("lantern", "sensor", "lightbar", "lighting_stand", "lighting_floor", "lamp"),
+     "the light switches on, warming up to a soft glow that pulses gently as the camera orbits"),
+    (("steamer",), "a plume of clean steam puffs from the head and curls upward"),
+    (("vacuum", "mop", "duster", "lint", "brush", "roller"),
+     "the tool powers on and its head vibrates softly, bristles and pads flexing as it sweeps past"),
+    (("massager", "neck", "eye"),
+     "the device hums to life with a soft glowing indicator while its heads knead gently"),
+    (("opener",), "the electric opener turns on and its corkscrew spins in a clean circle"),
+    (("shower_filter", "microfilter"), "water sprays out in a fine even mist while the head glints"),
+    (("handwarmer",), "a warm amber glow spreads across the surface as the indicator lights up"),
+    (("gloves", "neckwarmer", "mat", "pillow", "curtain", "mask", "slippers", "band"),
+     "the material flexes and settles, its soft texture rippling under the studio light"),
+    (("chicken", "friedrice", "yogurt", "liner", "cover", "pot"),
+     "a gentle wisp of steam rises from the food while the camera pushes in slowly"),
+    (("tape", "bubble", "pad"),
+     "the roll and panels unroll slightly and ripple, showing their layered insulation surface"),
+)
+
+DEFAULT_ACTION = ("the product rotates slowly on the pedestal while its parts shift and settle, "
+                  "showing every angle in cinematic slow motion")
+
+
+def motion_path(item_id: str) -> Path:
+    """``assets/product_motions/{item_id}.mp4`` 경로(파일 존재 여부와 무관)."""
+    safe_id = "".join(c if (c.isalnum() or c in "-_") else "_" for c in str(item_id or ""))
+    return MOTION_DIR / f"{safe_id}.mp4"
+
+
+def is_valid_motion(path: Optional[Path]) -> bool:
+    """캐시로 쓸 수 있는 mp4 인지(존재·크기·ftyp 헤더)."""
+    if not path:
+        return False
+    p = Path(path)
+    try:
+        if not p.exists() or p.stat().st_size < MIN_VALID_BYTES:
+            return False
+        with p.open("rb") as fh:
+            head = fh.read(12)
+        return b"ftyp" in head
+    except OSError:
+        return False
+
+
+def _action_for(item_id: str) -> str:
+    for keys, action in ACTION_RULES:
+        if any(k in item_id for k in keys):
+            return action
+    return DEFAULT_ACTION
+
+
+def _sentence(text: str) -> str:
+    """동작 문장을 대문자로 시작하게 다듬는다."""
+    text = text.strip()
+    return text[:1].upper() + text[1:] if text else text
+
+
+def build_prompt(item) -> str:
+    """상품명·테마·특징을 반영한 영어 4D 동작 프롬프트(텍스트·자막·워터마크 금지)."""
+    item_id = str(getattr(item, "item_id", "") or Path(str(getattr(item, "image_path", ""))).stem)
+    noun = NOUN_EN.get(item_id, "a home lifestyle product")
+    action = _sentence(_action_for(item_id))
+    return (
+        f"Premium 4D product commercial shot in a dark glass studio: {noun} centered on a "
+        f"glossy black acrylic pedestal, deep charcoal background with warm gold rim light and "
+        f"a soft cool fill. {action}. Smooth gentle camera push-in and slow orbit, cinematic "
+        f"studio lighting gliding across the surface, realistic reflections, shallow depth of "
+        f"field, photorealistic 4D motion. The product keeps exactly the same shape, color and "
+        f"design as the first frame. No on-screen text, no captions, no watermark, no added "
+        f"graphics, no people."
+    )
+
+
+def ensure_product_motion(item, dry_run: bool = False, force: bool = False,
+                          timeout_s: int = VIDEO_TIMEOUT_S, verbose: bool = True) -> Optional[str]:
+    """상품 동작 클립을 캐시에서 찾거나 1회 생성한다.
+
+    Returns
+        유효한 mp4 절대경로, 만들 수 없으면 ``None``(호출 측은 정지 사진으로 폴백).
+    """
+    item_id = str(getattr(item, "item_id", "") or "")
+    if not item_id:
+        return None
+    out = motion_path(item_id)
+
+    if not force and is_valid_motion(out):
+        if verbose:
+            print(f"   ♻️ 제품 동작 캐시 재사용: {out.name} ({out.stat().st_size / 1024:.0f}KB)")
+        return str(out)
+
+    image_path = getattr(item, "image_path", None)
+    if not image_path or not Path(image_path).exists():
+        if verbose:
+            print(f"   ⚠️ 제품 동작 생성 불가({item_id}): 상품 이미지 없음 → 정지 사진 폴백")
+        return None
+
+    if dry_run:
+        if verbose:
+            print(f"   ⏩ 드라이런: 제품 동작 영상 생성 생략({item_id}) → 정지 사진 사용")
+        return None
+
+    exe = shutil.which("videos")
+    if not exe:
+        if verbose:
+            print("[ProductMotion] videos 명령을 찾을 수 없음 → 정지 사진 폴백")
+        return None
+
+    MOTION_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(f".{out.stem}.part.mp4")
+    prompt = build_prompt(item)
+    cmd = [exe, prompt, "--image", str(image_path), "--duration", str(VIDEO_DURATION_S),
+           "--aspect-ratio", VIDEO_ASPECT, "--out", str(tmp)]
+    if verbose:
+        print(f"   🎬 제품 동작 영상 생성({item_id}) — 3초 · 9:16 …")
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s,
+                             encoding="utf-8", errors="replace")
+    except subprocess.TimeoutExpired:
+        if verbose:
+            print(f"[ProductMotion] 생성 타임아웃({timeout_s}s): {item_id} → 정지 사진 폴백")
+        tmp.unlink(missing_ok=True)
+        return None
+    except Exception as e:                       # 실행 자체 불가 → 정지 사진 폴백
+        if verbose:
+            print(f"[ProductMotion] 생성 실행 실패: {e} → 정지 사진 폴백")
+        tmp.unlink(missing_ok=True)
+        return None
+
+    if res.returncode != 0 or not is_valid_motion(tmp):
+        if verbose:
+            tail = ((res.stderr or res.stdout or "")[-300:]).strip()
+            print(f"[ProductMotion] 생성 실패({item_id}) → 정지 사진 폴백: {tail}")
+        tmp.unlink(missing_ok=True)
+        return None
+
+    os.replace(tmp, out)
+    if verbose:
+        print(f"   ✅ 제품 동작 영상 저장: {out} ({out.stat().st_size / 1024:.0f}KB)")
+    return str(out)

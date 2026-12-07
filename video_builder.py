@@ -8,6 +8,12 @@
       클립 사이는 ``xfade`` + ``acrossfade`` 로 이어 붙여 오디오가 어긋나지 않게 한다.
       배경음은 쓰지 않는다(성우 음성만). AI 영상 재생성은 하지 않는다 — 에셋 재사용.
 
+제품 동작 4D(상품 소개 슬라이드)
+    slide_items 4번째 값으로 제품 동작 클립(``assets/product_motions/{item_id}.mp4``)이 오면,
+    슬라이드의 투명 RGBA 오버레이에서 뚫린 상품 카드 창(764x504 @ 88,332) 자리에 그 클립을
+    12초 팰린드롬 루프로 깔고 오버레이(카드 테두리·번호/할인 배지·가격)를 위에 합성한다.
+    3-tuple 만 오면 예전처럼 배경 위에 오버레이만 올린다(하위 호환).
+
 레거시 모드(폴백)
     에셋이 없거나 오버레이가 RGBA 가 아니면 예전처럼 정지 이미지 + 음성 클립을
     concat 으로 붙인다. 기존 동작·테스트가 깨지지 않게 그대로 남겨 둔다.
@@ -24,6 +30,12 @@ import imageio_ffmpeg
 from PIL import Image
 
 import config
+from slide_renderer import ITEM_WINDOW
+
+# 상품 카드 안 사진/영상 창 — slide_renderer 가 뚫는 투명 창과 같은 좌표(1px 오차 없이)
+_prod_x0, _prod_y0, _prod_x1, _prod_y1 = ITEM_WINDOW
+PROD_W, PROD_H = _prod_x1 - _prod_x0, _prod_y1 - _prod_y0      # 764 x 504
+PROD_OVERLAY_XY = (_prod_x0, _prod_y0)                          # (88, 332)
 
 
 class VideoBuilder:
@@ -101,30 +113,65 @@ class VideoBuilder:
 
     # ── 4D 클립 ─────────────────────────────────────────────────────────────
     def _build_4d_clip(self, loop: Path, overlay_png: Path, audio: Path, out: Path,
-                       seconds: float, z0: float) -> bool:
-        vf = (
+                       seconds: float, z0: float, prod_video: Optional[Path] = None) -> bool:
+        """슬라이드 1개 클립. ``prod_video`` 가 있으면 카드 창 안에 제품 동작 영상을 깐다."""
+        bg_chain = (
             "[0:v]fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase,"
             "crop={w}:{h},"
             "zoompan=z='min({z0:.4f}+{zr:.5f}*on/{fps:.0f},1.18)'"
             ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={w}x{h}:fps={fps},"
             "eq=brightness=-0.02:saturation=1.06,setsar=1[bg];"
+        ).format(fps=self.fps, w=self.width, h=self.height, z0=z0, zr=self.zoom_rate)
+        txt_chain = (
             # 자막 레이어는 0.16s 페이드 인/아웃 — 장면 전환부에서 자막이 겹쳐 보이지 않게
             "[1:v]format=rgba,fade=t=in:st=0.10:d=0.18:alpha=1,"
             "fade=t=out:st={fade_out:.2f}:d=0.16:alpha=1[txt];"
-            "[bg][txt]overlay=0:0:format=auto,format=yuv420p[v];"
-            "[2:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]"
-        ).format(fps=self.fps, w=self.width, h=self.height,
-                 z0=z0, zr=self.zoom_rate, fade_out=max(0.0, seconds - 0.30))
-        cmd = [self.ffmpeg_exe, "-y",
-               "-stream_loop", "-1", "-i", str(loop),
-               "-loop", "1", "-i", str(overlay_png),
-               "-i", str(audio),
-               "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
-               "-t", f"{seconds:.3f}",
-               "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
-               "-r", str(self.fps), "-g", str(self.fps * 2),
-               "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
-               "-movflags", "+faststart", str(out)]
+        ).format(fade_out=max(0.0, seconds - 0.30))
+
+        if prod_video is not None:
+            # 제품 동작 클립: 카드 창(764x504)에 꽉 차게 잘라 넣고, 오버레이 PNG 의 투명 창을
+            # 통해 보이게 한다. 번호 배지·할인 배지는 오버레이가 위에 올라와 그대로 덮는다.
+            vf = (
+                bg_chain
+                + "[2:v]fps={fps},scale={pw}:{ph}:force_original_aspect_ratio=increase,"
+                  "crop={pw}:{ph},setsar=1[prod];"
+                  "[bg][prod]overlay={px}:{py}[bg_prod];".format(
+                      fps=self.fps, pw=PROD_W, ph=PROD_H,
+                      px=PROD_OVERLAY_XY[0], py=PROD_OVERLAY_XY[1])
+                + txt_chain
+                + "[bg_prod][txt]overlay=0:0:format=auto,format=yuv420p[v];"
+                  "[3:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]"
+            )
+            cmd = [self.ffmpeg_exe, "-y",
+                   "-stream_loop", "-1", "-i", str(loop),
+                   "-loop", "1", "-i", str(overlay_png),
+                   "-stream_loop", "-1", "-i", str(prod_video),
+                   "-i", str(audio),
+                   "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
+                   "-t", f"{seconds:.3f}",
+                   "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+                   "-pix_fmt", "yuv420p",
+                   "-r", str(self.fps), "-g", str(self.fps * 2),
+                   "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                   "-movflags", "+faststart", str(out)]
+        else:
+            vf = (
+                bg_chain
+                + txt_chain
+                + "[bg][txt]overlay=0:0:format=auto,format=yuv420p[v];"
+                  "[2:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]"
+            )
+            cmd = [self.ffmpeg_exe, "-y",
+                   "-stream_loop", "-1", "-i", str(loop),
+                   "-loop", "1", "-i", str(overlay_png),
+                   "-i", str(audio),
+                   "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
+                   "-t", f"{seconds:.3f}",
+                   "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+                   "-pix_fmt", "yuv420p",
+                   "-r", str(self.fps), "-g", str(self.fps * 2),
+                   "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                   "-movflags", "+faststart", str(out)]
         res = self._run(cmd)
         if res.returncode != 0:
             print(f"[VideoBuilder] 4D 클립 생성 실패: {(res.stderr or '')[-400:]}")
@@ -191,12 +238,27 @@ class VideoBuilder:
         return True
 
     # ── 공개 API ────────────────────────────────────────────────────────────
-    def build_shorts_video(self, slide_items: List[Tuple[Path, Path, float]],
-                           output_video_path: Path) -> bool:
+    @staticmethod
+    def _normalize_items(slide_items) -> List[Tuple[Path, Path, float, Optional[Path]]]:
+        """(overlay, audio, dur) 3-tuple 과 (overlay, audio, dur, motion) 4-tuple 을 모두 받는다."""
+        items = []
+        for entry in slide_items:
+            img_p, aud_p, dur = entry[0], entry[1], float(entry[2])
+            motion_p = entry[3] if len(entry) > 3 else None
+            motion = Path(motion_p) if motion_p else None
+            if motion is not None and not motion.exists():
+                print(f"[VideoBuilder] 제품 동작 클립 없음({motion}) → 카드 창을 비운 채 진행")
+                motion = None
+            items.append((Path(img_p), Path(aud_p), dur, motion))
+        return items
+
+    def build_shorts_video(self, slide_items, output_video_path: Path) -> bool:
         """
         slide_items: List of (overlay_png_path, audio_mp3_path, duration_seconds)
+                     또는 (overlay_png_path, audio_mp3_path, duration_seconds, motion_video_path)
         output_video_path: 최종 완성될 mp4 파일 경로
         """
+        slide_items = self._normalize_items(slide_items)
         output_video_path = Path(output_video_path)
         output_video_path.parent.mkdir(exist_ok=True, parents=True)
         temp_dir = Path(tempfile.mkdtemp(prefix="shorts_build_"))
@@ -215,15 +277,23 @@ class VideoBuilder:
 
             clips, durs, starts, t = [], [], [], 0.0
             last = len(slide_items) - 1
-            for i, (img_p, aud_p, dur) in enumerate(slide_items):
+            motion_clips = 0
+            for i, (img_p, aud_p, dur, motion_p) in enumerate(slide_items):
                 role = "intro" if (i == 0 or i == last) else "studio"
                 clip = temp_dir / f"clip_{i:03d}.mp4"
                 starts.append(t)
+                # 제품 동작 클립이 있으면 6초(팰린드롬 12초) 루프로 만들어 카드 창에 깐다.
+                prod_loop = None
+                if motion_p is not None:
+                    prod_loop = self._ensure_loop(motion_p, temp_dir)
+                    if prod_loop is not None:
+                        motion_clips += 1
                 # 클립 끝에 xfade 길이만큼 무음을 붙인다 → 크로스페이드가 '말끝'이 아니라
                 # '무음'을 먹으므로 성우 음성이 잘리거나 겹치지 않는다(최종 길이 = 음성 길이 합).
                 clip_len = float(dur) + (0.0 if i == last else self.xfade)
                 ok = self._build_4d_clip(loops[role], Path(img_p), Path(aud_p), clip,
-                                         clip_len, z0=1.0 + self.zoom_rate * self.fps * t)
+                                         clip_len, z0=1.0 + self.zoom_rate * self.fps * t,
+                                         prod_video=prod_loop)
                 if not ok:
                     print(f"[VideoBuilder] 4D 클립 {i} 실패 → 레거시 모드로 폴백")
                     return self._build_legacy(slide_items, output_video_path, temp_dir)
@@ -242,6 +312,7 @@ class VideoBuilder:
 
             info = self.probe(output_video_path)
             self.last_report = {"mode": "4d", "transition": mode, "clips": len(clips),
+                                "motion_clips": motion_clips,
                                 "clip_durations": [round(d, 2) for d in durs],
                                 **info}
             vd = info.get("video_duration") or 0
@@ -255,7 +326,8 @@ class VideoBuilder:
     def _can_use_4d(self, slide_items) -> bool:
         if not (self.bg_intro.exists() and self.bg_studio.exists()):
             return False
-        for img_p, _aud, _dur in slide_items:
+        for entry in slide_items:
+            img_p = entry[0]
             try:
                 with Image.open(img_p) as im:
                     if im.mode not in ("RGBA", "LA"):
@@ -268,8 +340,11 @@ class VideoBuilder:
 
     def _build_legacy(self, slide_items, output_video_path: Path, temp_dir: Path) -> bool:
         """정지 이미지 + 음성 클립 → concat (4D 에셋이 없을 때의 기존 동작)."""
+        if any(len(entry) > 3 and entry[3] for entry in slide_items):
+            print("[VideoBuilder] 레거시 모드: 제품 동작 클립은 합성하지 않습니다(카드 창 비움).")
         clip_paths = []
-        for i, (img_p, aud_p, dur) in enumerate(slide_items):
+        for i, entry in enumerate(slide_items):
+            img_p, aud_p, dur = entry[0], entry[1], entry[2]
             clip_p = temp_dir / f"clip_{i:03d}.mp4"
             cmd = [
                 self.ffmpeg_exe, "-y",

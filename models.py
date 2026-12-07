@@ -16,6 +16,7 @@ class Slide:
     caption_line2: str = ""            # 화면 하단 강조 자막 2줄 (화이트)
     voice_script: str = ""             # AI 성우 멘트
     image_path: Optional[str] = None   # 실제 제품 사진 로컬 파일 경로
+    motion_video_path: Optional[str] = None  # 제품 동작 4D 클립(있으면 사진 창을 영상으로 채움)
     step_index: int = 1                # 현재 슬라이드 인덱스 (1~5)
     total_steps: int = 5               # 전체 슬라이드 수
     preview_items: Optional[List[Any]] = None # 첫장/마지막장용 3종 제품 프리뷰 리스트

@@ -31,6 +31,13 @@ from models import Slide
 SAFE = (60, 200, 880, 1180)
 CONTENT = (76, 212, 864, 1156)          # 실제 배치 영역(세이프존 안쪽 여백)
 
+# ── 상품 카드(ITEM) 사진 창 ──────────────────────────────────────────────────
+#   video_builder 가 이 좌표로 제품 동작 영상을 깔아 넣으므로 두 모듈이 같은 값을 공유한다.
+ITEM_CARD_BOX = (76, 320, 864, 848)     # 플로팅 글래스 카드
+ITEM_PHOTO_INSET = 12                   # 카드 안쪽 여백
+ITEM_PHOTO_RADIUS = 30                  # 카드 모서리 반경
+ITEM_WINDOW = (88, 332, 852, 836)       # 사진/영상 창 = 764 x 504, radius 20
+
 # ── 팔레트 ───────────────────────────────────────────────────────────────────
 GOLD = (255, 199, 71)
 AMBER = (255, 168, 62)
@@ -237,7 +244,12 @@ class SlideRenderer:
 
     # ── 상품 사진 ────────────────────────────────────────────────────────────
     def _photo_card(self, canvas, box, image_path: Optional[str], radius: int = 26,
-                    inset: int = 12):
+                    inset: int = 12, transparent_window: bool = False):
+        """상품 사진 카드. ``transparent_window`` 면 사진 자리를 알파 0 으로 뚫는다.
+
+        뚫린 창으로는 4D 클립의 제품 동작 영상이 비친다(카드 테두리·배지는 그대로 위에 남는다).
+        창 좌표·모서리 반경은 정지 사진과 완전히 같아서 정지본과 영상본이 픽셀 단위로 일치한다.
+        """
         x0, y0, x1, y1 = box
         w, h = x1 - x0, y1 - y0
         panel = self._glass((w, h), radius, fill=(255, 255, 255, 247),
@@ -245,6 +257,15 @@ class SlideRenderer:
         self._place_card(canvas, panel, box, radius, shadow_alpha=125, shadow_blur=28)
 
         inner_w, inner_h = w - inset * 2, h - inset * 2
+        inner_radius = max(8, radius - 10)
+        if transparent_window:
+            # 사진이 들어갈 자리를 투명하게 비운다 — 반경까지 정지 사진과 동일하게 뚫는다.
+            hole = Image.new("L", (inner_w, inner_h), 0)
+            ImageDraw.Draw(hole).rounded_rectangle([0, 0, inner_w, inner_h],
+                                                   radius=inner_radius, fill=255)
+            canvas.paste((0, 0, 0, 0), (x0 + inset, y0 + inset), mask=hole)
+            return
+
         if image_path and Path(image_path).exists():
             try:
                 photo = Image.open(image_path).convert("RGB")
@@ -254,7 +275,7 @@ class SlideRenderer:
                 plate.paste(photo, ((inner_w - photo.width) // 2, (inner_h - photo.height) // 2))
                 mask = Image.new("L", (inner_w, inner_h), 0)
                 ImageDraw.Draw(mask).rounded_rectangle([0, 0, inner_w, inner_h],
-                                                      radius=max(8, radius - 10), fill=255)
+                                                      radius=inner_radius, fill=255)
                 canvas.paste(plate, (x0 + inset, y0 + inset), mask=mask)
                 return
             except Exception as e:      # 사진 실패해도 카드는 남긴다
@@ -363,7 +384,7 @@ class SlideRenderer:
     # ═════════════════════════════════════════════════════════════════════════
     #  ITEM
     # ═════════════════════════════════════════════════════════════════════════
-    def _draw_item(self, img: Image.Image, slide: Slide):
+    def _draw_item(self, img: Image.Image, slide: Slide, motion_window: bool = True):
         d = ImageDraw.Draw(img)
         x0, y0, x1, y1 = CONTENT
         max_w = x1 - x0
@@ -380,9 +401,17 @@ class SlideRenderer:
             self._text(d, (x0, kick_y), _ellipsis(d, theme_name, f_kick, max_w),
                        f_kick, GOLD, stroke=3)
 
-        # 상품 카드 (플로팅)
-        card_box = (x0, y0 + 108, x1, y0 + 636)     # 528 높이
-        self._photo_card(img, card_box, slide.image_path, radius=30, inset=12)
+        # 상품 카드 (플로팅) — 제품 동작 클립이 있으면 사진 창을 비워 4D 영상이 비치게 한다
+        card_box = (x0, y0 + 108, x1, y0 + 636)     # 528 높이 (= ITEM_CARD_BOX)
+        motion_path = getattr(slide, "motion_video_path", None)
+        use_motion = False
+        if motion_window and motion_path:
+            try:
+                use_motion = Path(motion_path).is_file() and Path(motion_path).stat().st_size > 0
+            except OSError:
+                use_motion = False
+        self._photo_card(img, card_box, slide.image_path, radius=ITEM_PHOTO_RADIUS,
+                         inset=ITEM_PHOTO_INSET, transparent_window=use_motion)
         d.rounded_rectangle([card_box[0] + 18, card_box[1] + 18,
                              card_box[0] + 84, card_box[1] + 60],
                             radius=12, fill=(0, 122, 255, 240))
@@ -539,7 +568,7 @@ class SlideRenderer:
             elif slide.step_name == "OUTRO":
                 self._draw_outro(text_layer, slide)
             else:
-                self._draw_item(text_layer, slide)
+                self._draw_item(text_layer, slide, motion_window=False)
             self.last_safe_violation = self.safe_violation(text_layer)[0]
         except Exception as e:
             print(f"[SlideRenderer] 슬라이드 내용 렌더 실패: {e}")
