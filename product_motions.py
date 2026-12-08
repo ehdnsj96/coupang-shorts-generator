@@ -125,11 +125,26 @@ NOUN_EN = {
     "airfryer_liner": "a pack of round air fryer parchment liners",
     "airfryer_pot": "a cream silicone air fryer cooking pot",
     "airfryer_cover": "a dome-shaped microwave food cover",
+    # 전기요금·절전
+    "power_switch": "a white six-outlet power strip with individual rocker switches and safety covers",
+    "power_plug": "a compact white square smart Wi-Fi plug",
+    "power_timer": "a white 24-hour mechanical timer outlet with a blue numbered dial",
+    # 잠금·범죄
+    "safety_doorhook": "a black lever-style door safety hook lock",
+    "safety_window": "a pair of silver metal window sash lock catches",
+    "safety_lock": "a silver hexagonal-key auxiliary door lock",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("power_switch",),
+     "the individual rocker switches click on one after another in a smooth row, small indicators glowing softly"),
+    (("power_plug",), "a small status LED lights up green and the plug powers on with a soft click"),
+    (("power_timer",), "the blue numbered dial turns slowly, its pins ticking past the fixed arrow"),
+    (("safety_doorhook",), "the metal hook swings over and locks tight against the door handle"),
+    (("safety_window",), "the latch lever flips over and clamps the sash frame shut with a solid click"),
+    (("safety_lock",), "a key turns inside the hexagonal cylinder and the deadbolt slides out"),
     (("fridge_egg",), "the front egg tray glides open and the stack of eggs steps up tier by tier"),
     (("fridge_turntable", "turntable"),
      "the round tray spins a full 360 degrees, its clear ribs catching the light"),

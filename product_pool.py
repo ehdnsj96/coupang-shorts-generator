@@ -1509,6 +1509,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/5498040057?itemId=8532023654&vendorItemId=75819456702&lptag=AF7086198"
             )
         ]
+    },
+
+    "power": {
+        "theme_name": "전기요금 다이어트 절전 꿀템",
+        "title_hooks": [
+            "7,890원 타이머부터, 새는 전기 끊는 절전 꿀템 TOP 3",
+            "안 쓰는데 전기 새는 집, 대기전력 잡는 꿀템 TOP 3",
+            "고지서 보고 놀랐다면 이 3가지부터 끊으세요",
+        ],
+        "hook_title": "안 쓰는 기기도\n전기를 먹고 있어요!",
+        "hook_voice": "안 쓰는 기기인데 콘센트에 꽂혀 있으면 전기는 계속 새고, 그게 고지서에 그대로 찍힙니다. 개별 스위치 멀티탭에 스마트 플러그, 타이머 콘센트 하나면 새는 전기부터 끊을 수 있는, 쿠팡 절전 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "안 쓰는 기기에도 요금이 나가요",
+        "hook_caption2": "새는 전기 끊는 3가지!",
+        "hook_image": str(assets / "power_switch.png"),
+        "hashtags": ["#전기요금절약", "#대기전력", "#절전멀티탭", "#스마트플러그", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="power_switch",
+                title="써지오 개별스위치 멀티탭 6구 DH-1668-MT + 안전커버 2p 랜덤 발송, 1.5m, 1개",
+                header_badge="개별 스위치 6구 멀티탭",
+                discount="10% 할인",
+                price="12,510원",
+                tag="로켓배송",
+                card_badge_left="★ 5 (후기 3만 7,161)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="안 쓰는 구멍만 눌러 끄기",
+                caption2="6구 개별 차단 2,800W",
+                voice_script="첫 번째는 써지오 개별스위치 멀티탭입니다. 여섯 구멍마다 스위치가 따로 달려 있어서 안 쓰는 기기만 콕 눌러 끄면 되고, 만 이천 원대에 후기가 삼만 칠천 개 넘게 붙은 제품입니다.",
+                image_path=str(assets / "power_switch.png"),
+                coupang_url="https://www.coupang.com/vp/products/7046278942?itemId=15676083650&vendorItemId=82891545407&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="power_plug",
+                title="타포 미니 스마트 Wi-Fi 플러그, 72mm, 1개",
+                header_badge="미니 스마트 플러그",
+                discount="15% 할인",
+                price="13,400원",
+                tag="로켓배송",
+                card_badge_left="★ 5 (후기 9,811)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="밖에서도 폰으로 전원 차단",
+                caption2="예약 꺼짐까지 한 번에",
+                voice_script="두 번째는 타포 미니 스마트 플러그입니다. 앱에 연결해 두면 집 밖에서도 폰으로 전원을 껐다 켤 수 있고, 매일 몇 시에 꺼지게 예약도 걸 수 있어서 안 쓰는 시간의 전기가 그냥 사라집니다.",
+                image_path=str(assets / "power_plug.png"),
+                coupang_url="https://www.coupang.com/vp/products/7869821792?itemId=7484249364&vendorItemId=74775052656&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="power_timer",
+                title="엠비에프 24시간 절전형 타이머 콘센트 스위치 1구 MBF-TSW24A, 78mm, 1개",
+                header_badge="24시간 타이머 콘센트",
+                discount="특가할인",
+                price="7,890원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 2,556)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="전기장판·환풍기 자동 꺼짐",
+                caption2="꽂고 다이얼만 돌리면 끝",
+                voice_script="세 번째는 엠비에프 24시간 타이머 콘센트입니다. 전기장판이나 환풍기처럼 켜둔 채 잊기 쉬운 기기에 꽂고 다이얼만 돌려두면, 정한 시간에 알아서 꺼져서 하루 종일 돌아가는 전기를 막아 줍니다.",
+                image_path=str(assets / "power_timer.png"),
+                coupang_url="https://www.coupang.com/vp/products/8156658677?itemId=23239544495&vendorItemId=90271983300&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "safety": {
+        "theme_name": "현관·창문 이중잠금 방범 꿀템",
+        "title_hooks": [
+            "7,270원 안전고리부터, 현관·창문 다 잠그는 꿀템 TOP 3",
+            "도어락만 믿다가 당합니다, 이중잠금 꿀템 TOP 3",
+            "연말 빈집털이 시즌, 집 잠그는 3가지",
+        ],
+        "hook_title": "도어락만으로는\n부족합니다!",
+        "hook_voice": "도어락 하나만 잠그고 나가셨죠? 연말엔 빈집을 노리는 사람이 늘어납니다. 현관은 안에서 한 번 더 걸고, 밖에서는 열쇠로 한 겹 더, 창문까지 잠그는 쿠팡 이중잠금 꿀템 탑 쓰리입니다!",
+        "hook_caption1": "도어락 하나만 믿고 나가셨죠?",
+        "hook_caption2": "현관·창문 잠그는 3가지!",
+        "hook_image": str(assets / "safety_doorhook.png"),
+        "hashtags": ["#현관문잠금장치", "#이중잠금", "#창문잠금장치", "#방범", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="safety_doorhook",
+                title="모락 현관문 안전고리 이중장금 문손잡이 안전잠금장치 블랙, 1개",
+                header_badge="현관문 이중 안전고리",
+                discount="33% 할인",
+                price="7,270원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 800)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="문 열리기 전에 한 번 더 걸기",
+                caption2="무타공이라 설치 3분",
+                voice_script="첫 번째는 모락 현관문 안전고리입니다. 문고리에 걸어 두면 밖에서 비밀번호를 눌러도 문이 열리지 않아서, 혼자 사는 집이나 늦게 들어오는 날에 특히 든든하고 구멍 뚫지 않고 붙이기만 하면 됩니다.",
+                image_path=str(assets / "safety_doorhook.png"),
+                coupang_url="https://www.coupang.com/vp/products/8686502564?itemId=25217489094&vendorItemId=92213904349&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="safety_window",
+                title="코텍스 창문 잠금걸이 좌측 K-7164, 2개",
+                header_badge="창문 잠금걸이 2개",
+                discount="특가할인",
+                price="5,210원",
+                tag="무료배송",
+                card_badge_left="★ 5 (후기 1,321)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="샷시 창문 위아래로 채우기",
+                caption2="국산 잠금걸이 두 개",
+                voice_script="두 번째는 코텍스 창문 잠금걸이입니다. 샤시 창문 틀에 나사 네 개로 고정하면 밖에서 창을 밀어도 벌어지지 않아서, 창문 하나 열어둔 채로 자던 습관이 사라집니다. 두 개가 한 세트예요.",
+                image_path=str(assets / "safety_window.png"),
+                coupang_url="https://www.coupang.com/vp/products/5645651715?itemId=28303748238&vendorItemId=95907085736&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="safety_lock",
+                title="현관문 샷시문 육각키 현관 보조키 도어락 잠금장치, 1개",
+                header_badge="육각키 현관 보조키",
+                discount="특가할인",
+                price="14,200원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 95)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="도어락 꺼져도 열쇠로 잠금",
+                caption2="육각키라 복제도 어려워요",
+                voice_script="세 번째는 육각키 현관 보조키입니다. 도어락 배터리가 나가거나 고장 나도 이 열쇠 잠금장치 하나면 문이 잠겨 있고, 육각키라 복제가 어려워서 현관과 샷시문 어디에든 달 수 있습니다.",
+                image_path=str(assets / "safety_lock.png"),
+                coupang_url="https://www.coupang.com/vp/products/7573423849?itemId=19977619714&vendorItemId=91717121606&lptag=AF7086198"
+            )
+        ]
     }
 }
 
