@@ -1633,6 +1633,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/7573423849?itemId=19977619714&vendorItemId=91717121606&lptag=AF7086198"
             )
         ]
+    },
+
+    "noise": {
+        "theme_name": "층간소음·방음 집안 소음 리셋 꿀템",
+        "title_hooks": [
+            "5,890원 문풍지부터, 윗집 발소리 막는 꿀템 TOP 3",
+            "항의 전에 이것부터, 층간소음·방음 꿀템 TOP 3",
+            "발소리·현관 소리, 3단계로 막는 꿀템 TOP 3",
+        ],
+        "hook_title": "윗집 발소리,\n이걸로 막으세요!",
+        "hook_voice": "윗집 발소리에 잠 설피셨죠?",
+        "hook_caption1": "항의하기 전에 이것부터 막으세요",
+        "hook_caption2": "문틈 → 문 → 바닥 3단계 방음!",
+        "hook_image": str(assets / "noise_gasket.png"),
+        "hashtags": ["#층간소음", "#방음", "#층간소음매트", "#현관문방음", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="noise_gasket",
+                title="바로문풍지 사계절 우레탄 문풍지 9mm x 18mm x 3m, 5개",
+                header_badge="사계절 우레탄 문풍지",
+                discount="41% 할인",
+                price="5,890원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 2만 3,694)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="문틈 벌어진 곳 3m로 밀봉",
+                caption2="9mm 우레탄이라 사계절 유지",
+                voice_script="첫 번째는 바로문풍지 사계절 우레탄 문풍지입니다. 현관문 틈에 붙이면 복도 소리와 바람이 그 틈으로 새지 않아서, 문 닫는 소리까지 훨씬 작아집니다. 삼 미터 다섯 개에 육천 원도 안 합니다.",
+                image_path=str(assets / "noise_gasket.png"),
+                coupang_url="https://www.coupang.com/vp/products/24234528?itemId=94383959&vendorItemId=3167457290&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="noise_panel",
+                title="집돑돑이 침실 방문용 문틈 밀폐 방음 차단 바람막이, 2개",
+                header_badge="방문 틈쇄 방음 2개",
+                discount="14% 할인",
+                price="8,500원",
+                tag="로켓배송",
+                card_badge_left="★ 4.6 (후기 674)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="방문 아래 틈쇄 소리·바람 밀폐",
+                caption2="2개로 방 하나 커버",
+                voice_script="두 번째는 집돑돑이 문틈 방음 바람막이입니다. 방문 아래 틈에 끼우면 복도 불빛과 소리가 그 틈으로 새지 않아서, 침실 문 닫고 자면 훨씬 조용합니다.",
+                image_path=str(assets / "noise_panel.png"),
+                coupang_url="https://www.coupang.com/vp/products/9248658027?itemId=28649423586&vendorItemId=96234359065&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="noise_mat",
+                title="희우스포츠 방음방진 홈짐 층간소음 런닝머신 매트 50cm*50cm, 15mm 사각매트 5pc",
+                header_badge="홈짐 층간소음 매트",
+                discount="6% 할인",
+                price="32,650원",
+                tag="로켓배송",
+                card_badge_left="★ 4.7 (후기 664)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="15mm 두께로 진동 흡수",
+                caption2="5장 연결해 기구 아래에",
+                voice_script="세 번째는 희우스포츠 방음방진 매트입니다. 러닝머신이나 홈트 기구 아래에 십오 밀리 두께 매트를 깔면 바닥으로 전해지는 진동이 흡수돼서, 아래집에 울리는 쿵쿵 소리가 확 줄어듭니다.",
+                image_path=str(assets / "noise_mat.png"),
+                coupang_url="https://www.coupang.com/vp/products/7791843896?itemId=23117114106&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "drain": {
+        "theme_name": "욕실 냄새·벌레 차단 하수구 꿀템",
+        "title_hooks": [
+            "8,280원 트랩부터, 욕실 냄새 잡는 꿀템 TOP 3",
+            "문 열 때마다 올라오는 냄새, 이 3개로 끝",
+            "하수구에서 벌레 올라온다면 이거부터",
+        ],
+        "hook_title": "욕실 냄새,\n하수구가 범인입니다!",
+        "hook_voice": "화장실 문 열면 냄새 나죠?",
+        "hook_caption1": "냄새는 하수구 구멍에서 올라옵니다",
+        "hook_caption2": "트랩·거름망 3종 세팅!",
+        "hook_image": str(assets / "drain_chrome.png"),
+        "hashtags": ["#하수구냄새", "#배수구트랩", "#욕실냄새", "#벌레차단", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="drain_chrome",
+                title="탐사 프리미엄 크롬도금 냄새차단 하수구 트랩",
+                header_badge="크롬도금 하수구 트랩",
+                discount="61% 할인",
+                price="8,280원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,080)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="물 무게로 열리고 닫히는 구조",
+                caption2="머리카락 거름망까지 기본",
+                voice_script="첫 번째는 탐사 크롬도금 하수구 트랩입니다. 물이 내려갈 때만 뚜껑이 열리고 나머지 시간엔 닫혀 있어서, 냄새와 벌레가 올라오지 못합니다. 팔천 원대에 후기가 천 개가 넘는 제품이에요.",
+                image_path=str(assets / "drain_chrome.png"),
+                coupang_url="https://www.coupang.com/vp/products/8502116917?itemId=24612399976&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="drain_mesh",
+                title="리빙트리 배수구 거름망 하수구 화장실, 20개, 블랙",
+                header_badge="배수구 거름망 20매",
+                discount="49% 할인",
+                price="9,980원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 3,400)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="머리카락·이물질 1차 차단",
+                caption2="20매라 한 달 갈아끼우기",
+                voice_script="두 번째는 리빙트리 배수구 거름망입니다. 트랩 위에 깔아두면 머리카락이 배수관으로 내려가지 않아서 막힘과 냄새를 같이 막고, 스무 장이 들어 있어 한 달에 두어 번 갈아주면 됩니다.",
+                image_path=str(assets / "drain_mesh.png"),
+                coupang_url="https://www.coupang.com/vp/products/8863650700?itemId=25849300739&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="drain_trap",
+                title="에스엠지냄새제로 하수구용 트랩 50mm, 101 x 54 mm, 1개",
+                header_badge="볼트랩 냄새제로",
+                discount="21% 할인",
+                price="14,900원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 3만 7,700)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="후기 3만 7천 개 스테디셀러",
+                caption2="물이 없어도 공이 막아줍니다",
+                voice_script="세 번째는 에스엠지 냄새제로 트랩입니다. 안쪽 공이 물이 내려갈 때만 열리고 평소엔 닫혀 있어서, 물이 마른 하수구에서도 냄새가 올라오지 않습니다. 후기가 삼만 칠천 개가 넘는 제품입니다.",
+                image_path=str(assets / "drain_trap.png"),
+                coupang_url="https://www.coupang.com/vp/products/7380618078?itemId=20382297822&lptag=AF7086198"
+            )
+        ]
     }
 }
 

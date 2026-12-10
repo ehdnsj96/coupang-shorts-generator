@@ -133,11 +133,31 @@ NOUN_EN = {
     "safety_doorhook": "a black lever-style door safety hook lock",
     "safety_window": "a pair of silver metal window sash lock catches",
     "safety_lock": "a silver hexagonal-key auxiliary door lock",
+    # 층간소음·방음
+    "noise_gasket": "a roll of black three-layer rubber door gasket strip",
+    "noise_panel": "a set of dark fabric door-draft blockers for the bottom door gap",
+    "noise_mat": "a set of black rubber gym floor mats with interlocking edges",
+    # 배수구·하수구 냄새
+    "drain_chrome": "a chrome-plated bathroom floor drain trap with a rubber seal ring",
+    "drain_mesh": "a stack of black square drain mesh filters",
+    "drain_trap": "a silver bathroom drain trap with a blue rubber ring and a ball valve",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("noise_mat",),
+     "the interlocking mat tiles press together edge to edge, their ribbed surface flexing under a soft bounce"),
+    (("noise_panel",),
+     "the blocker slides under the door edge and presses flush against the floor, sealing the gap tight"),
+    (("noise_gasket",),
+     "the rubber strip presses into the door gap and the gap seals flush with a soft squeeze"),
+    (("drain_chrome",),
+     "water pools on the chrome cover, the flap drops open and the water drains down in a quick swirl"),
+    (("drain_mesh",),
+     "water runs straight through the mesh while hair and debris stay caught on the surface"),
+    (("drain_trap",),
+     "water rushes in from the sides and the ball drops to open the drain, then floats back up and seals"),
     (("power_switch",),
      "the individual rocker switches click on one after another in a smooth row, small indicators glowing softly"),
     (("power_plug",), "a small status LED lights up green and the plug powers on with a soft click"),
