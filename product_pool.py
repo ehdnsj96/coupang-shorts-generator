@@ -1643,7 +1643,7 @@ THEMES: Dict[str, dict] = {
             "발소리·현관 소리, 3단계로 막는 꿀템 TOP 3",
         ],
         "hook_title": "윗집 발소리,\n이걸로 막으세요!",
-        "hook_voice": "윗집 발소리에 잠 설피셨죠?",
+        "hook_voice": "윗집 발소리에 잠 설치셨죠?",
         "hook_caption1": "항의하기 전에 이것부터 막으세요",
         "hook_caption2": "문틈 → 문 → 바닥 3단계 방음!",
         "hook_image": str(assets / "noise_gasket.png"),
