@@ -141,11 +141,31 @@ NOUN_EN = {
     "drain_chrome": "a chrome-plated bathroom floor drain trap with a rubber seal ring",
     "drain_mesh": "a stack of black square drain mesh filters",
     "drain_trap": "a silver bathroom drain trap with a blue rubber ring and a ball valve",
+    # 겨울 창문 결로·곰팡이
+    "mold_tape": "a rolled white condensation-absorbing fabric tape strip",
+    "mold_pad": "a white silica-gel moisture absorbing pad for a window sill",
+    "mold_hanger": "a tall hanging moisture absorber strip sheet with an orange hook",
+    # 주방 음식물 쓰레기통
+    "foodbin_basic": "a small charcoal-gray food waste bin with a flip lid and a handle",
+    "foodbin_hang": "a white hanging kitchen trash bin clipped under the counter edge with a holder",
+    "foodbin_seal": "a beige food waste bin with a sealing lid and two side handles",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("mold_tape",),
+     "the tape strip presses along the window sill edge and beads of water sink into the fabric surface"),
+    (("mold_pad",),
+     "the pad lies along the window sill and falling droplets soak in and vanish"),
+    (("mold_hanger",),
+     "the hanging absorber hangs from its hook and the white crystals slowly gather moisture and settle at the bottom"),
+    (("foodbin_hang",),
+     "the bin hangs under the counter edge and the lid swings open and clicks shut"),
+    (("foodbin_seal",),
+     "the lid presses down and seals tight, then both side handles are gripped to lift the bin"),
+    (("foodbin_basic",),
+     "the flip lid opens and snaps shut over the bin and the handle lifts it off the counter"),
     (("noise_mat",),
      "the interlocking mat tiles press together edge to edge, their ribbed surface flexing under a soft bounce"),
     (("noise_panel",),

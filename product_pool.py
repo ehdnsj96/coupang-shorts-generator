@@ -1757,6 +1757,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/7380618078?itemId=20382297822&lptag=AF7086198"
             )
         ]
+    },
+
+    "mold": {
+        "theme_name": "겨울 창문 결로·곰팡이 제로",
+        "title_hooks": [
+            "5,790원 테이프부터, 창틀 결로 잡는 꿀템 TOP 3",
+            "아침마다 창틀에 물 고이면 이 3개부터 보세요",
+            "결로 방치하면 곰팡이, 순서대로 막는 TOP 3",
+        ],
+        "hook_title": "창틀에 물 고이면\n곰팡이는 시간문제!",
+        "hook_voice": "아침마다 창틀에 물 고이죠?",
+        "hook_caption1": "닦아도 다음 날 또 고입니다",
+        "hook_caption2": "닦기 전에 막는 3가지, 순서대로!",
+        "hook_image": str(assets / "mold_tape.png"),
+        "hashtags": ["#결로방지", "#창문결로", "#곰팡이방지", "#제습", "#쿠팡꿀템"],
+        "products": [
+            ProductItem(
+                item_id="mold_tape",
+                title="코멧 결로방지 물흡수 테이프 5cm x 5m",
+                header_badge="결로 흡수 테이프",
+                discount="45% 할인",
+                price="5,790원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 882)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="창틀에 붙이면 물방울 흡수",
+                caption2="아침마다 닦던 물기 끝",
+                voice_script="첫 번째는 코멧 결로방지 물흡수 테이프입니다. 창틀이나 유리 하단에 붙여두면 맺힌 물방울을 테이프가 직접 빨아들여서 아침마다 걸레로 닦을 일이 확 줄어요. 오천 원대에 후기가 팔백 개가 넘는 제품입니다.",
+                image_path=str(assets / "mold_tape.png"),
+                coupang_url="https://www.coupang.com/vp/products/8599839412?itemId=24936166071&vendorItemId=91942238877&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="mold_pad",
+                title="플러스라인 결로수분흡수쿠션 2세대, 1개",
+                header_badge="결로 흡수 쿠션",
+                discount="특가할인",
+                price="12,900원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 91)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="창틀 하단에 올려두면 끝",
+                caption2="탈취·곰팡이 방지까지",
+                voice_script="두 번째는 플러스라인 결로수분흡수쿠션입니다. 유리 아래 창틀에 올려두면 떨어지는 물을 쿠션이 받아서 베란다 바닥이 젖지 않고, 실리카겔이 습기와 냄새를 같이 잡아줍니다.",
+                image_path=str(assets / "mold_pad.png"),
+                coupang_url="https://www.coupang.com/vp/products/9209186888?itemId=27201494708&vendorItemId=94168891654&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="mold_hanger",
+                title="결로방지용 고성능 걸이형 제습제, 1kg, 2개",
+                header_badge="1kg 걸이형 제습제",
+                discount="특가할인",
+                price="17,800원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 124)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="붙박이장·베란다에 걸어두기",
+                caption2="1kg 대용량 두 개면 한 달",
+                voice_script="세 번째는 결로방지용 고성능 걸이형 제습제입니다. 붙박이장이나 베란다 창에 걸어두면 물이 고이는 곳의 습기를 1킬로그램짜리 대용량이 잡아줍니다. 두 개 구성에 만 칠천팔백 원입니다.",
+                image_path=str(assets / "mold_hanger.png"),
+                coupang_url="https://www.coupang.com/vp/products/4748939753?itemId=24915428638&vendorItemId=91921806246&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "foodbin": {
+        "theme_name": "주방 음식물 쓰레기 냄새 제로",
+        "title_hooks": [
+            "4,430원 걸이형부터, 음식물 냄새 잡는 꿀템 TOP 3",
+            "음식물 쓰레기 냄새, 통만 바꿔도 사라집니다 TOP 3",
+            "싱크대 음식물통, 냄새 새는 통 쓰고 있진 않나요 TOP 3",
+        ],
+        "hook_title": "음식물 쓰레기 냄새,\n통이 문제였습니다!",
+        "hook_voice": "음식물 쓰레기 냄새, 통 때문이에요",
+        "hook_caption1": "뚜껑 열 때마다 훅 올라오죠",
+        "hook_caption2": "뚜껑·걸이형·밀폐 3가지로 정리!",
+        "hook_image": str(assets / "foodbin_basic.png"),
+        "hashtags": ["#음식물쓰레기통", "#주방냄새", "#분리수거", "#쿠팡꿀템", "#자취꿀템"],
+        "products": [
+            ProductItem(
+                item_id="foodbin_basic",
+                title="코멧 음식물 쓰레기통 4.8L, 차콜, 1개",
+                header_badge="4.8L 뚜껑형",
+                discount="38% 할인",
+                price="7,990원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1만 2,345)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="뚜껑 닫으면 냄새·벌레 차단",
+                caption2="후기 1만 2천 개 스테디셀러",
+                voice_script="첫 번째는 코멧 음식물 쓰레기통 4.8리터입니다. 뚜껑이 덮여 있어서 조리 중 나온 껍질을 모아둬도 냄새가 퍼지지 않고, 후기가 만 이천 개가 넘는 제품이라 실패 확률이 낮습니다.",
+                image_path=str(assets / "foodbin_basic.png"),
+                coupang_url="https://www.coupang.com/vp/products/1465162121?itemId=23703328011&vendorItemId=90728358348&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="foodbin_hang",
+                title="올릭 키친 걸이형 싱크대 휴지통 + 홀더 세트",
+                header_badge="싱크대 걸이형",
+                discount="39% 할인",
+                price="4,430원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 3,171)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="싱크대 문에 걸어 바로 버리기",
+                caption2="홀더·벽걸이까지 한 세트",
+                voice_script="두 번째는 올릭 키친 걸이형 싱크대 휴지통입니다. 싱크대 문에 걸어두면 손질하면서 나온 껍질을 허리 굽히지 않고 바로 버릴 수 있고, 홀더와 벽걸이까지 세트라 사천 원대로 끝납니다.",
+                image_path=str(assets / "foodbin_hang.png"),
+                coupang_url="https://www.coupang.com/vp/products/9374158251?itemId=27824615012&vendorItemId=93789689344&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="foodbin_seal",
+                title="락앤락 투 핸들 음식물 쓰레기통, 베이지, 1개",
+                header_badge="락앤락 밀폐형",
+                discount="29% 할인",
+                price="11,700원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 3,926)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="양쪽 손잡이로 들고 비우기 편하게",
+                caption2="뚜껑 패킹으로 냄새 밀폐",
+                voice_script="세 번째는 락앤락 투 핸들 음식물 쓰레기통입니다. 뚜껑에 패킹이 있어 밀폐가 잘 되고, 양쪽 손잡이가 있어서 가득 찼을 때 들고 나가기 편합니다. 후기가 사천 개 가까이 쌓인 제품입니다.",
+                image_path=str(assets / "foodbin_seal.png"),
+                coupang_url="https://www.coupang.com/vp/products/7608115523?itemId=20142713131&vendorItemId=87237799510&lptag=AF7086198"
+            )
+        ]
     }
 }
 
