@@ -1881,6 +1881,130 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/7608115523?itemId=20142713131&vendorItemId=87237799510&lptag=AF7086198"
             )
         ]
+    },
+
+    "kitchenwash": {
+        "theme_name": "설거지·주방 위생 리셋",
+        "title_hooks": [
+            "4,260원 버블 수세미부터, 설거지 위생 꿀템 TOP 3",
+            "행주·수세미 마지막 교체가 언제였죠? 주방 위생 꿀템 TOP 3",
+            "설거지 냄새는 수세미 탓, 주방 위생 꿀템 TOP 3",
+        ],
+        "hook_title": "설거지 냄새는\n수세미 탓입니다!",
+        "hook_voice": "수세미, 마지막으로 언제 바꾸셨어요?",
+        "hook_caption1": "행주·수세미, 마지막 교체가 언제였죠?",
+        "hook_caption2": "설거지 냄새 잡는 위생 꿀템 3가지!",
+        "hook_image": str(assets / "kitchenwash_sponge.png"),
+        "hashtags": ["#주방위생", "#수세미추천", "#위생행주", "#설거지꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="kitchenwash_sponge",
+                title="스카치브라이트 베이직 제로 스크래치 스펀지 수세미, 8개입, 1개",
+                header_badge="3M 제로 스크래치 수세미",
+                discount="45% 할인",
+                price="9,200원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 4만 1,319)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="코팅팬도 긁힘 없이 닦여요",
+                caption2="8개입이라 3개월마다 새것으로",
+                voice_script="첫 번째는 스카치브라이트 제로 스크래치 스펀지 수세미입니다. 수세미에 스크래치 방지층이 붙어 있어서 코팅 프라이팬도 긁힘 없이 닦이고, 여덟 개입이라 두세 달마다 새걸로 바꿔 쓸 수 있어요.",
+                image_path=str(assets / "kitchenwash_sponge.png"),
+                coupang_url="https://www.coupang.com/vp/products/2140167813?itemId=3634663228&vendorItemId=71620215807&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="kitchenwash_disposable",
+                title="스카트 하루한장 THE 버블 수세미, 그레이, 50개입, 1개",
+                header_badge="50매 롤형 버블 수세미",
+                discount="3% 할인",
+                price="4,260원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 6만 1,020)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="한 장 뜯어 쓰고 그냥 버리기!",
+                caption2="냄새 밴 수세미 손에 쥘 일 없어요",
+                voice_script="두 번째는 스카트 하루한장 버블 수세미입니다. 한 장씩 뜯어 쓰고 바로 버리면 되니까 냄새 밴 수세미를 손에 쥘 일이 없고, 쉰 장이라 넉 달은 넉넉하게 씁니다.",
+                image_path=str(assets / "kitchenwash_disposable.png"),
+                coupang_url="https://www.coupang.com/vp/products/1402935103?itemId=2430415008&vendorItemId=70424371600&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="kitchenwash_cloth",
+                title="크리넥스 빨아쓰는 위생행주 블루 1겹, 45매, 2개",
+                header_badge="빨아쓰는 위생행주",
+                discount="5% 할인",
+                price="6,270원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 4만 9,705)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="행주는 삶지 말고 빨아 쓰세요",
+                caption2="45매 두 개라 반년은 갑니다",
+                voice_script="세 번째는 크리넥스 빨아쓰는 위생행주입니다. 끓는 물에 삶던 면 행주 대신 이걸로 바꾸면 냄새 걱정이 사라지고, 마흔다섯 장이 두 개 들어 있어서 반년은 넉넉하게 씁니다.",
+                image_path=str(assets / "kitchenwash_cloth.png"),
+                coupang_url="https://www.coupang.com/vp/products/6885129342?itemId=568133&vendorItemId=3000446146&lptag=AF7086198"
+            )
+        ]
+    },
+
+    "carsnow": {
+        "theme_name": "겨울 차량 성에·김서림 리셋",
+        "title_hooks": [
+            "7,590원 성에 커버부터, 겨울 차량 꿀템 TOP 3",
+            "성에 긁다 유리 긁힌다면, 겨울 차량 꿀템 TOP 3",
+            "출근길 5분 아껴주는 겨울 차량 꿀템 TOP 3",
+        ],
+        "hook_title": "아침 성에,\n긁지 마세요!",
+        "hook_voice": "성에 긁다 유리에 흠집 난 적 있죠?",
+        "hook_caption1": "출근길 5분, 성에 긁다 다 날립니다",
+        "hook_caption2": "덮고·뿌리고·닦는 3단계!",
+        "hook_image": str(assets / "carsnow_cover.png"),
+        "hashtags": ["#겨울차량", "#성에제거", "#김서림방지", "#차량꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="carsnow_cover",
+                title="탐사 차량용 성에방지 커버 블랙박스 앞유리용 눈덮개 + 보관용 가방",
+                header_badge="블랙박스 오픈 성에 커버",
+                discount="30% 할인",
+                price="7,590원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,911)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="밤에 덮어두면 성에 제로!",
+                caption2="블랙박스 창까지 뚫려 있어요",
+                voice_script="첫 번째는 탐사 차량용 성에방지 커버입니다. 밤에 앞유리에 덮어두기만 하면 아침에 성에가 앉지 않아서 시동 걸고 바로 출발할 수 있고, 블랙박스 녹화창과 사이드미러 고리까지 달려 있습니다.",
+                image_path=str(assets / "carsnow_cover.png"),
+                coupang_url="https://www.coupang.com/vp/products/8304588513?itemId=23958018708&vendorItemId=90979531421&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="carsnow_spray",
+                title="불스원 레인OK 성에제거 스프레이, 1개, 400ml",
+                header_badge="불스원 성에제거 스프레이",
+                discount="39% 할인",
+                price="7,470원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 2,376)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="이미 얼었으면 뿌리고 30초!",
+                caption2="스크레이퍼로 긁지 마세요",
+                voice_script="두 번째는 불스원 레인OK 성에제거 스프레이입니다. 이미 성에가 얼어붙었다면 유리에 뿌리고 삼십 초만 기다렸다가 와이퍼를 켜면 끝, 긁어서 유리에 흠집 내는 일이 없어집니다.",
+                image_path=str(assets / "carsnow_spray.png"),
+                coupang_url="https://www.coupang.com/vp/products/44904714?itemId=29394820015&vendorItemId=96309795078&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="carsnow_antifog",
+                title="더클래스 안티포그 김서림 방지제, 120ml, 1개",
+                header_badge="더클래스 안티포그",
+                discount="35% 할인",
+                price="9,900원",
+                tag="로켓배송",
+                card_badge_left="★ 4.0 (후기 9,759)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="실내 유리에 닦아두면 김서림 끝",
+                caption2="후기 9,700개 넘게 쌓인 제품",
+                voice_script="세 번째는 더클래스 안티포그 김서림 방지제입니다. 실내 유리에 발라두면 입김이 서려도 김서림이 생기지 않아서, 겨울철 야간 운전할 때 시야가 확 트입니다.",
+                image_path=str(assets / "carsnow_antifog.png"),
+                coupang_url="https://www.coupang.com/vp/products/6976280145?itemId=17268931390&vendorItemId=4279138910&lptag=AF7086198"
+            )
+        ]
     }
 }
 

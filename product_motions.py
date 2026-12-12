@@ -149,11 +149,31 @@ NOUN_EN = {
     "foodbin_basic": "a small charcoal-gray food waste bin with a flip lid and a handle",
     "foodbin_hang": "a white hanging kitchen trash bin clipped under the counter edge with a holder",
     "foodbin_seal": "a beige food waste bin with a sealing lid and two side handles",
+    # 설거지·주방 위생
+    "kitchenwash_sponge": "a rectangular two-tone kitchen sponge scourer with a blue abrasive layer",
+    "kitchenwash_disposable": "a gray roll of disposable non-woven scrubbing sheets",
+    "kitchenwash_cloth": "a folded stack of blue non-woven washable kitchen cloths",
+    # 겨울 차량 성에·김서림
+    "carsnow_cover": "a silver quilted windshield snow cover with side straps and a see-through blackbox window",
+    "carsnow_spray": "a blue and yellow aerosol can of windshield de-icer spray",
+    "carsnow_antifog": "a black bottle of anti-fog glass spray with its black box",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("kitchenwash_sponge",),
+     "the sponge presses into a soapy plate and a swirl of white foam spreads across the surface"),
+    (("kitchenwash_disposable",),
+     "a sheet tears off the roll and its textured side wipes a wet plate clean"),
+    (("kitchenwash_cloth",),
+     "the cloth soaks up a puddle on the countertop and is wrung out with a twist"),
+    (("carsnow_cover",),
+     "the cover drapes down over the windshield and its side straps hook onto the mirrors"),
+    (("carsnow_spray",),
+     "the mist lands on a frosted windshield and the white frost melts into clear streaks"),
+    (("carsnow_antifog",),
+     "the spray is applied to the inside of the glass and wiped with a cloth, leaving a clear pane"),
     (("mold_tape",),
      "the tape strip presses along the window sill edge and beads of water sink into the fabric surface"),
     (("mold_pad",),
