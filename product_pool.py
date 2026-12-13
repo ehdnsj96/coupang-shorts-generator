@@ -2005,6 +2005,128 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/6976280145?itemId=17268931390&vendorItemId=4279138910&lptag=AF7086198"
             )
         ]
+    },
+    "winterskin": {
+        "theme_name": "겨울 건조 피부 보습 꿀템",
+        "title_hooks": [
+            "2,340원 립밤부터, 겨울 보습 꿀템 TOP 3",
+            "손등 트고 입술 갈라질 때, 겨울 보습 꿀템 TOP 3",
+            "후기 25만 개 로션까지, 겨울 건조 피부 보습 TOP 3",
+        ],
+        "hook_title": "겨울엔 이거,\n손·입술 보습 TOP 3!",
+        "hook_voice": "손등 트고 입술 갈라지는 계절이죠?",
+        "hook_caption1": "2,340원 립밤부터 시작합니다",
+        "hook_caption2": "겨울 건조 피부 보습 3종!",
+        "hook_image": str(assets / "winterskin_handcream.png"),
+        "hashtags": ["#겨울보습", "#핸드크림추천", "#립밤추천", "#건조한피부", "#쿠방추천"],
+        "products": [
+            ProductItem(
+                item_id="winterskin_handcream",
+                title="카밀 핸드 앤 네일 크림 클래식, 1개, 100ml",
+                header_badge="카밀 원조 핸드크림",
+                discount="50% 할인",
+                price="3,580원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 5만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="손등 트는 겨울엔 이거!",
+                caption2="후기 5만 개 넘은 3천 원대 핸드크림",
+                voice_script="청 번째는 카밀 핸드 앤 네일 크림 클래식입니다. 독일 카밀 원조 핸드크림이라 손등이 트는 겨울에도 바르자마자 촉촉해지고, 한 개에 삼천 원대라 사무실과 화장대에 하나씩 두기 좋아요.",
+                image_path=str(assets / "winterskin_handcream.png"),
+                coupang_url="https://www.coupang.com/vp/products/9727610179?itemId=26571314049&vendorItemId=83045014806&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="winterskin_lotion",
+                title="세타필 모이스처라이싱 로션, 591ml, 1개",
+                header_badge="세타필 보습 로션",
+                discount="59% 할인",
+                price="9,880원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 25만+)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="후기 25만 개 보습 로션",
+                caption2="591ml 대용량, 겨울 내내 씁니다",
+                voice_script="두 번째는 세타필 모이스처라이싱 로션입니다. 후기가 이십오만 개 넘게 쌓인 보습 로션이라 샤워 직후 온몸에 펌핑해 두면 다음 날까지 건조함이 덜하고, 오백구십일 밀리 대용량이라 겨울 내내 씁니다.",
+                image_path=str(assets / "winterskin_lotion.png"),
+                coupang_url="https://www.coupang.com/vp/products/7164345502?itemId=17686805619&vendorItemId=80519514876&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="winterskin_lipbalm",
+                title="바세린 립테라피 스틱, 오리지널, 4.8g, 1개",
+                header_badge="바세린 립테라피 스틱",
+                discount="정가 판매",
+                price="2,340원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 4만+)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="입술 갈라지기 전에 바르세요",
+                caption2="주머니에 쏙, 2천 원대 립밤",
+                voice_script="세 번째는 바세린 립테라피 스틱 오리지널입니다. 입술이 갈라지기 전에 수시로 발라주면 각질이 일지 않고, 주머니에 쏙 들어가는 스틱형에 이천 원대라 여러 개 사두기 좋습니다.",
+                image_path=str(assets / "winterskin_lipbalm.png"),
+                coupang_url="https://www.coupang.com/vp/products/1946659295?itemId=20559880046&vendorItemId=3633486394&lptag=AF7086198"
+            )
+        ]
+    },
+    "homeparty": {
+        "theme_name": "연말 홈파티 세팅 꿀템",
+        "title_hooks": [
+            "5,140원 고블렛부터, 연말 홈파티 세팅 TOP 3",
+            "집들이·연말 모임 전에 사야 할 홈파티 꿀템 TOP 3",
+            "얼음통 하나로 끝나는 연말 홈파티 세팅 TOP 3",
+        ],
+        "hook_title": "연말 홈파티,\n이 3개면 끝!",
+        "hook_voice": "연말 모임 준비, 뭐부터 사시겠어요?",
+        "hook_caption1": "고블렛·얼음통·플레이팅 보드",
+        "hook_caption2": "5,140원부터 연말 세팅 끝!",
+        "hook_image": str(assets / "homeparty_goblet.png"),
+        "hashtags": ["#홈파티", "#연말파티", "#집들이준비", "#파티꿀템", "#쿠방추천"],
+        "products": [
+            ProductItem(
+                item_id="homeparty_goblet",
+                title="어뮤즈키친 크리스탈 레트로 빈티지 고블렛 320ml, 클리어, 2개",
+                header_badge="크리스탈 빈티지 고블렛",
+                discount="63% 할인",
+                price="5,140원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 7,213)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="하이볼·칵테일 담기 딱!",
+                caption2="2개 5,140원, 연말 모임 필수",
+                voice_script="청 번째는 어뮤즈키친 크리스탈 레트로 고블렛입니다. 크리스탈 패턴에 삼백이십 밀리 넉넉한 사이즈라 하이볼이나 칵테일을 담아 내기 좋고, 두 개에 오천 원대라 연말 모임 전에 사두면 바로 써먹습니다.",
+                image_path=str(assets / "homeparty_goblet.png"),
+                coupang_url="https://www.coupang.com/vp/products/7186980371?itemId=13337637652&vendorItemId=76549842147&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="homeparty_bucket",
+                title="오브민 와인칠링 클리어 투명 아이스버킷, 4L, 1개",
+                header_badge="투명 4L 아이스버킷",
+                discount="56% 할인",
+                price="7,840원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 527)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="술병·얼음 한 번에 담기",
+                caption2="투명 4L, 식탁이 바로 파티",
+                voice_script="두 번째는 오브민 투명 아이스버킷입니다. 사 리터 용량에 투명 아크릴이라 술병과 얼음을 한 번에 담아 식탁에 올리면 그 자체로 분위기가 살고, 가버워서 설거지도 금방 끝납니다.",
+                image_path=str(assets / "homeparty_bucket.png"),
+                coupang_url="https://www.coupang.com/vp/products/6271168359?itemId=19035498256&vendorItemId=86159522458&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="homeparty_board",
+                title="엠플리 마호가니 도마 플레이팅 원목 우드, 우드 직사각 대형, 1개",
+                header_badge="원목 플레이팅 보드",
+                discount="27% 할인",
+                price="9,710원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 294)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="치즈·과일 한 판에 담으면 끝",
+                caption2="도마로도 쓰는 플레이팅 보드",
+                voice_script="세 번째는 엠플리 마호가니 플레이팅 보드입니다. 치즈와 과일, 크래커를 한 판에 담아 내면 홈파티 상이 순식간에 근사해지고, 도마로도 쓸 수 있어서 평소에도 아깝지 않습니다.",
+                image_path=str(assets / "homeparty_board.png"),
+                coupang_url="https://www.coupang.com/vp/products/8635445509?itemId=28619050268&vendorItemId=95562305823&lptag=AF7086198"
+            )
+        ]
     }
 }
 

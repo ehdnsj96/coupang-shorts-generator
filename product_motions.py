@@ -157,11 +157,31 @@ NOUN_EN = {
     "carsnow_cover": "a silver quilted windshield snow cover with side straps and a see-through blackbox window",
     "carsnow_spray": "a blue and yellow aerosol can of windshield de-icer spray",
     "carsnow_antifog": "a black bottle of anti-fog glass spray with its black box",
+    # 겨울 건조 피부 보습
+    "winterskin_handcream": "a white and green tube of hand cream with a daisy logo",
+    "winterskin_lotion": "a large white pump bottle of moisturising body lotion with a green pump cap",
+    "winterskin_lipbalm": "a blue lip balm stick tube with a white cap",
+    # 연말 홈파티 세팅
+    "homeparty_goblet": "two crystal-cut stemmed goblets filled with a golden drink",
+    "homeparty_bucket": "a clear acrylic ice bucket filled with ice cubes and bottles",
+    "homeparty_board": "a rectangular mahogany serving board loaded with cheese, fruit and crackers",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("winterskin_lipbalm",),
+     "the stick twists up and glides across dry lips, leaving a glossy sheen"),
+    (("winterskin_handcream",),
+     "a dab of cream is squeezed onto the back of a hand and rubbed in until the dry white flakes disappear"),
+    (("winterskin_lotion",),
+     "the pump presses down and lotion is spread over a forearm, its dry skin turning smooth"),
+    (("homeparty_goblet",),
+     "a drink is poured into the crystal goblet and the cut-glass facets catch the light"),
+    (("homeparty_bucket",),
+     "ice cubes and bottles drop into the clear bucket and cold mist rises around the rim"),
+    (("homeparty_board",),
+     "cheese, grapes and crackers are arranged on the wood board and the finished platter is carried to the table"),
     (("kitchenwash_sponge",),
      "the sponge presses into a soapy plate and a swirl of white foam spreads across the surface"),
     (("kitchenwash_disposable",),
