@@ -111,10 +111,11 @@ script2, state_after = episode_builder.get_next_dynamic_episode(
     blocked_item_ids=guard["blocked_item_ids"],
     published_titles=published,
 )
+script2_theme = script2.items[0].item_id.split("_")[0] if script2 is not None and script2.items else None
 check(
     script2 is not None
-    and (selected_theme is None or script2.topic.split(" ")[0] != THEMES[selected_theme]["theme_name"].split(" ")[0]),
-    f"이미 게시된 회차는 건너뛰고 다른 테마로 (topic={script2.topic if script2 else None})",
+    and (selected_theme is None or script2_theme != selected_theme),
+    f"이미 게시된 회차는 건너뛰고 다른 테마로 (topic={script2.topic if script2 else None}, theme={script2_theme})",
 )
 ok2, problems2 = preflight.check_episode(script2)
 check(ok2, f"다음 회차 사전 검증 통과 {problems2 if problems2 else ''}")

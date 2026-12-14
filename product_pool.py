@@ -2018,7 +2018,7 @@ THEMES: Dict[str, dict] = {
         "hook_caption1": "2,340원 립밤부터 시작합니다",
         "hook_caption2": "겨울 건조 피부 보습 3종!",
         "hook_image": str(assets / "winterskin_handcream.png"),
-        "hashtags": ["#겨울보습", "#핸드크림추천", "#립밤추천", "#건조한피부", "#쿠방추천"],
+        "hashtags": ["#겨울보습", "#핸드크림추천", "#립밤추천", "#건조한피부", "#쿠팡추천"],
         "products": [
             ProductItem(
                 item_id="winterskin_handcream",
@@ -2031,13 +2031,13 @@ THEMES: Dict[str, dict] = {
                 card_badge_right="[프로필 01번 링크]",
                 caption1="손등 트는 겨울엔 이거!",
                 caption2="후기 5만 개 넘은 3천 원대 핸드크림",
-                voice_script="청 번째는 카밀 핸드 앤 네일 크림 클래식입니다. 독일 카밀 원조 핸드크림이라 손등이 트는 겨울에도 바르자마자 촉촉해지고, 한 개에 삼천 원대라 사무실과 화장대에 하나씩 두기 좋아요.",
+                voice_script="첫 번째는 카밀 핸드 앤 네일 크림 클래식입니다. 독일 카밀 원조 핸드크림이라 손등이 트는 겨울에도 바르자마자 촉촉해지고, 한 개에 삼천 원대라 사무실과 화장대에 하나씩 두기 좋아요.",
                 image_path=str(assets / "winterskin_handcream.png"),
                 coupang_url="https://www.coupang.com/vp/products/9727610179?itemId=26571314049&vendorItemId=83045014806&lptag=AF7086198"
             ),
             ProductItem(
                 item_id="winterskin_lotion",
-                title="세타필 모이스처라이싱 로션, 591ml, 1개",
+                title="세타필 모이스춰라이징 로션, 591ml, 1개",
                 header_badge="세타필 보습 로션",
                 discount="59% 할인",
                 price="9,880원",
@@ -2046,7 +2046,7 @@ THEMES: Dict[str, dict] = {
                 card_badge_right="[프로필 02번 링크]",
                 caption1="후기 25만 개 보습 로션",
                 caption2="591ml 대용량, 겨울 내내 씁니다",
-                voice_script="두 번째는 세타필 모이스처라이싱 로션입니다. 후기가 이십오만 개 넘게 쌓인 보습 로션이라 샤워 직후 온몸에 펌핑해 두면 다음 날까지 건조함이 덜하고, 오백구십일 밀리 대용량이라 겨울 내내 씁니다.",
+                voice_script="두 번째는 세타필 모이스춰라이징 로션입니다. 후기가 이십오만 개 넘게 쌓인 보습 로션이라 샤워 직후 온몸에 펌핑해 두면 다음 날까지 건조함이 덜하고, 오백구십일 밀리 대용량이라 겨울 내내 씁니다.",
                 image_path=str(assets / "winterskin_lotion.png"),
                 coupang_url="https://www.coupang.com/vp/products/7164345502?itemId=17686805619&vendorItemId=80519514876&lptag=AF7086198"
             ),
@@ -2079,7 +2079,7 @@ THEMES: Dict[str, dict] = {
         "hook_caption1": "고블렛·얼음통·플레이팅 보드",
         "hook_caption2": "5,140원부터 연말 세팅 끝!",
         "hook_image": str(assets / "homeparty_goblet.png"),
-        "hashtags": ["#홈파티", "#연말파티", "#집들이준비", "#파티꿀템", "#쿠방추천"],
+        "hashtags": ["#홈파티", "#연말파티", "#집들이준비", "#파티꿀템", "#쿠팡추천"],
         "products": [
             ProductItem(
                 item_id="homeparty_goblet",
@@ -2092,7 +2092,7 @@ THEMES: Dict[str, dict] = {
                 card_badge_right="[프로필 01번 링크]",
                 caption1="하이볼·칵테일 담기 딱!",
                 caption2="2개 5,140원, 연말 모임 필수",
-                voice_script="청 번째는 어뮤즈키친 크리스탈 레트로 고블렛입니다. 크리스탈 패턴에 삼백이십 밀리 넉넉한 사이즈라 하이볼이나 칵테일을 담아 내기 좋고, 두 개에 오천 원대라 연말 모임 전에 사두면 바로 써먹습니다.",
+                voice_script="첫 번째는 어뮤즈키친 크리스탈 레트로 고블렛입니다. 크리스탈 패턴에 삼백이십 밀리 넉넉한 사이즈라 하이볼이나 칵테일을 담아 내기 좋고, 두 개에 오천 원대라 연말 모임 전에 사두면 바로 써먹습니다.",
                 image_path=str(assets / "homeparty_goblet.png"),
                 coupang_url="https://www.coupang.com/vp/products/7186980371?itemId=13337637652&vendorItemId=76549842147&lptag=AF7086198"
             ),
@@ -2107,7 +2107,7 @@ THEMES: Dict[str, dict] = {
                 card_badge_right="[프로필 02번 링크]",
                 caption1="술병·얼음 한 번에 담기",
                 caption2="투명 4L, 식탁이 바로 파티",
-                voice_script="두 번째는 오브민 투명 아이스버킷입니다. 사 리터 용량에 투명 아크릴이라 술병과 얼음을 한 번에 담아 식탁에 올리면 그 자체로 분위기가 살고, 가버워서 설거지도 금방 끝납니다.",
+                voice_script="두 번째는 오브민 투명 아이스버킷입니다. 사 리터 용량에 투명 아크릴이라 술병과 얼음을 한 번에 담아 식탁에 올리면 그 자체로 분위기가 살고, 가벼워서 설거지도 금방 끝납니다.",
                 image_path=str(assets / "homeparty_bucket.png"),
                 coupang_url="https://www.coupang.com/vp/products/6271168359?itemId=19035498256&vendorItemId=86159522458&lptag=AF7086198"
             ),
@@ -2125,6 +2125,128 @@ THEMES: Dict[str, dict] = {
                 voice_script="세 번째는 엠플리 마호가니 플레이팅 보드입니다. 치즈와 과일, 크래커를 한 판에 담아 내면 홈파티 상이 순식간에 근사해지고, 도마로도 쓸 수 있어서 평소에도 아깝지 않습니다.",
                 image_path=str(assets / "homeparty_board.png"),
                 coupang_url="https://www.coupang.com/vp/products/8635445509?itemId=28619050268&vendorItemId=95562305823&lptag=AF7086198"
+            )
+        ]
+    },
+    "footwarm": {
+        "theme_name": "겨울 몸 데우는 온열 꿀템",
+        "title_hooks": [
+            "6,210원 족욕통부터, 겨울 온열 꿀템 TOP 3",
+            "손발 시리는 겨울, 집에서 온천하는 꿀템 TOP 3",
+            "전기장판 없이 몸 데우는 겨울 온열 꿀템 TOP 3",
+        ],
+        "hook_title": "겨울엔 이 3개로\n몸 데우면 끝!",
+        "hook_voice": "손발 시린 겨울, 아직도 그냥 참고 계세요?",
+        "hook_caption1": "족욕통·전기찜질기·똑딱이 담요",
+        "hook_caption2": "6,210원부터 시작하는 겨울 온열!",
+        "hook_image": str(assets / "footwarm_tub.png"),
+        "hashtags": ["#겨울꿀템", "#족욕기", "#전기찜질기", "#온열케어", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="footwarm_tub",
+                title="코멧 접이식 덮개 족욕통, 1개, 그레이",
+                header_badge="접이식 덮개 족욕통",
+                discount="58% 할인",
+                price="6,210원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 1,323)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="뚜껑 덮어 온도 유지!",
+                caption2="접어서 틈새 수납까지",
+                voice_script="첫 번째는 코멧 접이식 덮개 족욕통입니다. 육천 원대인데 뚜껑이 있어서 물 온도가 오래 유지되고, 다 쓰면 납작하게 접어 세면대 옆 틈에 쏙 들어갑니다.",
+                image_path=str(assets / "footwarm_tub.png"),
+                coupang_url="https://www.coupang.com/vp/products/8791713699?itemId=25589609292&vendorItemId=92580429842&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="footwarm_heater",
+                title="제스파 국내제조 전기 온열 찜질기, SHP6751, 블랙스트라이프",
+                header_badge="국내제조 전기 찜질기",
+                discount="67% 할인",
+                price="35,900원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 1.6만+)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="허리·배·어깨 한 장으로",
+                caption2="온도·시간 맞추는 전기 찜질기",
+                voice_script="두 번째는 제스파 국내제조 전기 온열 찜질기입니다. 십일만 원짜리가 육칠 퍼센트 빠져 삼만 오천 원대이고, 허리나 배에 얹고 온도와 시간을 맞춰 두면 겨울 저녁이 금방 따뜻해집니다.",
+                image_path=str(assets / "footwarm_heater.png"),
+                coupang_url="https://www.coupang.com/vp/products/7041169364?itemId=17413108862&vendorItemId=4203322541&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="footwarm_blanket",
+                title="코멧 홈 포근 플리스 똑딱이 담요",
+                header_badge="똑딱이 무릎담요",
+                discount="특가할인",
+                price="6,590원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 6,221)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="똑딱이로 여며 입는 담요",
+                caption2="앉아서 일해도 어깨까지 보온",
+                voice_script="세 번째는 코멧 홈 포근 플리스 똑딱이 담요입니다. 목에 두르고 단추를 채우면 앉아서 일할 때도 어깨가 빠져나가지 않고, 육천 원대인데 후기가 육천 개 넘게 쌓였습니다.",
+                image_path=str(assets / "footwarm_blanket.png"),
+                coupang_url="https://www.coupang.com/vp/products/6925804149?itemId=16741215748&vendorItemId=83923167997&lptag=AF7086198"
+            )
+        ]
+    },
+    "hotdrink": {
+        "theme_name": "겨울 보온 텀블러·보온병 꿀템",
+        "title_hooks": [
+            "9,690원 텀블러부터, 겨울 보온 꿀템 TOP 3",
+            "출근길 따뜻한 물, 하루 종일 데우는 꿀템 TOP 3",
+            "커피값 아끼는 겨울 보온병·텀블러 TOP 3",
+        ],
+        "hook_title": "겨울 물병은\n이 3개면 끝!",
+        "hook_voice": "출근길에 따뜻한 물, 언제까지 사 드세요?",
+        "hook_caption1": "텀블러·빨대텀블러·대용량 보온병",
+        "hook_caption2": "9,690원부터, 하루 종일 따뜻하게!",
+        "hook_image": str(assets / "hotdrink_tumbler.png"),
+        "hashtags": ["#보온병", "#텀블러", "#보온텀블러", "#겨울꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="hotdrink_tumbler",
+                title="오슬로 아웃백 텀블러, 그린, 700ml, 1개",
+                header_badge="700ml 보온 텀블러",
+                discount="36% 할인",
+                price="11,470원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 2.3만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="차·커피 하루 종일 따뜻",
+                caption2="무료배송 11,470원",
+                voice_script="첫 번째는 오슬로 아웃백 텀블러 칠백 밀리입니다. 만 팔천 원짜리가 삼십육 퍼센트 빠져 만 천 원대이고, 후기가 이만 삼천 개가 넘을 만큼 사무실에서 많이 쓰는 스테인리스 보온 텀블러입니다.",
+                image_path=str(assets / "hotdrink_tumbler.png"),
+                coupang_url="https://www.coupang.com/vp/products/70019700?itemId=234237181&vendorItemId=3572780399&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="hotdrink_straw",
+                title="코멧 진공 스테인리스 텀블러 + 손잡이 + 빨대뚜껑 + 빨대 + 빨대솔, 블랙, 900ml, 1세트",
+                header_badge="900ml 빨대 텀블러",
+                discount="37% 할인",
+                price="9,690원",
+                tag="무료배송",
+                card_badge_left="★ 4.5 (후기 2만+)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="손잡이·빨대까지 한 세트",
+                caption2="구백 밀리 대용량 9,690원",
+                voice_script="두 번째는 코멧 진공 스테인리스 텀블러입니다. 구백 밀리 대용량에 손잡이, 빨대 뚜껑, 빨대, 빨대솔까지 한 세트로 만 천 원이 안 하고, 출근길에 음료 한 잔 담아 가기 딱 좋고 여름엔 얼음 넣어 보냉으로도 썼니다.",
+                image_path=str(assets / "hotdrink_straw.png"),
+                coupang_url="https://www.coupang.com/vp/products/2057731929?itemId=3497585861&vendorItemId=71483787293&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="hotdrink_bottle",
+                title="락앤락 아웃도어 보온병, 아이보리, 1.8L, 1개",
+                header_badge="1.8L 대용량 보온병",
+                discount="69% 할인",
+                price="30,510원",
+                tag="무료배송",
+                card_badge_left="★ 5.0 (후기 5,162)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="온 가족 물 끓일 필요 없이",
+                caption2="1.8L라 하루 종일 하나로",
+                voice_script="세 번째는 락앤락 아웃도어 보온병 일 점 팔 리터입니다. 십만 원짜리가 육십구 퍼센트 빠져 삼만 원대이고, 한 번 끓여 담으면 온 가족이 하루 종일 따뜻한 물을 마실 수 있습니다.",
+                image_path=str(assets / "hotdrink_bottle.png"),
+                coupang_url="https://www.coupang.com/vp/products/6194922120?itemId=12255670795&vendorItemId=79526261557&lptag=AF7086198"
             )
         ]
     }

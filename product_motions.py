@@ -165,11 +165,31 @@ NOUN_EN = {
     "homeparty_goblet": "two crystal-cut stemmed goblets filled with a golden drink",
     "homeparty_bucket": "a clear acrylic ice bucket filled with ice cubes and bottles",
     "homeparty_board": "a rectangular mahogany serving board loaded with cheese, fruit and crackers",
+    # 겨울 몸 데우는 온열 꿀템
+    "footwarm_tub": "a white and grey collapsible foot-soaking tub with a grey snap-on lid",
+    "footwarm_heater": "a striped electric heating pad with a wired multi-button temperature controller",
+    "footwarm_blanket": "a plaid button-up fleece blanket worn like a cape over the shoulders",
+    # 겨울 보온 텀블러·보온병 꿀템
+    "hotdrink_tumbler": "a green ribbed vacuum-insulated water bottle with a steel lid and carry handle",
+    "hotdrink_straw": "a black 900ml insulated tumbler with a handle, two lids, a steel straw and a cleaning brush",
+    "hotdrink_bottle": "a tall ivory vacuum flask with a dark grey body, side handle and cup lid",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("footwarm_tub",),
+     "the tub unfolds open, water pours in and a curl of steam rises off the surface"),
+    (("footwarm_heater",),
+     "the controller lights up and a hand presses into the striped pad as warmth spreads through the fabric"),
+    (("footwarm_blanket",),
+     "the blanket is wrapped over the shoulders and the snap buttons fasten one by one down the front"),
+    (("hotdrink_tumbler",),
+     "the cap unscrews and steam curls out of the bottle, then the lid seals back with a click"),
+    (("hotdrink_straw",),
+     "the straw lid clicks onto the tumbler and a drink is sipped up through the steel straw"),
+    (("hotdrink_bottle",),
+     "the cup lid is unscrewed and a hot drink pours out with steam rising, then the flask is capped again"),
     (("winterskin_lipbalm",),
      "the stick twists up and glides across dry lips, leaving a glossy sheen"),
     (("winterskin_handcream",),
