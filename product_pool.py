@@ -2249,6 +2249,128 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/6194922120?itemId=12255670795&vendorItemId=79526261557&lptag=AF7086198"
             )
         ]
+    },
+    "lunchbox": {
+        "theme_name": "직장인 도시락·점심값 절약 꿀템",
+        "title_hooks": [
+            "8,900원 밀프랩부터, 직장인 점심값 아끼는 도시락 꿀템 TOP 3",
+            "점심값 하루 만 원씩 쓰는 직장인, 도시락 꿀템 TOP 3",
+            "전자레인지 되고 안 새는 도시락, 직장인 꿀템 TOP 3",
+        ],
+        "hook_title": "점심값 한 달 20만 원\n도시락 꿀템 TOP 3!",
+        "hook_voice": "점심값, 아직도 하루 만 원씩 쓰세요?",
+        "hook_caption1": "밀프랩·유리 2단·보온 스텐",
+        "hook_caption2": "8,900원부터, 점심값 반으로!",
+        "hook_image": str(assets / "lunchbox_mealprep.png"),
+        "hashtags": ["#도시락", "#직장인도시락", "#밀프랩", "#점심값절약", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="lunchbox_mealprep",
+                title="락앤락 밀프랩 1단 도시락, 옐로우, 3개",
+                header_badge="밀프랩 3개 세트",
+                discount="51% 할인",
+                price="8,900원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 1.2만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="3개 8,900원, 한 끼 3천 원",
+                caption2="전자레인지 OK, 밀폐 뚜껑",
+                voice_script="첫 번째는 락앤락 밀프랩 1단 도시락 3개 세트입니다. 만 팔천 원짜리가 오십일 퍼센트 빠져 팔천 구백 원이고, 후기가 만 이천 개가 넘습니다. 밥과 반찬을 미리 담아 두면 점심값이 한 끼 삼천 원대로 떨어집니다.",
+                image_path=str(assets / "lunchbox_mealprep.png"),
+                coupang_url="https://www.coupang.com/vp/products/5727312775?itemId=9599092929&vendorItemId=76883624044&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="lunchbox_glass",
+                title="글라스락 조이밴드 2단 런치박스, 크림레몬, 1개",
+                header_badge="유리 2단 런치박스",
+                discount="50% 할인",
+                price="12,700원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 249)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="유리라 냄새·색 안 배임",
+                caption2="전자레인지 그대로 데우기",
+                voice_script="두 번째는 글라스락 조이밴드 2단 런치박스입니다. 만 이천 칠백 원인데 유리라서 냄새나 색이 배지 않고, 전자레인지에 그대로 넣어 데울 수 있습니다. 밴드로 두 단을 묶어 가방에 넣어도 국물이 새지 않습니다.",
+                image_path=str(assets / "lunchbox_glass.png"),
+                coupang_url="https://www.coupang.com/vp/products/8916055153?itemId=26050808682&vendorItemId=93032214712&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="lunchbox_thermal",
+                title="심담 2단 스텐 전자렌지 직장인 보온 도시락통, 1세트, 베이지",
+                header_badge="스텐 보온 도시락",
+                discount="68% 할인",
+                price="19,800원",
+                tag="판매자로켓",
+                card_badge_left="★ 4.5 (후기 2,815)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="2단 스텐, 보온 가방까지",
+                caption2="수저·젓가락 기본 구성",
+                voice_script="세 번째는 심담 2단 스텐 보온 도시락통입니다. 육만 삼천오백 원짜리가 육십팔 퍼센트 빠져 만 구천 팔백 원이고, 보온 가방과 수저까지 같이 옵니다. 국물 반찬도 따뜻하게 들고 다닐 수 있습니다.",
+                image_path=str(assets / "lunchbox_thermal.png"),
+                coupang_url="https://www.coupang.com/vp/products/8559905164?itemId=24787983249&vendorItemId=91795873227&lptag=AF7086198"
+            )
+        ]
+    },
+    "bathstorage": {
+        "theme_name": "좁은 욕실 넓어지는 수납 꿀템",
+        "title_hooks": [
+            "6,400원 무타공 선반부터, 좁은 욕실 넓어지는 꿀템 TOP 3",
+            "못 안 박고 붙이는 욕실 수납 꿀템 TOP 3",
+            "1평 욕실이 2평 되는 수납 꿀템 TOP 3",
+        ],
+        "hook_title": "좁은 욕실이\n두 배 넓어지는 수납 꿀템!",
+        "hook_voice": "욕실이 좁아서 샴푸 둘 데도 없으세요?",
+        "hook_caption1": "무타공 선반·코너 3단·정리함",
+        "hook_caption2": "6,400원부터, 못 없이 수납 끝!",
+        "hook_image": str(assets / "bathstorage_shelf.png"),
+        "hashtags": ["#욕실수납", "#욕실정리", "#무타공선반", "#자취꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="bathstorage_shelf",
+                title="루이자몰 무타공 욕실선반 다용도 거치대, 1개, 화이트",
+                header_badge="무타공 접착 선반",
+                discount="73% 할인",
+                price="6,400원",
+                tag="판매자로켓",
+                card_badge_left="★ 5.0 (후기 2,708)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="못 없이 붙이는 선반",
+                caption2="세제·청소도구 한 번에",
+                voice_script="첫 번째는 루이자몰 무타공 욕실선반입니다. 육천 사백 원인데 못이나 나사 없이 붙여서 세제와 청소도구를 한 번에 올려 둘 수 있고, 후기가 이천 칠백 개가 넘습니다.",
+                image_path=str(assets / "bathstorage_shelf.png"),
+                coupang_url="https://www.coupang.com/vp/products/9203783890?itemId=27177754056&vendorItemId=94145371014&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="bathstorage_corner",
+                title="코멧 3단 스텐 코너선반 소, 1개",
+                header_badge="코너 3단 선반",
+                discount="44% 할인",
+                price="13,660원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,169)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="버려지던 코너 3단 활용",
+                caption2="샴푸·린스·바디워시 정리",
+                voice_script="두 번째는 코멧 3단 스텐 코너선반입니다. 만 삼천 육백육십 원이고, 그냥 버려지던 욕실 코너에 세 단을 세워 샴푸와 린스, 바디워시를 층층이 정리할 수 있습니다.",
+                image_path=str(assets / "bathstorage_corner.png"),
+                coupang_url="https://www.coupang.com/vp/products/8315997820?itemId=23999727737&vendorItemId=91020598953&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="bathstorage_box",
+                title="수납킹 다용도 욕실 수납 정리함, 12개, 반투명",
+                header_badge="정리함 12개 세트",
+                discount="73% 할인",
+                price="6,800원",
+                tag="판매자로켓",
+                card_badge_left="★ 5.0 (후기 3,375)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="12개 6,800원, 서랍 정리",
+                caption2="반투명이라 속이 다 보임",
+                voice_script="세 번째는 수납킹 다용도 욕실 수납 정리함 열두 개 세트입니다. 만 육천 원어치가 칠십삼 퍼센트 빠져 육천 팔백 원이고, 세면대 서랍에 넣으면 스킨과 로션, 칫솔이 한눈에 정리됩니다.",
+                image_path=str(assets / "bathstorage_box.png"),
+                coupang_url="https://www.coupang.com/vp/products/9521824829?itemId=28386057813&vendorItemId=96307367046&lptag=AF7086198"
+            )
+        ]
     }
 }
 

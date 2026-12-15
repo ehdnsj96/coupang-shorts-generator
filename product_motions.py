@@ -173,11 +173,31 @@ NOUN_EN = {
     "hotdrink_tumbler": "a green ribbed vacuum-insulated water bottle with a steel lid and carry handle",
     "hotdrink_straw": "a black 900ml insulated tumbler with a handle, two lids, a steel straw and a cleaning brush",
     "hotdrink_bottle": "a tall ivory vacuum flask with a dark grey body, side handle and cup lid",
+    # 직장인 도시락·점심값 절약
+    "lunchbox_mealprep": "a stack of three rectangular butter-yellow meal-prep containers with translucent lids",
+    "lunchbox_glass": "a cream and butter-yellow two-tier glass lunch box held by a fabric band, with a cutlery set",
+    "lunchbox_thermal": "a beige two-tier stainless insulated lunch box with a side handle, its thermal carrier bag and cutlery",
+    # 좁은 욕실 수납
+    "bathstorage_shelf": "a white wall-mounted bathroom shelf holding cleaner bottles, with cleaning brushes hanging from its hooks",
+    "bathstorage_corner": "a three-tier chrome wire corner shelf for bathroom toiletries",
+    "bathstorage_box": "a set of translucent plastic storage bins holding skincare bottles and toothpaste",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("lunchbox_mealprep",),
+     "rice and side dishes are spooned into the three yellow containers and the lids snap shut one after another"),
+    (("lunchbox_glass",),
+     "the two glass tiers are filled with food, stacked, and the elastic band is stretched around them"),
+    (("lunchbox_thermal",),
+     "the stainless tiers open, a hot lunch goes in, and the insulated carrier bag zips shut"),
+    (("bathstorage_shelf",),
+     "cleaner bottles are lined up on the white shelf and a brush is hooked underneath"),
+    (("bathstorage_corner",),
+     "shampoo and body wash bottles are set tier by tier onto the chrome corner shelf"),
+    (("bathstorage_box",),
+     "skincare bottles slide into the translucent bins and the bins line up side by side on the shelf"),
     (("footwarm_tub",),
      "the tub unfolds open, water pours in and a curl of steam rises off the surface"),
     (("footwarm_heater",),
