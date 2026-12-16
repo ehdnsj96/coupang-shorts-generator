@@ -2371,6 +2371,128 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/9521824829?itemId=28386057813&vendorItemId=96307367046&lptag=AF7086198"
             )
         ]
+    },
+    "oralcare": {
+        "theme_name": "양치·구강 관리 끝판왕",
+        "title_hooks": [
+            "24,790원 구강세정기부터, 양치·구강 관리 꿀템 TOP 3",
+            "양치만으로 부족한 구강 관리, 쿠팡 꿀템 TOP 3",
+            "구강세정기·전동칫솔·초극세모 칫솔, 양치 꿀템 TOP 3",
+        ],
+        "hook_title": "양치해도 찝찝할 때\n구강 관리 꿀템 TOP 3!",
+        "hook_voice": "양치만으로 끝내셨어요?",
+        "hook_caption1": "구강세정기·전동칫솔·초극세모 칫솔",
+        "hook_caption2": "24,790원부터, 구강 관리 끝판왕!",
+        "hook_image": str(assets / "oralcare_waterflosser.png"),
+        "hashtags": ["#구강관리", "#구강세정기", "#전동칫솔", "#양치꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="oralcare_waterflosser",
+                title="비타할로 휴대용 무선 구강세정기, F5025, 화이트 + 블루",
+                header_badge="휴대용 무선 구강세정기",
+                discount="49% 할인",
+                price="24,790원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 2.4만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="200ml 물통, 4모드 8단계",
+                caption2="분당 1,400회 맥동 세정",
+                voice_script="첫 번째는 비타할로 휴대용 무선 구강세정기입니다. 사만 구천 원짜리가 사십구 퍼센트 빠져 이만 사천 칠백구십 원이고, 후기가 이만 사천 개가 넘습니다. 이백 밀리리터 물통에 네 가지 모드, 여덟 단계 수압 조절로 치아 사이까지 물줄기로 씻어냅니다.",
+                image_path=str(assets / "oralcare_waterflosser.png"),
+                coupang_url="https://www.coupang.com/vp/products/4702868681?itemId=5925511130&vendorItemId=73223531885&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="oralcare_toothbrush",
+                title="오랄비 바이탈리티 초미세모 전동칫솔, 화이트, 1개, D100",
+                header_badge="오랄비 입문 전동칫솔",
+                discount="40% 할인",
+                price="31,150원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1.1만+)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="2분 타이머·30초 알림",
+                caption2="데일리·민감 2가지 모드",
+                voice_script="두 번째는 오랄비 바이탈리티 초미세모 전동칫솔입니다. 정가 오만 천구백 원에서 사십 퍼센트 빠진 삼만 천백오십 원이고, 후기가 만 천 개가 넘습니다. 이 분 타이머와 삼십 초 알림으로 꼼꼼하게 닦을 수 있고, 데일리와 민감 두 가지 모드를 버튼 하나로 바꿉니다.",
+                image_path=str(assets / "oralcare_toothbrush.png"),
+                coupang_url="https://www.coupang.com/vp/products/8549496709?itemId=17990327512&vendorItemId=85146911087&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="oralcare_manualtoothbrush",
+                title="크리오 덴티메이트 시즌2 초극세모 칫솔, 10개입, 1개",
+                header_badge="초극세모 칫솔 10개",
+                discount="특가할인",
+                price="5,270원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 10.6만+)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="10개 5,270원, 한 자루 527원",
+                caption2="초극세모라 치간 사이까지",
+                voice_script="세 번째는 크리오 덴티메이트 시즌2 초극세모 칫솔 열 개입입니다. 오천이백칠십 원으로 한 자루에 오백 원꼴이고, 후기가 십만 개가 넘습니다. 초극세모가 치아 사이를 촘촘하게 닦아 줘서 매달 칫솔 사러 갈 필요가 없습니다.",
+                image_path=str(assets / "oralcare_manualtoothbrush.png"),
+                coupang_url="https://www.coupang.com/vp/products/295455246?itemId=2230318239&vendorItemId=5310365202&lptag=AF7086198"
+            )
+        ]
+    },
+    "diytools": {
+        "theme_name": "셀프 인테리어·집수리 공구 꿀템",
+        "title_hooks": [
+            "18,800원 전동 드라이버부터, 셀프 인테리어 공구 꿀템 TOP 3",
+            "집 고칠 때 이거 없으면 손해, 셀프 인테리어 꿀템 TOP 3",
+            "전동드라이버·실리콘 건·사다리, 셀프 집수리 꿀템 TOP 3",
+        ],
+        "hook_title": "셀프 인테리어\n필수 공구 꿀템 TOP 3!",
+        "hook_voice": "집 고칠 때 공구 없어서 포기하셨어요?",
+        "hook_caption1": "전동 드라이버·실리콘 건·3단 사다리",
+        "hook_caption2": "18,800원부터, 셀프 집수리 시작!",
+        "hook_image": str(assets / "diytools_driver.png"),
+        "hashtags": ["#셀프인테리어", "#집수리", "#전동드라이버", "#공구꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="diytools_driver",
+                title="스탠맨 C타입충전 리튬이온 전동 드라이버, 1개",
+                header_badge="C타입 충전 전동 드라이버",
+                discount="45% 할인",
+                price="18,800원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="가구 조립·피스 체결 한 방에",
+                caption2="비트·소켓까지 케이스 구성",
+                voice_script="첫 번째는 스탠맨 C타입충전 리튬이온 전동 드라이버입니다. 삼만 삼천 구백 원짜리가 사십오 퍼센트 빠져 만 팔천 팔백 원이고, 후기가 만 개가 넘습니다. 가구 조립부터 피스 체결까지 손으로 돌리지 말고 버튼 한 번으로 끝내세요.",
+                image_path=str(assets / "diytools_driver.png"),
+                coupang_url="https://www.coupang.com/vp/products/8208940939?itemId=23556257253&vendorItemId=90582310752&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="diytools_siliconegun",
+                title="하우홈 멀티 실리콘 건, 1개",
+                header_badge="3in1 멀티 실리콘 건",
+                discount="특가할인",
+                price="7,500원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 293)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="노즐 절단·헤라 일체형",
+                caption2="욕실·주방 실리콘 셀프 보수",
+                voice_script="두 번째는 하우홈 멀티 실리콘 건입니다. 칠천오백 원인데 노즐 절단과 헤라가 붙어 있어서 욕실과 주방의 벌어진 실리콘을 혼자서도 깔끔하게 보수할 수 있습니다.",
+                image_path=str(assets / "diytools_siliconegun.png"),
+                coupang_url="https://www.coupang.com/vp/products/7487650967?itemId=19573269584&vendorItemId=86681015274&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="diytools_ladder",
+                title="코멧 접이식 A형 3단 계단형 사다리 블랙, 1개",
+                header_badge="접이식 A형 3단 사다리",
+                discount="10% 할인",
+                price="24,880원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 2,322)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="접이식 3단 계단형 사다리",
+                caption2="전구 교체·높은 곳 수납 한 번에",
+                voice_script="세 번째는 코멧 접이식 A형 3단 계단형 사다리입니다. 이만 사천 팔백팔십 원으로 역대 최저가이고, 후기가 이천 개가 넘습니다. 쓸 때만 펼치고 접어서 틈새에 세워 두면 전구 교체나 높은 곳 수납이 훨씬 안전해집니다.",
+                image_path=str(assets / "diytools_ladder.png"),
+                coupang_url="https://www.coupang.com/vp/products/7853332349?itemId=21411945534&vendorItemId=88468273873&lptag=AF7086198"
+            )
+        ]
     }
 }
 

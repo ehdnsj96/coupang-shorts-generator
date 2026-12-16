@@ -181,11 +181,31 @@ NOUN_EN = {
     "bathstorage_shelf": "a white wall-mounted bathroom shelf holding cleaner bottles, with cleaning brushes hanging from its hooks",
     "bathstorage_corner": "a three-tier chrome wire corner shelf for bathroom toiletries",
     "bathstorage_box": "a set of translucent plastic storage bins holding skincare bottles and toothpaste",
+    # 양치·구강 관리
+    "oralcare_waterflosser": "a white and blue cordless portable water flosser with a clear blue water tank and a rotating nozzle",
+    "oralcare_toothbrush": "an Oral-B Vitality electric toothbrush in blue and white packaging with its round brush head handle",
+    "oralcare_manualtoothbrush": "a red value pack of ten CLIO Dentimate toothbrushes with pastel coloured handles",
+    # 셀프 인테리어·집수리 공구
+    "diytools_driver": "a white and black STANMAN cordless electric screwdriver with a red flexible shaft, bits and sockets in a black case",
+    "diytools_siliconegun": "an orange manual caulking silicone gun with a metal rod and a clear nozzle cap",
+    "diytools_ladder": "a black foldable three-step A-frame ladder with a curved top handle",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("oralcare_waterflosser",),
+     "the nozzle lights up and a jet of water sprays out while the blue tank level slowly drops"),
+    (("oralcare_toothbrush",),
+     "the round brush head spins and the handle is switched from daily to sensitive mode with one button"),
+    (("oralcare_manualtoothbrush",),
+     "the ten toothbrushes are fanned out one by one and the slim bristle head is shown up close"),
+    (("diytools_driver",),
+     "the driver spins a screw into a wooden board, then the red flexible shaft bends around a corner to reach it"),
+    (("diytools_siliconegun",),
+     "the trigger is squeezed and a bead of silicone is laid along a tile corner, then smoothed with the built-in scraper"),
+    (("diytools_ladder",),
+     "the ladder unfolds open, the steps lock into place and a hand steadies the curved top handle"),
     (("lunchbox_mealprep",),
      "rice and side dishes are spooned into the three yellow containers and the lids snap shut one after another"),
     (("lunchbox_glass",),
