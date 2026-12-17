@@ -189,11 +189,31 @@ NOUN_EN = {
     "diytools_driver": "a white and black STANMAN cordless electric screwdriver with a red flexible shaft, bits and sockets in a black case",
     "diytools_siliconegun": "an orange manual caulking silicone gun with a metal rod and a clear nozzle cap",
     "diytools_ladder": "a black foldable three-step A-frame ladder with a curved top handle",
+    # 분리수거·재활용 정리
+    "recycle_bins": "a set of three long fabric recycling bins in grey, pale green and pink, labelled PET GLASS, CAN and PAPER",
+    "recycle_twobin": "a pair of white lidded recycling bins on a shared base, one labelled plastic and one labelled trash",
+    "recycle_bags": "a kraft cardboard box of 60-litre draw-out recycling bin bags with one white bag pulled out",
+    # 주방 손질·조리도구
+    "kitchentools_board": "a set of two dusty-rose antibacterial plastic cutting boards",
+    "kitchentools_sharpener": "a black four-in-one manual knife and scissors sharpener with steel slots",
+    "kitchentools_slicer": "a stainless steel multi-purpose vegetable peeler and slicer with a serrated blade",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("recycle_bins",),
+     "a bottle, a can and a folded sheet of paper drop one by one into the matching labelled bins and the bins stand neatly side by side"),
+    (("recycle_twobin",),
+     "one bin's lid flips open, a plastic bottle goes in and the lid clicks shut, then the other bin slides out along the shared base"),
+    (("recycle_bags",),
+     "a bag is pulled out of the roll, shaken open and filled with empty bottles and cans"),
+    (("kitchentools_board",),
+     "a knife slices a carrot on the pink board and the surface springs back with no cut marks left behind"),
+    (("kitchentools_sharpener",),
+     "a dull knife is drawn through the steel slot and comes out sharp, then a pair of scissors is sharpened in the side slot"),
+    (("kitchentools_slicer",),
+     "the peeler strips a potato in one long ribbon, then juliennes a carrot into thin strips"),
     (("oralcare_waterflosser",),
      "the nozzle lights up and a jet of water sprays out while the blue tank level slowly drops"),
     (("oralcare_toothbrush",),

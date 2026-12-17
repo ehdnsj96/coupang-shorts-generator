@@ -2493,6 +2493,128 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/7853332349?itemId=21411945534&vendorItemId=88468273873&lptag=AF7086198"
             )
         ]
+    },
+    "recycle": {
+        "theme_name": "분리수거·재활용 깔끔 정리",
+        "title_hooks": [
+            "9,900원 분리수거함 3개부터, 분리수거 스트레스 끝 꿀템 TOP 3",
+            "분리수거 밀려서 현관 어질러졌다면, 정리 꿀템 TOP 3",
+            "3칸 분리수거함·뚜껑형 2칸·봉투 100매, 분리수거 꿀템 TOP 3",
+        ],
+        "hook_title": "분리수거 쌓이기 전에\n정리 끝내는 TOP 3!",
+        "hook_voice": "분리수거 그냥 봉투에 몰아두셨어요?",
+        "hook_caption1": "3칸 분리수거함·뚜껑형 2칸·봉투 100매",
+        "hook_caption2": "9,900원부터, 분리수거 끝!",
+        "hook_image": str(assets / "recycle_bins.png"),
+        "hashtags": ["#분리수거", "#재활용", "#분리수거함", "#자취꿀템", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="recycle_bins",
+                title="모노블 더길어진 반전매력 재활용 분리수거함 3p, 혼합색상, 1세트",
+                header_badge="재활용 3칸 분리수거함",
+                discount="특가할인",
+                price="9,900원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 2.8만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="페트·유리 / 캔 / 종이 3칸",
+                caption2="9,900원, 한 칸당 3,300원",
+                voice_script="첫 번째는 모노블 더길어진 반전매력 재활용 분리수거함 3p입니다. 구천구백 원이고 후기가 이만 팔천 개가 넘습니다. 페트와 유리, 캔, 종이를 세 칸에 나눠 담아 두면 현관에 분리수거를 쌓아 둘 일이 없어집니다.",
+                image_path=str(assets / "recycle_bins.png"),
+                coupang_url="https://www.coupang.com/vp/products/2270477579?itemId=3893378546&vendorItemId=71877993002&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="recycle_twobin",
+                title="코멧 원터치 2칸 분리수거함 20L, 화이트",
+                header_badge="뚜껑 닫히는 2칸 분리수거함",
+                discount="특가할인",
+                price="21,690원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,473)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="뚜껑 덮어 냄새·벌레 차단",
+                caption2="20L 두 칸, 원룸에 딱",
+                voice_script="두 번째는 코멧 원터치 2칸 분리수거함 20리터입니다. 이만 천육백구십 원으로 최근 3주 평균보다 4퍼센트 저렴합니다. 칸마다 뚜껑이 따로 달려 있어서 비우기 전까지 냄새와 벌레를 잡아 두고, 이십 리터 두 칸이라 원룸 옆자리에 딱 들어갑니다.",
+                image_path=str(assets / "recycle_twobin.png"),
+                coupang_url="https://www.coupang.com/vp/products/8969514201?itemId=26250529640&vendorItemId=93229047979&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="recycle_bags",
+                title="코멧 뽑아쓰는 분리수거 배접 비닐봉투, 100개, 60L",
+                header_badge="뽑아쓰는 60L 봉투 100매",
+                discount="특가할인",
+                price="6,590원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 5.8만+)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="100매 6,590원, 한 장 66원",
+                caption2="한 장씩 뽑아쓰는 배접형",
+                voice_script="세 번째는 코멧 뽑아쓰는 분리수거 배접 비닐봉투 60리터 100매입니다. 육천오백구십 원으로 한 장에 예순여섯 원꼴이고, 후기가 오만 팔천 개가 넘습니다. 한 장씩 뽑아 쓰는 배접형이라 뭉치지 않고, 큰 페트병도 들어가는 60리터입니다.",
+                image_path=str(assets / "recycle_bags.png"),
+                coupang_url="https://www.coupang.com/vp/products/8350616562?itemId=24124670004&vendorItemId=91143810353&lptag=AF7086198"
+            )
+        ]
+    },
+    "kitchentools": {
+        "theme_name": "주방 손질·조리도구 꿀템",
+        "title_hooks": [
+            "3,900원 채칼부터, 주방 손질 10분 줄이는 꿀템 TOP 3",
+            "무뎌진 칼, 칼집 난 도마 그대로 쓰고 있다면 TOP 3",
+            "항균도마 2개·4in1 칼갈이·채칼, 주방 손질 꿀템 TOP 3",
+        ],
+        "hook_title": "무뎌진 칼, 칼집 난 도마\n그대로 쓰세요?",
+        "hook_voice": "칼 안 갈고 그대로 쓰셨어요?",
+        "hook_caption1": "항균도마 2개·4in1 칼갈이·멀티 필러",
+        "hook_caption2": "3,900원부터, 주방 손질 리셋!",
+        "hook_image": str(assets / "kitchentools_board.png"),
+        "hashtags": ["#주방꿀템", "#칼갈이", "#항균도마", "#채칼", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="kitchentools_board",
+                title="도블레 국산 특허받은 칼집나지 않는 항균도마, 말린장미, 2개",
+                header_badge="칼집 안 나는 항균도마 2개",
+                discount="특가할인",
+                price="24,800원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 3만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="칼집 안 나는 특허 소재",
+                caption2="2개 24,800원, 개당 12,400원",
+                voice_script="첫 번째는 도블레 국산 특허받은 칼집나지 않는 항균도마 말린장미 두 개입니다. 이만 사천 팔백 원으로 한 개에 만 이천사백 원꼴이고, 후기가 이만 구천 개가 넘습니다. 칼집이 안 나는 특허 소재라 잘게 썰어도 도마가 파이지 않고, 두 개라 고기와 채소를 나눠 쓸 수 있습니다.",
+                image_path=str(assets / "kitchentools_board.png"),
+                coupang_url="https://www.coupang.com/vp/products/127817014?itemId=29199796178&vendorItemId=96120243149&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="kitchentools_sharpener",
+                title="아마폴라 칼갈이 가위갈이 가정용 멀티 샤프너 4in1, 블랙, 1개",
+                header_badge="4in1 멀티 칼갈이",
+                discount="32% 할인",
+                price="6,500원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,232)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="정가 9,500원 → 6,500원",
+                caption2="칼부터 가위까지 4in1",
+                voice_script="두 번째는 아마폴라 칼갈이 가위갈이 멀티 샤프너 4in1입니다. 정가 구천오백 원에서 삼십이 퍼센트 빠진 육천오백 원이고, 후기가 천이백 개가 넘습니다. 칼과 가위를 한 번에 세우는 4in1 샤프너라, 무뎌진 칼로 힘 빼며 썰 일이 없어집니다.",
+                image_path=str(assets / "kitchentools_sharpener.png"),
+                coupang_url="https://www.coupang.com/vp/products/8311193918?itemId=23982498718&vendorItemId=91015699366&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="kitchentools_slicer",
+                title="비로르 채칼 멀티 필러 야채 감자칼, 실버, 1개",
+                header_badge="스텐 멀티 채칼·필러",
+                discount="특가할인",
+                price="3,900원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 6,557)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="감자 껍질부터 채썰기까지",
+                caption2="3,900원, 한 손에 쥐는 스텐 필러",
+                voice_script="세 번째는 비로르 채칼 멀티 필러입니다. 삼천구백 원이고, 후기가 육천 개가 넘습니다. 감자 껍질부터 당근 채 썰기까지 한 손에 쥐고 끝낼 수 있어서, 칼과 도마 꺼낼 일이 줄어듭니다.",
+                image_path=str(assets / "kitchentools_slicer.png"),
+                coupang_url="https://www.coupang.com/vp/products/8987710949?itemId=26323093101&vendorItemId=93300445224&lptag=AF7086198"
+            )
+        ]
     }
 }
 
