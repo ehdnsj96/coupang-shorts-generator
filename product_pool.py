@@ -2615,6 +2615,128 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/8987710949?itemId=26323093101&vendorItemId=93300445224&lptag=AF7086198"
             )
         ]
+    },
+    "cable": {
+        "theme_name": "전선·케이블 깔끔 정리",
+        "title_hooks": [
+            "8,500원 멀티탭 정리함부터, 전선 어지러운 책상 정리 꿀템 TOP 3",
+            "멀티탭·충전기·전선 널브러졌다면, 케이블 정리 꿀템 TOP 3",
+            "5,260원 전선몰딩·멀티탭 정리함·케이블 박스, 전선 정리 꿀템 TOP 3",
+        ],
+        "hook_title": "전선·케이블 널브러진\n책상, 이제 끝!",
+        "hook_voice": "전선 그냥 쌓아 두셨어요?",
+        "hook_caption1": "멀티탭 정리함·케이블 박스·전선몰딩",
+        "hook_caption2": "5,260원부터, 전선 깔끔 정리!",
+        "hook_image": str(assets / "cable_stripbox.png"),
+        "hashtags": ["#전선정리", "#케이블정리", "#멀티탭정리함", "#책상정리", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="cable_stripbox",
+                title="마켓플랜 심플 멀티탭 정리함, 2개, 화이트",
+                header_badge="멀티탭 정리함 2개",
+                discount="특가할인",
+                price="8,500원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 8,639)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="멀티탭·플러그 통째로 숨김",
+                caption2="2개 8,500원, 개당 4,250원",
+                voice_script="첫 번째는 마켓플랜 심플 멀티탭 정리함입니다. 두 개에 팔천오백 원, 하나당 사천이백오십 원꼴이고 후기가 여덟 천 개가 넘습니다. 멀티탭과 꽂힌 플러그를 통째로 넣어 두면 선이 어질러진 자리가 깔끔하게 사라집니다.",
+                image_path=str(assets / "cable_stripbox.png"),
+                coupang_url="https://www.coupang.com/vp/products/8531198231?itemId=7395938379&vendorItemId=74686970671&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="cable_box",
+                title="리템 케이블 O 플러스 전선정리소품, 1개, 아이보리",
+                header_badge="충전기·케이블 정리함",
+                discount="특가할인",
+                price="11,550원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 9,379)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="충전기·선 한 박스에 쏙",
+                caption2="11,550원, 후기 9,300개+",
+                voice_script="두 번째는 리템 케이블 O 플러스 전선정리소품입니다. 만 천오백오십 원이고 후기가 구천 개가 넘습니다. 충전기와 케이블을 한 상자에 담아 두면 책상을 가로지르던 선 정리가 한 번에 끝납니다.",
+                image_path=str(assets / "cable_box.png"),
+                coupang_url="https://www.coupang.com/vp/products/3154406?itemId=1922464&vendorItemId=3017679798&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="cable_molding",
+                title="리빙포올 사각 전선몰딩 3호, 백색, 6개",
+                header_badge="벽면 전선몰딩 6개",
+                discount="특가할인",
+                price="5,260원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 7,476)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="벽·바닥 전선 깔끔하게 가림",
+                caption2="6개 5,260원, 개당 877원",
+                voice_script="세 번째는 리빙포올 사각 전선몰딩 3호입니다. 여섯 개에 오천이백육십 원, 하나당 팔백칠십칠 원이고 후기가 칠천 사백 개가 넘습니다. 벽과 바닥을 타고 흐르는 전선을 몰딩 안에 가리면 집이 한결 깔끔해 보입니다.",
+                image_path=str(assets / "cable_molding.png"),
+                coupang_url="https://www.coupang.com/vp/products/151389799?itemId=28303700381&vendorItemId=95256433223&lptag=AF7086198"
+            )
+        ]
+    },
+    "grooming": {
+        "theme_name": "남자 면도·이발 그루밍",
+        "title_hooks": [
+            "14,760원 코털정리기부터, 아침 그루밍 끝내는 꿀템 TOP 3",
+            "면도기·이발기·코털정리기, 남자 그루밍 꿀템 TOP 3",
+            "브라운 면도기 47,300원·셀프 이발기·코털정리기, 그루밍 꿀템 TOP 3",
+        ],
+        "hook_title": "면도·이발·코털\n아침 3분에 끝!",
+        "hook_voice": "면도·이발 아직도 밖에서 하세요?",
+        "hook_caption1": "전기면도기·이발기·코털정리기",
+        "hook_caption2": "14,760원부터, 아침 그루밍 끝!",
+        "hook_image": str(assets / "grooming_shaver.png"),
+        "hashtags": ["#남자그루밍", "#전기면도기", "#이발기", "#코털정리기", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="grooming_shaver",
+                title="BRAUN 시리즈3 전기면도기, 300s, 블랙",
+                header_badge="브라운 전기면도기",
+                discount="특가할인",
+                price="47,300원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 2.5만+)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="3주 평균보다 2% 저렴",
+                caption2="후기 2.5만+, 브라운 300s",
+                voice_script="첫 번째는 브라운 시리즈3 전기면도기 300s입니다. 사만 칠천삼백 원이고 후기가 이만 오천 개가 넘습니다. 지금 가격이 최근 삼 주 평균보다 이 퍼센트 저렴해서 면도기 새로 바꿀 때 부담이 적습니다.",
+                image_path=str(assets / "grooming_shaver.png"),
+                coupang_url="https://www.coupang.com/vp/products/7757571595?itemId=20912012509&vendorItemId=3118372409&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="grooming_clipper",
+                title="조아스 전문가용 전기이발기, JC-5000",
+                header_badge="전문가용 전기이발기",
+                discount="특가할인",
+                price="35,900원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 4,044)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="앞머리·옆머리 셀프컷",
+                caption2="35,900원, 후기 4,000개+",
+                voice_script="두 번째는 조아스 전문가용 전기이발기 JC-5000입니다. 삼만 오천구백 원이고 후기가 사천 개가 넘습니다. 길이별 가드가 여러 개 들어 있어서 앞머리와 옆머리를 집에서도 셀프로 다듬을 수 있습니다.",
+                image_path=str(assets / "grooming_clipper.png"),
+                coupang_url="https://www.coupang.com/vp/products/14969398?itemId=61628369&vendorItemId=96053766485&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="grooming_trimmer",
+                title="파나소닉 코털정리기, ER-GN30, 혼합색상",
+                header_badge="코털정리기 파나소닉",
+                discount="특가할인",
+                price="14,760원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1.6만+)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="코털·귀털 깔끔 정리",
+                caption2="14,760원, 후기 1.6만+",
+                voice_script="세 번째는 파나소닉 코털정리기 ER-GN30입니다. 만 사천칠백육십 원이고 후기가 만 육천 개가 넘습니다. 회전날이 코털과 귀털을 한 번에 정리해 주고 물세척도 돼서 관리가 간단합니다.",
+                image_path=str(assets / "grooming_trimmer.png"),
+                coupang_url="https://www.coupang.com/vp/products/14459695?itemId=59806526&vendorItemId=3003650944&lptag=AF7086198"
+            )
+        ]
     }
 }
 

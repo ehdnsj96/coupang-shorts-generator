@@ -197,11 +197,31 @@ NOUN_EN = {
     "kitchentools_board": "a set of two dusty-rose antibacterial plastic cutting boards",
     "kitchentools_sharpener": "a black four-in-one manual knife and scissors sharpener with steel slots",
     "kitchentools_slicer": "a stainless steel multi-purpose vegetable peeler and slicer with a serrated blade",
+    # 전선·케이블 깔끔 정리
+    "cable_stripbox": "two cream-white rectangular cable and power strip storage boxes with wood trim and two black velcro cable ties",
+    "cable_box": "a white rectangular cable organizer box with a clear top window and side cable slots",
+    "cable_molding": "white square PVC cable molding strips",
+    # 남자 면도·이발 그루밍
+    "grooming_shaver": "a black Braun Series 3 foil electric shaver with a green power light",
+    "grooming_clipper": "a silver and black JOAS JC-5000 professional hair clipper set with six black comb guards, a brush, oil and a charger",
+    "grooming_trimmer": "a silver and black Panasonic ER-GN30 nose and ear hair trimmer with a blue rotary trimmer cap",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("cable_stripbox",),
+     "a power strip with plugs is placed into the white box, the lid slides closed and the two cable ties wrap neatly around the cords"),
+    (("cable_box",),
+     "charging adapters and cables are dropped into the box through the top window and the lid closes neatly while the cords exit through the side slot"),
+    (("cable_molding",),
+     "a white molding strip is stuck along a wall corner, a cable is pressed inside and the cover clicks shut hiding it"),
+    (("grooming_shaver",),
+     "the shaver is switched on with the green light glowing and its foil head sweeps smoothly across a stubble patch, leaving clean skin"),
+    (("grooming_clipper",),
+     "the clipper switches on, a guard comb clicks onto the blade and the clipper trims a neat edge along the side of a head"),
+    (("grooming_trimmer",),
+     "the trimmer is switched on, its rotary tip trims nose hair cleanly and the head is rinsed under running water"),
     (("recycle_bins",),
      "a bottle, a can and a folded sheet of paper drop one by one into the matching labelled bins and the bins stand neatly side by side"),
     (("recycle_twobin",),
