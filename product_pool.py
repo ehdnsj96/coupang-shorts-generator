@@ -2737,6 +2737,128 @@ THEMES: Dict[str, dict] = {
                 coupang_url="https://www.coupang.com/vp/products/14459695?itemId=59806526&vendorItemId=3003650944&lptag=AF7086198"
             )
         ]
+    },
+    "shoecare": {
+        "theme_name": "운동화·신발 세탁·관리",
+        "title_hooks": [
+            "13,870원 신발 세탁망부터, 운동화 세탁 고민 끝내는 꿀템 TOP 3",
+            "운동화 세탁부터 건조까지, 신발 관리 한 번에 끝내는 꿀템 TOP 3",
+            "17,910원 슈즈클리너·세탁망·신발 건조기, 운동화 세탁·관리 꿀템 TOP 3",
+        ],
+        "hook_title": "운동화 세탁부터 건조까지\n한 번에 끝!",
+        "hook_voice": "운동화 세탁, 아직도 손빨래하세요?",
+        "hook_caption1": "슈즈클리너·세탁망·신발 건조기",
+        "hook_caption2": "13,870원부터, 운동화 세탁·건조 끝!",
+        "hook_image": str(assets / "shoecare_cleaner.png"),
+        "hashtags": ["#운동화세탁", "#신발세탁", "#운동화관리", "#신발건조기", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="shoecare_cleaner",
+                title="유니손 슈즈클리너 신발세탁 운동화크리너 운동화 세제 빨래, 360g, 2개",
+                header_badge="운동화 세탁 전용 클리너",
+                discount="특가할인",
+                price="17,910원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 4,902)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="360g 2통, 운동화 세탁 전용",
+                caption2="17,910원, 후기 4,900개+",
+                voice_script="첫 번째는 유니손 슈즈클리너 운동화 세탁 세제 360g 두 개입니다. 만 칠천구백십 원이고 후기가 사천구백 개가 넘습니다. 운동화 세탁 전용 클리너라 신발 빨래할 때 한 통 챙겨 두면 좋습니다.",
+                image_path=str(assets / "shoecare_cleaner.png"),
+                coupang_url="https://www.coupang.com/vp/products/5755629803?itemId=11982755713&vendorItemId=79255229508&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="shoecare_net",
+                title="국민필터 2세대 신발 운동화 세탁망 특 대형, 1개, SuperWhite",
+                header_badge="특대형 운동화 세탁망",
+                discount="23% 할인",
+                price="13,870원",
+                tag="로켓배송",
+                card_badge_left="★ 5.0 (후기 6,026)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="정가 17,900원 → 13,870원",
+                caption2="역대최저가, 후기 6,000개+",
+                voice_script="두 번째는 국민필터 2세대 신발 운동화 세탁망 특대형입니다. 정가 만 칠천구백 원에서 이십삼 퍼센트 빠진 만 삼천팔백칠십 원이고, 후기가 육천 개가 넘습니다. 특대형이라 운동화를 넣고 세탁기에 돌리기 좋고, 지금이 관측된 역대 최저가입니다.",
+                image_path=str(assets / "shoecare_net.png"),
+                coupang_url="https://www.coupang.com/vp/products/8233132427?itemId=24169183039&vendorItemId=92197361560&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="shoecare_dryer",
+                title="소싱 제로 신발 건조기 퍼플, DSHJ-S-1904(퍼플), 블루",
+                header_badge="신발 건조기 DSHJ-S-1904",
+                discount="7% 할인",
+                price="20,900원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 3,515)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="3주 평균보다 7% 저렴",
+                caption2="20,900원, 후기 3,500개+",
+                voice_script="세 번째는 소싱 제로 신발 건조기 DSHJ-S-1904입니다. 이만 구백 원이고 후기가 삼천오백 개가 넘습니다. 최근 삼 주 평균보다 칠 퍼센트 저렴해서, 세탁한 운동화를 말릴 건조기가 필요할 때 부담이 적습니다.",
+                image_path=str(assets / "shoecare_dryer.png"),
+                coupang_url="https://www.coupang.com/vp/products/1662710143?itemId=2766018878&vendorItemId=83713255206&lptag=AF7086198"
+            )
+        ]
+    },
+    "gardening": {
+        "theme_name": "초보 식집사 홈가드닝 꿀템",
+        "title_hooks": [
+            "4,990원 식물 영양제부터, 베란다 식물 살리는 홈가드닝 꿀템 TOP 3",
+            "분갈이 매트·식물 영양제·식물등, 초보 식집사 홈가드닝 꿀템 TOP 3",
+            "6,000원 분갈이 매트부터, 식물 키우기 쉬워지는 홈가드닝 꿀템 TOP 3",
+        ],
+        "hook_title": "식물 자꾸 죽인다면?\n홈가드닝 꿀템 TOP 3!",
+        "hook_voice": "분갈이 할 때 흙 다 흘리셨어요?",
+        "hook_caption1": "분갈이 매트·식물 영양제·식물등",
+        "hook_caption2": "4,990원부터, 홈가드닝 쉬워짐!",
+        "hook_image": str(assets / "gardening_mat.png"),
+        "hashtags": ["#홈가드닝", "#식집사", "#분갈이", "#식물영양제", "#쿠팡추천"],
+        "products": [
+            ProductItem(
+                item_id="gardening_mat",
+                title="분갈이 매트, 1개",
+                header_badge="분갈이 흙 한 번에 정리",
+                discount="특가할인",
+                price="6,000원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1,790)",
+                card_badge_right="[프로필 01번 링크]",
+                caption1="분갈이 매트 하나 깔고 시작",
+                caption2="6,000원, 후기 1,700개+",
+                voice_script="첫 번째는 분갈이 매트입니다. 육천 원이고 후기가 천칠백 개가 넘습니다. 식물 분갈이할 때 바닥에 깔고 흙이 흩어지는 걸 막아 주는 매트입니다.",
+                image_path=str(assets / "gardening_mat.png"),
+                coupang_url="https://www.coupang.com/vp/products/1423491699?itemId=2462554641&vendorItemId=70456030678&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="gardening_fertilizer",
+                title="월드가드닝 NEW 모든 식물 영양제 앰플, 21개, 35ml",
+                header_badge="모든 식물 영양제 앰플",
+                discount="특가할인",
+                price="4,990원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 1.8만+)",
+                card_badge_right="[프로필 02번 링크]",
+                caption1="21개 35ml, 한 개씩 꽂아 쓰는",
+                caption2="4,990원, 후기 1.8만+",
+                voice_script="두 번째는 월드가드닝 뉴 모든 식물 영양제 앰플입니다. 스물한 개에 사천구백구십 원이고, 후기가 만 팔천 개가 넘습니다. 화분에 하나씩 꽂아 두는 앰플형 영양제라 초보도 쓰기 간단합니다.",
+                image_path=str(assets / "gardening_fertilizer.png"),
+                coupang_url="https://www.coupang.com/vp/products/7343343064?itemId=18879794729&vendorItemId=73893714521&lptag=AF7086198"
+            ),
+            ProductItem(
+                item_id="gardening_light",
+                title="Raygrov 백색 식물 재배등 백색 광환 식물등 LED 실내 재배등 4단계 조광 타이머 기능(4H / 8H / 12H) 높이 조절 가능 에너지 절약 태양광 모의 실내 재배, 1개",
+                header_badge="타이머 달린 LED 식물등",
+                discount="특가할인",
+                price="13,800원",
+                tag="로켓배송",
+                card_badge_left="★ 4.5 (후기 528)",
+                card_badge_right="[프로필 03번 링크]",
+                caption1="4단계 조광·4/8/12H 타이머",
+                caption2="13,800원, 높이 조절 가능",
+                voice_script="세 번째는 Raygrov 백색 식물 재배등입니다. 만 삼천팔백 원이고 후기가 오백 개가 넘습니다. 사 단계 조광에 사 시간, 여덟 시간, 열두 시간 타이머가 달려 있고 높이도 조절돼서, 겨울철 실내 식물을 키울 때 쓰기 좋습니다.",
+                image_path=str(assets / "gardening_light.png"),
+                coupang_url="https://www.coupang.com/vp/products/8560003911?itemId=24788347796&vendorItemId=91796234504&lptag=AF7086198"
+            )
+        ]
     }
 }
 

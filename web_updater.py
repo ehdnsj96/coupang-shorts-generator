@@ -148,6 +148,8 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
         "kitchentools": ("주방 손질·도구", "🔪"),
         "cable": ("전선·케이블", "🧵"),
         "grooming": ("남자 그루밍", "💈"),
+        "shoecare": ("운동화·신발 세탁", "👟"),
+        "gardening": ("홈가드닝", "🪴"),
     }
 
     # 동영상 테마별 그룹 빌드 (카테고리가 늘어나면 이 목록만 확장하면 된다)
@@ -196,6 +198,8 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
         ("kitchentools", "🔪 주방 손질·도구", "🔪 무뎌진 칼·칼집 난 도마 주방 손질 꿀템 TOP 3"),
         ("cable", "🧵 전선·케이블", "🧵 전선·케이블 널브러진 책상 정리 꿀템 TOP 3"),
         ("grooming", "💈 남자 그루밍", "💈 남자 면도·이발 그루밍 꿀템 TOP 3"),
+        ("shoecare", "👟 운동화·신발 세탁", "👟 운동화 세탁부터 건조까지 신발 관리 꿀템 TOP 3"),
+        ("gardening", "🪴 홈가드닝", "🪴 초보 식집사 홈가드닝 꿀템 TOP 3"),
     ]
 
     section_blocks = []
@@ -806,7 +810,7 @@ def generate_html(theme_name: str, featured_items: List[ProductItem], history_it
 
     // URL Hash support (#kitchen, #living, #food, #desk)
     const hash = window.location.hash.replace("#", "");
-    if (hash && ["kitchen", "living", "food", "desk", "bath", "car", "cleaning", "winter", "laundry", "sleep", "homecafe", "workout", "pet", "camping", "travel", "storage", "entryway", "humid", "bodycare", "lighting", "fridge", "insulation", "mobile", "airfryer", "power", "safety", "noise", "drain", "mold", "foodbin", "kitchenwash", "carsnow", "winterskin", "homeparty", "footwarm", "hotdrink", "lunchbox", "bathstorage", "oralcare", "diytools", "recycle", "kitchentools", "cable", "grooming"].includes(hash)) {{
+    if (hash && ["kitchen", "living", "food", "desk", "bath", "car", "cleaning", "winter", "laundry", "sleep", "homecafe", "workout", "pet", "camping", "travel", "storage", "entryway", "humid", "bodycare", "lighting", "fridge", "insulation", "mobile", "airfryer", "power", "safety", "noise", "drain", "mold", "foodbin", "kitchenwash", "carsnow", "winterskin", "homeparty", "footwarm", "hotdrink", "lunchbox", "bathstorage", "oralcare", "diytools", "recycle", "kitchentools", "cable", "grooming", "shoecare", "gardening"].includes(hash)) {{
       const targetBtn = document.querySelector(`.pill-btn[data-filter="${{hash}}"]`);
       if (targetBtn) {{
         targetBtn.click();

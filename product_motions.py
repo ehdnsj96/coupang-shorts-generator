@@ -205,11 +205,31 @@ NOUN_EN = {
     "grooming_shaver": "a black Braun Series 3 foil electric shaver with a green power light",
     "grooming_clipper": "a silver and black JOAS JC-5000 professional hair clipper set with six black comb guards, a brush, oil and a charger",
     "grooming_trimmer": "a silver and black Panasonic ER-GN30 nose and ear hair trimmer with a blue rotary trimmer cap",
+    # 운동화·신발 세탁·관리
+    "shoecare_cleaner": "two white bottles of shoe cleaner powder with blue labels, 360g each",
+    "shoecare_net": "a white quilted mesh laundry bag for sneakers with a grey zipper and a pair of white sneakers inside",
+    "shoecare_dryer": "a purple two-arm electric shoe dryer with black power cords",
+    # 초보 식집사 홈가드닝
+    "gardening_mat": "a green square repotting mat with dark corner snaps",
+    "gardening_fertilizer": "a brown box of 21 yellow plant nutrient ampoules",
+    "gardening_light": "a white LED plant grow light on a slim stand with a remote control and USB cable",
 }
 
 # ── 상품별 동작(제품이 실제로 작동하는 모습) ────────────────────────────────
 #  item_id 부분 문자열 → 동작 설명. 위에서부터 먼저 맞는 규칙을 쓴다.
 ACTION_RULES = (
+    (("shoecare_cleaner",),
+     "a scoop of cleaner powder is poured into a basin of water, a dirty sneaker is soaked and scrubbed, and it comes out clean"),
+    (("shoecare_net",),
+     "a pair of sneakers is slipped into the zippered mesh bag, the zipper closes and the bag is placed into a washing machine"),
+    (("shoecare_dryer",),
+     "the two arms of the dryer switch on with warm airflow and are slid into a pair of wet sneakers to dry them"),
+    (("gardening_mat",),
+     "the mat is unrolled and snapped flat on the floor, a plant pot is repotted over it and spilled soil is folded back in"),
+    (("gardening_fertilizer",),
+     "an ampoule is snapped open and pushed into the soil beside a plant stem while the plant perks up"),
+    (("gardening_light",),
+     "the LED grow light switches on, its timer button cycles through 4H, 8H and 12H, and the stand is raised to shine on a potted plant"),
     (("cable_stripbox",),
      "a power strip with plugs is placed into the white box, the lid slides closed and the two cable ties wrap neatly around the cords"),
     (("cable_box",),
